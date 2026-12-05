@@ -429,6 +429,9 @@ try { var __t = localStorage.getItem('theme'); document.documentElement.dataset.
   @media (min-width: 760px) { .drow { grid-template-columns: repeat(var(--c), 1fr); } }
   @media (max-width: 759px) { .drow .blk:last-child:nth-child(odd) { grid-column: 1 / -1; } }
   .lane:first-of-type .blk:not(:last-child)::after { content: ''; }
+  .post .lab { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 14px 0 0 !important; }
+  .post .srcs { font-size: 13px; line-height: 20px; color: var(--muted); }
+  .post .srcs a { color: var(--ink); text-decoration-color: var(--muted); }
 </style>
 </head>
 <body>
@@ -645,38 +648,38 @@ try { var __t = localStorage.getItem('theme'); document.documentElement.dataset.
   <section id="writing">
     <h2>Writing</h2>
     <p class="sub">Short notes from repos you can read. Tap a title.</p>
-    <details class="post"><summary><h3>Right script, wrong meaning</h3><span class="meta">Dec 2026 · from local-hindi-voice-bot</span></summary><p>My local Hindi bot called the right tool every time. Then it replied in English. The English tool result and the English system prompt were louder than the caller.</p>
+    <details class="post"><summary><h3>Right script, wrong meaning</h3><span class="meta">Dec 2026 · from local-hindi-voice-bot</span></summary><p class="lab">What I measured</p><p>My local Hindi bot called the right tool every time. Then it replied in English. The English tool result and the English system prompt were louder than the caller.</p>
         <p>I asked the model for a Hindi sentence after the tool ran. The script came out right, but the meaning often didn't. One reply read like a blessing instead of a confirmation. A language hint inside the tool result gave the same thing: Devanagari, worse Hindi.</p>
         <p>In the end I did something boring. After a tool call, the bot looks at the script of what the caller just said and speaks a fixed Hindi or English sentence built from the tool arguments. Same 80 runs, 50 went to 80.</p>
         <p>It costs flexibility. The bot can't react to anything extra the caller says, and every new tool needs a new template. A bigger model might not need this. I haven't tried one.</p>
         <p><a href="https://github.com/ByteTrooper/local-hindi-voice-bot">Repo and full results</a></p>
-      </details>
-    <details class="post"><summary><h3>Where the time goes in one voice turn</h3><span class="meta">Dec 2026 · from local-hindi-voice-bot and my work at Nouveau Labs</span></summary><p>When a voice agent feels slow, it's rarely one thing. Before I change anything, I write down what each stage costs.</p>
+      <p class="lab">What public sources say</p><p>The Language Confusion Benchmark paper tested 15 languages and found that even the strongest models fail to answer in the user's language every time. So this isn't only my small model.</p><p class="srcs">Sources: <a href="https://arxiv.org/abs/2406.20052">Marchisio et al., Understanding and Mitigating Language Confusion in LLMs (arXiv 2406.20052)</a></p></details>
+    <details class="post"><summary><h3>Where the time goes in one voice turn</h3><span class="meta">Dec 2026 · from local-hindi-voice-bot and my work at Nouveau Labs</span></summary><p class="lab">What I measured</p><p>When a voice agent feels slow, it's rarely one thing. Before I change anything, I write down what each stage costs.</p>
         <p>On my local bot, on a laptop CPU with no GPU, Whisper small took a median 3.7 s for a 2 to 3 s utterance. The first LLM token took a median 0.77 s once warm. First audio took 0.2 s for Hindi and 1.1 to 1.6 s for English. Together that's roughly 5 to 6 s from end of speech to first audio. That's an estimate from the stages, not an end-to-end measurement.</p>
         <p>Two things jumped out. Speech to text was the biggest piece, so prompt tuning wouldn't help much. And a tool turn used to run the model twice, once for the call and once for the spoken reply. The template removed a whole stage.</p>
         <p>At work the habit is the same. Knowledge-base turns on dcx-bot went from 2.13 s to 0.87 s. Measure each stage, then fix the biggest one.</p>
         <p>I took the laptop numbers with a desktop running alongside, so treat them as rough.</p>
         <p><a href="https://github.com/ByteTrooper/local-hindi-voice-bot">Repo and latency table</a></p>
-      </details>
-    <details class="post"><summary><h3>Testing a voice agent without an LLM judge</h3><span class="meta">Dec 2026 · from voice-agent-evalkit</span></summary><p>A lot of voice agent checks don't need a judge model. Did it call the right tool? With the right arguments? Is the right word in the reply? Exact checks can answer that, and they run in CI.</p>
+      <p class="lab">What public sources say</p><p>One public write-up says callers stop noticing delay below about 700 ms and start talking over the agent above about 1,100 ms, and that end-of-speech detection is the biggest single line item. In a study of 10 languages, the most common gap between speakers was 0 to 200 ms, which is why a slow agent feels slow.</p><p class="srcs">Sources: <a href="https://pazau.com/blog/voice-agents-under-800ms">Pazau, voice agents under 800 ms</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2705608/">Stivers et al., Universals and cultural variation in turn-taking (PNAS 2009)</a></p></details>
+    <details class="post"><summary><h3>Testing a voice agent without an LLM judge</h3><span class="meta">Dec 2026 · from voice-agent-evalkit</span></summary><p class="lab">What I measured</p><p>A lot of voice agent checks don't need a judge model. Did it call the right tool? With the right arguments? Is the right word in the reply? Exact checks can answer that, and they run in CI.</p>
         <p>That's why I wrote voice-agent-evalkit. A scenario is a few turns. Each turn can expect a tool and its arguments, forbid a tool, match the reply with a regex, or record word error rate. It also reports latency per turn.</p>
         <p>It ships with a mock agent, so the suite runs offline. The same scenarios can point at any OpenAI-compatible endpoint. One test is a negative control that has to fail.</p>
         <p>The README lists what it can't do. The mock's latency says nothing about a real model, and a regex tests words, not fluency.</p>
         <p><a href="https://github.com/ByteTrooper/voice-agent-evalkit">Repo</a></p>
-      </details>
+      <p class="lab">What public sources say</p><p>LLM judges have known biases: position, verbosity and self-enhancement, according to the paper that introduced MT-Bench. The Berkeley Function Calling Leaderboard also grades tool calls by comparing them with expected answers, and by running them. Exact checks are a normal way to test tool use.</p><p class="srcs">Sources: <a href="https://arxiv.org/abs/2306.05685">Zheng et al., Judging LLM-as-a-Judge (arXiv 2306.05685)</a> · <a href="https://gorilla.cs.berkeley.edu/blogs/8_berkeley_function_calling_leaderboard">Berkeley Function-Calling Leaderboard</a></p></details>
     <details class="more"><summary>2 more notes</summary>
-    <details class="post"><summary><h3>A green eval is not a good call</h3><span class="meta">Dec 2026 · from local-hindi-voice-bot</span></summary><p>My Hindi bot scored 80 out of 80 on its evals. I still don't call it done.</p>
+    <details class="post"><summary><h3>A green eval is not a good call</h3><span class="meta">Dec 2026 · from local-hindi-voice-bot</span></summary><p class="lab">What I measured</p><p>My Hindi bot scored 80 out of 80 on its evals. I still don't call it done.</p>
         <p>Those 80 runs are text only. With speech in the loop (synthetic callers, real Whisper) it scored 9 out of 10. The one failure was a spurious second speech start from the caller's audio tail, and no tool call within 60 s. I haven't chased it yet.</p>
         <p>The text evals also can't judge Hindi quality. I wrote the Hindi sentences and no native speaker has reviewed them. A pass tells you the reply has Devanagari, not that it sounds right.</p>
         <p>So next to every pass rate I keep three things: the mode it was measured in, a negative control that has to fail, and a list of what the check can't see.</p>
         <p><a href="https://github.com/ByteTrooper/local-hindi-voice-bot">Repo</a></p>
-      </details>
-    <details class="post"><summary><h3>Where a simple barge-in detector stops working</h3><span class="meta">Dec 2026 · from bargein-detector</span></summary><p>Barge-in is when the caller cuts the agent off. A plain energy detector does fine on clean audio. It falls over when the noise is as loud as the voice.</p>
+      <p class="lab">What public sources say</p><p>Some voice failures can't show up in a text eval at all. LiveKit's docs point out that a VAD-only setup can cut in on someone who pauses mid-thought, because it hears silence, not meaning. Text-only checks don't hear pauses.</p><p class="srcs">Sources: <a href="https://docs.livekit.io/agents/logic/turns/turn-detector/">LiveKit turn detector docs</a> · <a href="https://arxiv.org/abs/2406.20052">Language Confusion Benchmark (arXiv 2406.20052)</a></p></details>
+    <details class="post"><summary><h3>Where a simple barge-in detector stops working</h3><span class="meta">Dec 2026 · from bargein-detector</span></summary><p class="lab">What I measured</p><p>Barge-in is when the caller cuts the agent off. A plain energy detector does fine on clean audio. It falls over when the noise is as loud as the voice.</p>
         <p>A frame counts as loud when it's above an adaptive noise floor. Speech starts after 60 ms of loud frames and ends after 500 ms of quiet. The floor only updates outside speech.</p>
         <p>On synthetic audio it found all 200 clips at 20, 10 and 5 dB, and none at 0 dB. I kept the 0 dB row in the table on purpose.</p>
         <p>Energy can't tell speech from a door slam, or from the agent's own voice leaking into the mic. For production, use a trained VAD. This is a baseline.</p>
         <p><a href="https://github.com/ByteTrooper/bargein-detector">Repo</a></p>
-      </details>
+      <p class="lab">What public sources say</p><p>Energy and plain VAD only tell speech from silence. LiveKit and Pipecat both add a turn-detection model on top for the meaning. Pipecat's open-source Smart Turn v3 is 8 MB and runs in about 12 ms on modern CPUs. It covers 23 languages, including Hindi, but I didn't see Telugu, Tamil or Kannada on its list. Silero VAD is an open-source trained VAD.</p><p class="srcs">Sources: <a href="https://www.daily.co/blog/announcing-smart-turn-v3-with-cpu-inference-in-just-12ms/">Daily, Smart Turn v3</a> · <a href="https://docs.livekit.io/agents/logic/turns/turn-detector/">LiveKit turn detector docs</a> · <a href="https://github.com/snakers4/silero-vad/">Silero VAD</a></p></details>
     </details>
   </section>
 
