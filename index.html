@@ -10,15 +10,21 @@
 <meta property="og:title" content="Harshith | I build voice AI agents">
 <meta property="og:description" content="I'm an AI engineer in Bengaluru. For 2.5+ years I've built real-time voice and chat agents for enterprise clients.">
 <meta property="og:url" content="https://bytetrooper.github.io/portfolio/">
-<meta property="og:image" content="https://bytetrooper.github.io/portfolio/og.png">
+<meta property="og:image" content="https://bytetrooper.github.io/portfolio/6-og-dark.png">
+<meta property="og:image:alt" content="I build voice AI agents. Harshith, AI engineer, Bengaluru.">
+<meta property="og:locale" content="en_IN">
+<link rel="canonical" href="https://bytetrooper.github.io/portfolio/">
+<meta name="theme-color" content="#141112">
+<meta name="color-scheme" content="dark light">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Harshith | I build voice AI agents">
 <meta name="twitter:description" content="I'm an AI engineer in Bengaluru. For 2.5+ years I've built real-time voice and chat agents for enterprise clients.">
-<meta name="twitter:image" content="https://bytetrooper.github.io/portfolio/og.png">
+<meta name="twitter:image" content="https://bytetrooper.github.io/portfolio/6-og-dark.png">
+<meta name="twitter:image:alt" content="I build voice AI agents. Harshith, AI engineer, Bengaluru.">
 <script>
-try { var __t = localStorage.getItem('theme'); if (__t === 'dark' || __t === 'light') document.documentElement.dataset.theme = __t; } catch (e) {}
+try { var __t = localStorage.getItem('theme'); document.documentElement.dataset.theme = (__t === 'light') ? 'light' : 'dark'; } catch (e) { document.documentElement.dataset.theme = 'dark'; }
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Krishna Harshith","jobTitle":"AI Engineer","address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressCountry":"IN"},"email":"mailto:harshith130602@gmail.com","url":"https://bytetrooper.github.io/portfolio/","sameAs":["https://linkedin.com/in/krishna-harshith-a4a11120a","https://github.com/ByteTrooper"],"alumniOf":{"@type":"CollegeOrUniversity","name":"IIITDM Kancheepuram"}}
@@ -341,6 +347,32 @@ try { var __t = localStorage.getItem('theme'); if (__t === 'dark' || __t === 'li
   .post p { margin: 8px 0 0; color: var(--body); }
   .post a, .case a { color: var(--ink); }
   .case > p { margin: 12px 0 0; }
+
+  .pipe { list-style: none; margin: 14px 0 0; padding: 0; }
+  .pipe li { position: relative; border: 1px solid var(--edge); background: var(--card); border-radius: 12px; padding: 12px 14px 12px 52px; margin: 0 0 22px; }
+  .pipe li::before { content: counter(st); counter-increment: st; position: absolute; left: 14px; top: 12px; width: 26px; height: 26px; border-radius: 50%; background: var(--soft); border: 1px solid var(--edge); color: var(--accent); font-size: 12px; line-height: 24px; text-align: center; font-weight: 600; }
+  .pipe li::after { content: ''; position: absolute; left: 26px; top: 100%; width: 1px; height: 22px; background: var(--edge); }
+  .pipe li:last-child { margin-bottom: 0; }
+  .pipe li:last-child::after { display: none; }
+  .pipe { counter-reset: st; }
+  .pipe .pt { font-weight: 600; color: var(--ink); }
+  .pipe .pd { color: var(--muted); font-size: 14px; line-height: 22px; margin-top: 2px; }
+  .pipe .pm { display: inline-block; margin-top: 6px; font-size: 12px; line-height: 18px; color: var(--accent); font-weight: 600; }
+  .archnote { margin-top: 16px; border-left: 3px solid var(--accent); background: var(--soft); border-radius: 0 10px 10px 0; padding: 12px 14px; font-size: 14px; line-height: 22px; color: var(--body); }
+  .archnote b { color: var(--ink); }
+  .mine { margin: 18px 0 0; padding: 0; list-style: none; font-size: 14px; line-height: 22px; color: var(--muted); }
+  .mine li { padding: 3px 0 3px 16px; position: relative; }
+  .mine li::before { content: ''; position: absolute; left: 0; top: 11px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .tryrow { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 10px; }
+  .tryrow select, .trytext { font-family: inherit; font-size: 16px; color: var(--ink); background: var(--card); border: 1px solid var(--edge); border-radius: 10px; padding: 10px 12px; min-height: 44px; }
+  .trytext { width: 100%; resize: vertical; min-height: 84px; line-height: 24px; box-sizing: border-box; }
+  .trybtn { appearance: none; border: 0; background: var(--btn); color: var(--btntext); border-radius: 10px; font-family: inherit; font-size: 15px; padding: 10px 18px; min-height: 44px; cursor: pointer; }
+  .trybtn.alt { background: var(--card); color: var(--body); border: 1px solid var(--edge); }
+  .trystatus { font-size: 14px; line-height: 22px; color: var(--muted); margin: 8px 0 0; min-height: 22px; }
+  .trystatus.warn { color: var(--ink); border-left: 3px solid var(--accent); background: var(--soft); padding: 8px 12px; border-radius: 0 10px 10px 0; }
+  .vlist { margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; line-height: 20px; color: var(--muted); }
+  .vlist .ok::before { content: '\2713 '; color: var(--accent); font-weight: 600; }
+  .vlist .no::before { content: '\2715 '; color: var(--muted); }
   @media print { .mascot, .micbtn, .bars, .livecard, .themebtn, .topbtn, .copybtn, .rel, .listenbtn, .actbtn, .progress { display: none; } .nav { display: none; } body { background: #fff; padding: 0; } .card { box-shadow: none; } .chips, .askrow, .asklabel { display: none; } }
 </style>
 </head>
@@ -414,6 +446,30 @@ try { var __t = localStorage.getItem('theme'); if (__t === 'dark' || __t === 'li
     </div>
   </section>
 
+  <section id="arch">
+    <h2>How I think about the pipeline</h2>
+    <p class="sub">This is the general shape of a modern real-time voice agent, the way I picture one. It's not a diagram of one specific system. Everything streams, so each step starts before the one before it has finished.</p>
+    <ol class="pipe">
+      <li><div class="pt">Transport</div><div class="pd">The caller arrives over a phone line (PSTN/SIP), a browser (WebRTC) or WhatsApp. Audio comes in as small frames, often 20 ms each.</div></li>
+      <li><div class="pt">Voice activity and turn detection</div><div class="pd">Is the caller talking? Have they finished? A fixed silence timer is simple but slow. Newer setups also look at the words so far. In the public latency write-ups I've read, this is often the biggest single delay.</div><span class="pm">Watch: end of speech detected</span></li>
+      <li><div class="pt">Streaming speech to text</div><div class="pd">Words arrive while the caller is still talking, so most of the transcript is ready when they stop. Hindi, Telugu, Tamil and Kannada each need their own testing.</div></li>
+      <li><div class="pt">LLM, tools and guardrails</div><div class="pd">The model picks a tool or writes the reply. A knowledge base or RAG gives it facts. Guardrails check what goes out. Anything with a side effect, like a booking, should wait for the final transcript.</div></li>
+      <li><div class="pt">Streaming text to speech</div><div class="pd">Speech starts on the first clause, not the whole answer. Greetings and standard lines can be pre-rendered.</div><span class="pm">Watch: first audio reaches the caller</span></li>
+      <li><div class="pt">Back to the caller</div><div class="pd">Audio goes out over the same transport, and the agent goes back to listening.</div></li>
+    </ol>
+    <p class="archnote"><b>Barge-in.</b> If the caller talks over the agent, voice activity detection fires, the agent stops speaking, the queued audio is dropped, and it goes back to listening. This is the loop from step 5 back to step 2.</p>
+    <p class="archnote"><b>Latency budget.</b> I measure from the end of the caller's speech to the first audio of the reply, one stage at a time. One public write-up says callers stop noticing delay below about 700 ms and start talking over the agent above about 1,100 ms (<a href="https://pazau.com/blog/voice-agents-under-800ms">Pazau, Aug 2026</a>). Those are their numbers for their system, not mine.</p>
+    <p class="archnote"><b>Evals and tracing.</b> Scripted checks for tool calls and replies, load tests, and a timing for every stage. If I can't measure a stage, I can't fix it.</p>
+    <p class="sub" style="margin-top:18px">The parts I've worked on myself:</p>
+    <ul class="mine">
+      <li>PSTN/SIP, WebRTC and WhatsApp transports for enterprise clients at Nouveau Labs.</li>
+      <li>Speech vendors including Sarvam, Deepgram, Google and Cartesia, plus the dcx-bot LangGraph runtime with tool calling and guardrails.</li>
+      <li>A local speech to text, LLM and text to speech bot with tool calling: <a href="https://github.com/ByteTrooper/local-hindi-voice-bot">local-hindi-voice-bot</a>.</li>
+      <li>A small barge-in detector: <a href="https://github.com/ByteTrooper/bargein-detector">bargein-detector</a>.</li>
+      <li>Scripted evals for tool-calling voice agents: <a href="https://github.com/ByteTrooper/voice-agent-evalkit">voice-agent-evalkit</a>.</li>
+    </ul>
+  </section>
+
   <section id="hear">
     <h2>Hear a voice agent</h2>
     <p class="sub">Two short appointment-reminder calls, one in English and one in Hindi. They are sample clips with synthetic voices, to show the kind of calls I build. They are not recordings of my bot. Real ones will replace them.</p>
@@ -439,6 +495,30 @@ try { var __t = localStorage.getItem('theme'); if (__t === 'dark' || __t === 'li
         <li><b>Agent</b>ठीक है, आपका अपॉइंटमेंट सोमवार सुबह दस बजे कर दिया गया है। धन्यवाद, आपका दिन शुभ हो।</li>
       </ul></details>
     </div>
+  </section>
+
+  <section id="tryit">
+    <h2>Make it speak</h2>
+    <p class="sub">Type a sentence, pick a language, press Speak. Your browser does the talking, using the voices installed on your device. Nothing is sent to me or to any server. If your device has no voice for a language, I'll say so instead of faking it.</p>
+    <label class="asklabel" for="trylang">Language</label>
+    <div class="tryrow">
+      <select id="trylang" aria-label="Language">
+        <option value="en">English</option>
+        <option value="hi">Hindi (हिन्दी)</option>
+        <option value="te">Telugu (తెలుగు)</option>
+        <option value="ta">Tamil (தமிழ்)</option>
+        <option value="kn">Kannada (ಕನ್ನಡ)</option>
+      </select>
+    </div>
+    <label class="asklabel" for="trytext">Your sentence</label>
+    <textarea class="trytext" id="trytext" maxlength="300" rows="3"></textarea>
+    <div class="tryrow">
+      <button class="trybtn" id="tryspeak" type="button">Speak</button>
+      <button class="trybtn alt" id="trystop" type="button">Stop</button>
+    </div>
+    <p class="trystatus" id="trystatus" role="status" aria-live="polite"></p>
+    <ul class="vlist" id="vlist" aria-label="Voices found on this device"></ul>
+    <p class="sub" style="margin-top:14px">Being honest: browser voices are the quick option here, not the best one. They come from your device, not from a speech API, so quality changes a lot between phones and laptops, and some languages are missing. For better Indian-language voices, try <a href="https://huggingface.co/spaces/Oomni/mithi-tiny-demo">Mithi Tiny</a>. It's a free, open (Apache-2.0) 9.9 MB model that runs in your browser.</p>
   </section>
 
   <section id="work">
@@ -628,7 +708,7 @@ const qa = [
   { q: 'Tell me about the book concierge', keys: ['book', 'harper', 'concierge', 'rag', 'pgvector', 'realtime'], a: 'At Randomwalk AI I built a voice concierge for HarperCollins India on the OpenAI Realtime API. It uses pgvector retrieval over a catalogue of 7,000+ books.' },
   { q: 'Do I work with documents?', keys: ['pdf', 'pdfs', 'document', 'documents', 'docling', 'ocr', 'yolo', 'floor', 'extract'], a: 'Yes. I built a Gemini and Docling pipeline that pulls tables out of financial PDFs, and a YOLO plus OCR service that extracts floor plans at 90% accuracy with 75% less manual entry.' },
   { q: 'How do I test my agents?', keys: ['eval', 'judge', 'quality', 'testing', '212'], a: 'With LLM-as-judge evals and load tests. One Indic tool-calling eval ran 212 turns across 5 languages and 7 LLMs, and GPT-4.1 scored 94% against 84% in the comparison. In my own projects I also use exact checks with no judge.' },
-  { q: 'Where am I based?', keys: ['bengaluru', 'bangalore', 'location', 'based', 'city', 'where', 'live'], a: 'Bengaluru, India. I work there as an AI engineer at Nouveau Labs.' }
+  { q: 'Where am I based?', keys: ['bengaluru', 'bangalore', 'hyderabad', 'location', 'based', 'city', 'where', 'live', 'hometown', 'from'], a: 'Hyderabad roots, in Bengaluru now. I work here as an AI engineer at Nouveau Labs.' }
   ,
   { q: 'Do I do open source?', keys: ['open source', 'open-source', 'repos', 'repositories', 'public repo', 'contribute'], a: "A bit. I have about 40 public repos on GitHub as ByteTrooper, but most are small projects and experiments. The ones worth a look are the recent voice and eval repos: local-hindi-voice-bot, voice-agent-evalkit and bargein-detector. The code for this site is there too. The card below shows my live count." }
 ];
@@ -859,7 +939,7 @@ const themeMq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: da
 function effectiveTheme() {
   const t = document.documentElement.dataset.theme;
   if (t === 'dark' || t === 'light') return t;
-  return themeMq && themeMq.matches ? 'dark' : 'light';
+  return 'dark';
 }
 function paintThemeBtn() { themebtn.classList.toggle('dark', effectiveTheme() === 'dark'); }
 if (themebtn) {
@@ -1024,6 +1104,87 @@ if (topbtn) {
   }, { passive: true });
   topbtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
 }
+
+/* Make it speak */
+(function () {
+  const sel = document.getElementById('trylang');
+  const ta = document.getElementById('trytext');
+  const status = document.getElementById('trystatus');
+  const vlist = document.getElementById('vlist');
+  if (!sel || !ta) return;
+  const NAMES = { en: 'English', hi: 'Hindi', te: 'Telugu', ta: 'Tamil', kn: 'Kannada' };
+  const SAMPLES = {
+    en: 'Hello, this is a quick test of the voice.',
+    hi: 'नमस्ते, यह आवाज़ का एक छोटा सा टेस्ट है।',
+    te: 'నమస్కారం, ఇది వాయిస్ పరీక్ష.',
+    ta: 'வணக்கம், இது குரல் சோதனை.',
+    kn: 'ನಮಸ್ಕಾರ, ಇದು ಧ್ವನಿ ಪರೀಕ್ಷೆ.'
+  };
+  const synth = window.speechSynthesis;
+  let touched = false;
+  ta.value = SAMPLES.en;
+  ta.addEventListener('input', () => { touched = true; });
+  function voicesFor(code) {
+    const all = synth ? synth.getVoices() : [];
+    const m = all.filter((v) => (v.lang || '').toLowerCase().replace('_', '-').split('-')[0] === code);
+    m.sort((a, b) => {
+      const ai = /-in$/i.test((a.lang || '').replace('_', '-')) ? 0 : 1;
+      const bi = /-in$/i.test((b.lang || '').replace('_', '-')) ? 0 : 1;
+      return ai - bi;
+    });
+    return m;
+  }
+  function paintList() {
+    vlist.innerHTML = '';
+    if (!synth) return;
+    Object.keys(NAMES).forEach((c) => {
+      const li = document.createElement('li');
+      const n = voicesFor(c).length;
+      li.className = n ? 'ok' : 'no';
+      li.textContent = NAMES[c] + (n ? '' : ': no voice here');
+      vlist.appendChild(li);
+    });
+  }
+  function setStatus(msg, warn) { status.textContent = msg; status.className = 'trystatus' + (warn ? ' warn' : ''); }
+  function stop() { if (synth) synth.cancel(); }
+  function speak() {
+    const code = sel.value;
+    const text = ta.value.trim();
+    if (!synth || typeof SpeechSynthesisUtterance === 'undefined') {
+      setStatus("This browser can't speak text aloud. Try Chrome, Edge or Safari.", true);
+      return;
+    }
+    if (!text) { setStatus('Type a sentence first.', true); ta.focus(); return; }
+    const vs = voicesFor(code);
+    if (!vs.length) {
+      const extra = code === 'en' ? '' : ' Hindi, Telugu, Tamil and Kannada voices depend on the device. Chrome on Android and Edge on Windows usually have more of them than other setups.';
+      setStatus('This device has no ' + NAMES[code] + ' voice, so I did not try. It would come out as garbage.' + extra, true);
+      return;
+    }
+    synth.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.voice = vs[0];
+    u.lang = vs[0].lang;
+    u.onstart = () => setStatus('Speaking in ' + NAMES[code] + ' with "' + vs[0].name + '".', false);
+    u.onend = () => setStatus('Done.', false);
+    u.onerror = (e) => setStatus('The browser could not speak that (' + (e.error || 'error') + ').', true);
+    synth.speak(u);
+  }
+  sel.addEventListener('change', () => {
+    stop();
+    if (!touched || !ta.value.trim()) { ta.value = SAMPLES[sel.value]; touched = false; }
+    setStatus('', false);
+  });
+  document.getElementById('tryspeak').addEventListener('click', speak);
+  document.getElementById('trystop').addEventListener('click', () => { stop(); setStatus('', false); });
+  if (synth) {
+    paintList();
+    if (synth.addEventListener) synth.addEventListener('voiceschanged', paintList);
+    setTimeout(paintList, 1200);
+  } else {
+    setStatus("This browser can't speak text aloud. Try Chrome, Edge or Safari.", true);
+  }
+})();
 </script>
 </body>
 </html>
