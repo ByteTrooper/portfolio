@@ -499,6 +499,8 @@ try { var __t = localStorage.getItem('theme'); document.documentElement.dataset.
   .tab { appearance: none; border: 0; background: var(--soft); color: var(--body); font: inherit; font-size: 14px; line-height: 20px; padding: 8px 16px; min-height: 40px; border-radius: 999px; cursor: pointer; transition: background .2s, color .2s, box-shadow .2s; }
   .tab:hover { box-shadow: 0 0 0 1px var(--glow); }
   .tab[aria-selected="true"] { background: var(--btn); color: var(--btntext); font-weight: 500; }
+  #cliplang { font-family: inherit; font-size: 16px; color: var(--ink); background: var(--soft); border: 1px solid transparent; border-radius: 10px; padding: 10px 12px; min-height: 44px; min-width: 200px; max-width: 100%; }
+  #hear .tryrow { margin: 0 0 14px; }
   #tryit select, #tryit textarea { border-color: transparent; background: var(--soft); }
   details.case > .meta { margin: 0 16px 8px; }
   .clips .clip[hidden] { display: none; }
@@ -1367,26 +1369,16 @@ document.addEventListener('click',(e)=>{ if(tip && !tip.contains(e.target)) clos
 (function(){
   const wrap=document.getElementById('clips'); if(!wrap) return;
   const clips=[...wrap.querySelectorAll('.clip[data-lang]')]; if(clips.length<2) return;
-  const bar=document.createElement('div'); bar.className='tabs'; bar.setAttribute('role','tablist'); bar.setAttribute('aria-label','Sample clip language');
-  const tabs=clips.map((c,i)=>{
-    const b=document.createElement('button'); b.type='button'; b.className='tab'; b.setAttribute('role','tab');
-    b.id='tab-'+c.id; b.setAttribute('aria-controls',c.id); b.textContent=c.dataset.lang;
-    c.setAttribute('role','tabpanel'); c.setAttribute('aria-labelledby',b.id);
-    bar.appendChild(b); return b;
-  });
-  wrap.parentNode.insertBefore(bar,wrap);
-  function show(i,focus){
-    clips.forEach((c,j)=>{ const on=i===j; c.hidden=!on; tabs[j].setAttribute('aria-selected',on?'true':'false'); tabs[j].tabIndex=on?0:-1; if(!on){ const a=c.querySelector('audio'); if(a&&!a.paused) a.pause(); } });
-    if(focus) tabs[i].focus();
+  const lab=document.createElement('label'); lab.className='asklabel'; lab.htmlFor='cliplang'; lab.textContent='Language';
+  const row=document.createElement('div'); row.className='tryrow';
+  const sel=document.createElement('select'); sel.id='cliplang'; sel.setAttribute('aria-controls','clips');
+  clips.forEach((c,i)=>{ const o=document.createElement('option'); o.value=String(i); o.textContent=c.dataset.lang; sel.appendChild(o); });
+  row.appendChild(sel);
+  wrap.parentNode.insertBefore(lab,wrap); wrap.parentNode.insertBefore(row,wrap);
+  function show(i){
+    clips.forEach((c,j)=>{ const on=i===j; c.hidden=!on; if(!on){ const a=c.querySelector('audio'); if(a&&!a.paused) a.pause(); } });
   }
-  tabs.forEach((b,i)=>{
-    b.addEventListener('click',()=>show(i));
-    b.addEventListener('keydown',(e)=>{
-      let n=-1; const L=tabs.length;
-      if(e.key==='ArrowRight'||e.key==='ArrowDown') n=(i+1)%L; else if(e.key==='ArrowLeft'||e.key==='ArrowUp') n=(i-1+L)%L; else if(e.key==='Home') n=0; else if(e.key==='End') n=L-1;
-      if(n>=0){ e.preventDefault(); show(n,true); }
-    });
-  });
+  sel.addEventListener('change',()=>show(parseInt(sel.value,10)));
   show(0);
 })();
 </script>
