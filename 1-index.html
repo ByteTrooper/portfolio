@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harshith builds voice AI that ships</title>
+<meta name="description" content="2.5+ years shipping production conversational AI: real-time voice and chat agents for enterprise clients, from orchestration to latency, evals and deployment.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Krishna Harshith">
+<meta property="og:title" content="Harshith builds voice AI that ships">
+<meta property="og:description" content="2.5+ years shipping production conversational AI: real-time voice and chat agents for enterprise clients, from orchestration to latency, evals and deployment.">
+<meta property="og:url" content="https://bytetrooper.github.io/portfolio/">
+<meta property="og:image" content="https://bytetrooper.github.io/portfolio/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Harshith builds voice AI that ships">
+<meta name="twitter:description" content="2.5+ years shipping production conversational AI: real-time voice and chat agents for enterprise clients, from orchestration to latency, evals and deployment.">
+<meta name="twitter:image" content="https://bytetrooper.github.io/portfolio/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #251f21;
+    --body: #3d3639;
+    --muted: #585254;
+    --line: #eae9ea;
+    --ground: #f4efec;
+    --card: #ffffff;
+    --accent: #73a89a;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--ground);
+    color: var(--body);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 24px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .card {
+    background: var(--card);
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 72px 28px 64px;
+  }
+  @media (min-width: 820px) {
+    body { padding: 48px 24px; }
+    .card { padding: 72px 56px 64px; border-radius: 12px; box-shadow: 0 1px 2px rgba(37,31,33,0.06); }
+  }
+  h1 {
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 500;
+    font-size: 40px;
+    line-height: 46px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin: 0 0 14px;
+  }
+  @media (min-width: 768px) { h1 { font-size: 48px; line-height: 54px; } }
+  .fact { font-size: 13px; line-height: 20px; color: var(--muted); margin: 0 0 22px; }
+  .intro { font-size: 15px; line-height: 25px; margin: 0 0 8px; }
+  h2 {
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 500;
+    font-size: 25px;
+    line-height: 32px;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin: 48px 0 6px;
+  }
+  p { margin: 0 0 14px; }
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--line);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    margin: 28px 0 8px;
+  }
+  .stat { background: var(--card); padding: 20px 16px 20px 0; }
+  .stat:nth-child(even) { padding-left: 16px; }
+  .num { font-family: Fraunces, Georgia, serif; font-size: 36px; line-height: 40px; letter-spacing: -0.025em; color: var(--ink); }
+  .lab { font-size: 12px; line-height: 18px; color: var(--muted); margin-top: 6px; }
+  @media (min-width: 768px) {
+    .stats { grid-template-columns: repeat(4, 1fr); }
+    .stat, .stat:nth-child(even) { padding: 24px 16px; }
+    .stat:first-child { padding-left: 0; }
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
+  .chip {
+    appearance: none;
+    background: var(--card);
+    border: 1px solid #e0dadb;
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--body);
+    cursor: pointer;
+  }
+  .chip:hover { border-color: var(--ink); }
+  .asklabel { display: block; font-size: 12px; line-height: 18px; color: var(--muted); margin-bottom: 6px; }
+  .askrow { display: flex; gap: 8px; align-items: stretch; }
+  #q {
+    flex: 1;
+    min-width: 0;
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 22px;
+    padding: 10px 14px;
+    border: 1px solid #e0dadb;
+    border-radius: 10px;
+    background: var(--card);
+    color: var(--ink);
+    outline: none;
+  }
+  #q:focus { border-color: var(--ink); }
+  .askbtn {
+    appearance: none;
+    border: 0;
+    border-radius: 10px;
+    background: var(--ink);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 0 20px;
+    cursor: pointer;
+  }
+  .askbtn:hover { background: #3a3235; }
+  .answer {
+    margin-top: 16px;
+    background: #f6f2ef;
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: none;
+  }
+  .answer.show { display: block; }
+  .answer .aq { font-weight: 600; color: var(--ink); margin: 0 0 4px; }
+  .answer .aa { margin: 0; }
+  .flow { display: grid; grid-template-columns: 1fr; gap: 0; margin-top: 14px; }
+  .step { padding: 16px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 36px 1fr; column-gap: 8px; }
+  .idx { grid-row: span 2; font-size: 12px; line-height: 24px; color: var(--accent); font-weight: 600; }
+  .st { font-weight: 600; color: var(--ink); }
+  .sd { color: var(--muted); }
+  @media (min-width: 768px) {
+    .flow { grid-template-columns: repeat(4, 1fr); column-gap: 24px; }
+    .step { display: block; border-top: 1px solid var(--ink); }
+    .idx { margin-bottom: 8px; }
+  }
+  .rows { margin-top: 8px; }
+  .row { padding: 16px 0; border-top: 1px solid var(--line); }
+  .row:first-child { border-top: 0; }
+  .rowhead { display: flex; justify-content: space-between; gap: 16px; baseline-shift: baseline; }
+  .rname { font-weight: 600; color: var(--ink); }
+  .rvalue { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .rdetail { color: var(--muted); margin-top: 4px; }
+  .facts { margin-top: 8px; }
+  .factrow { display: grid; grid-template-columns: 1fr; gap: 2px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .factrow:first-child { border-top: 0; }
+  .flabel { font-size: 12px; line-height: 18px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .fvalue { color: var(--body); }
+  @media (min-width: 768px) { .factrow { grid-template-columns: 180px 1fr; gap: 16px; } }
+  ul.find { list-style: none; margin: 10px 0 0; padding: 0; }
+  ul.find li { padding: 6px 0; }
+  a { color: var(--ink); text-underline-offset: 3px; }
+  a:hover { color: #000; }
+  .closing { margin-top: 56px; font-size: 13px; line-height: 20px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 20px; }
+</style>
+</head>
+<body>
+<main class="card">
+  <h1>Harshith builds voice AI that ships</h1>
+  <p class="fact">AI engineer, Bengaluru</p>
+  <p class="intro">2.5+ years shipping production conversational AI: real-time voice and chat agents for enterprise clients, from orchestration to latency, evals and deployment.</p>
+
+  <div class="stats">
+    <div class="stat"><div class="num">0.87 s</div><div class="lab">KB turn latency, down from 2.13 s</div></div>
+    <div class="stat"><div class="num">200</div><div class="lab">concurrent calls, p95 1.5 s, 0 errors (mock model)</div></div>
+    <div class="stat"><div class="num">11/11</div><div class="lab">Indic switch replies, up from 2/13</div></div>
+    <div class="stat"><div class="num">$42</div><div class="lab">a month for tooling, down from $300+</div></div>
+  </div>
+
+  <section>
+    <h2>Ask about Harshith</h2>
+    <p>Pick a question or type one. Answers come from his resume, not a live model.</p>
+    <div class="chips" id="chips"></div>
+    <label class="asklabel" for="q">Your question</label>
+    <div class="askrow">
+      <input id="q" type="text" autocomplete="off">
+      <button class="askbtn" id="askbtn" type="button">Ask</button>
+    </div>
+    <div class="answer" id="answer"><p class="aq" id="aq"></p><p class="aa" id="aa"></p></div>
+  </section>
+
+  <section>
+    <h2>How a voice agent works</h2>
+    <div class="flow">
+      <div class="step"><div class="idx">01</div><div class="st">Listen</div><div class="sd">Phone, web or WhatsApp. Real-time speech to text in Hindi, Telugu, Tamil, Kannada and English.</div></div>
+      <div class="step"><div class="idx">02</div><div class="st">Think</div><div class="sd">A LangGraph runtime picks tools, checks guardrails and answers from a knowledge base.</div></div>
+      <div class="step"><div class="idx">03</div><div class="st">Speak</div><div class="sd">Text to speech streams back fast, with barge-in so callers can interrupt.</div></div>
+      <div class="step"><div class="idx">04</div><div class="st">Prove</div><div class="sd">LLM-as-judge evals and load tests decide what ships.</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Things he has built</h2>
+    <div class="rows">
+      <div class="row"><div class="rowhead"><span class="rname">dcx-bot</span><span class="rvalue">Nouveau Labs</span></div><div class="rdetail">A LangGraph runtime for voice and chat bots. Alongside it, 5+ client demos and pilots: lending collections, IT helpdesk, home-services booking and bank WhatsApp-to-voice-to-human flows.</div></div>
+      <div class="row"><div class="rowhead"><span class="rname">AI Book Concierge</span><span class="rvalue">HarperCollins India</span></div><div class="rdetail">Voice concierge on the OpenAI Realtime API with pgvector RAG over 7,000+ books.</div></div>
+      <div class="row"><div class="rowhead"><span class="rname">Financial PDF pipeline</span><span class="rvalue">Randomwalk AI</span></div><div class="rdetail">Gemini and Docling extract tables from financial documents.</div></div>
+      <div class="row"><div class="rowhead"><span class="rname">Floor-plan extractor</span><span class="rvalue">Randomwalk AI</span></div><div class="rdetail">YOLO and OCR behind FastAPI. 90% accuracy, 75% less manual entry.</div></div>
+      <div class="row"><div class="rowhead"><span class="rname">Indic tool-calling eval</span><span class="rvalue">Nouveau Labs</span></div><div class="rdetail">212 turns across 5 languages and 7 LLMs. GPT-4.1 scored 94% against 84% in the comparison.</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+    <div class="rows">
+      <div class="row"><div class="rowhead"><span class="rname">AI Engineer, Nouveau Labs</span><span class="rvalue">May 2026 to now</span></div><div class="rdetail">Voice and chat agents for enterprise clients over PSTN/SIP, web SDK and WhatsApp. LangGraph runtime, real-time STT, LLM and TTS, Indic languages, guardrails, evals, AWS and Kubernetes. 5+ client demos and pilots.</div></div>
+      <div class="row"><div class="rowhead"><span class="rname">Software Developer, Randomwalk AI</span><span class="rvalue">Jan 2024 to Mar 2026</span></div><div class="rdetail">AI Book Concierge for HarperCollins India (OpenAI Realtime API, pgvector RAG over 7,000+ books). Gemini and Docling PDF pipeline for financial tables. YOLO and OCR floor-plan extractor behind FastAPI.</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Skills</h2>
+    <div class="facts">
+      <div class="factrow"><span class="flabel">Languages</span><span class="fvalue">Python, TypeScript, JavaScript, SQL, C/C++</span></div>
+      <div class="factrow"><span class="flabel">Voice and chat</span><span class="fvalue">PSTN/SIP, WebRTC, WebSockets, Sarvam, Deepgram, Google, Cartesia, barge-in, WhatsApp</span></div>
+      <div class="factrow"><span class="flabel">LLM and GenAI</span><span class="fvalue">LangGraph, MCP, RAG, tool calling, guardrails, LLM-as-judge evals, Langfuse, Azure OpenAI, Gemini</span></div>
+      <div class="factrow"><span class="flabel">Backend</span><span class="fvalue">FastAPI, Flask, async Python, Redis, ScyllaDB, Elasticsearch, PostgreSQL, pgvector</span></div>
+      <div class="factrow"><span class="flabel">DevOps</span><span class="fvalue">AWS (EC2, EKS, S3), Kubernetes, Docker, Argo CD, Jenkins, Nginx, pytest</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <div class="rows">
+      <div class="row"><div class="rowhead"><span class="rname">IIITDM Kancheepuram, Chennai</span><span class="rvalue">2020 to 2024</span></div><div class="rdetail">B.Tech, Computer Science and Engineering. CGPA 8.72.</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Beyond work</h2>
+    <p>Photographer and artist. Plays chess and badminton. Loves getting away on trips.</p>
+  </section>
+
+  <section>
+    <h2>Find him</h2>
+    <ul class="find">
+      <li><a href="mailto:harshith130602@gmail.com">harshith130602@gmail.com</a></li>
+      <li><a href="https://linkedin.com/in/krishna-harshith-a4a11120a">LinkedIn</a></li>
+      <li><a href="https://github.com/ByteTrooper">GitHub: ByteTrooper</a></li>
+    </ul>
+  </section>
+
+  <p class="closing">Built from his resume, Dec 2026. The chat answers from the resume, not a live model.</p>
+</main>
+
+<script>
+const qa = [
+  { q: 'What does he do?', keys: ['do', 'role', 'work', 'who', 'job', 'current'], a: 'He is an AI engineer at Nouveau Labs in Bengaluru. He builds voice and chat agents that talk to enterprise customers over phone, web and WhatsApp.' },
+  { q: 'What has he shipped?', keys: ['ship', 'built', 'project', 'build', 'made'], a: 'dcx-bot, a LangGraph runtime for voice and chat bots. An AI Book Concierge for HarperCollins India. A Gemini and Docling pipeline for financial PDFs. A YOLO and OCR floor-plan extractor.' },
+  { q: 'How fast are his agents?', keys: ['fast', 'latency', 'speed', 'perf', 'load'], a: 'He cut agent KB turns from 2.13 s to 0.87 s and voice first-text p50 is about 1.0 s. A load test held 200 concurrent calls at p95 1.5 s with 0 errors, using a mock model.' },
+  { q: 'Does he work with Indian languages?', keys: ['indic', 'hindi', 'telugu', 'tamil', 'kannada', 'language', 'multilingual'], a: 'Yes. He ran a 212-turn eval in Hindi, Telugu, Tamil, Kannada and English across 7 LLMs, and tuned language rules so switch-to-Indic replies went from 2/13 to 11/11.' },
+  { q: 'Where did he study?', keys: ['college', 'study', 'education', 'degree', 'cgpa', 'iiit', 'university', 'school'], a: 'IIITDM Kancheepuram, Chennai. B.Tech in Computer Science and Engineering, CGPA 8.72, Dec 2020 to Jun 2024.' },
+  { q: 'What is his tech stack?', keys: ['stack', 'tech', 'skill', 'python', 'tools', 'language'], a: 'Python and TypeScript first. LangGraph, MCP, RAG and the OpenAI, Azure and Gemini APIs for LLM work. FastAPI, Redis and PostgreSQL on the backend. AWS, Kubernetes and Argo CD for deployment.' },
+  { q: 'Has he worked with clients?', keys: ['client', 'demo', 'customer', 'deadline'], a: 'Yes. 5+ client demos and pilots in lending collections, IT helpdesk, home-services booking and bank WhatsApp-to-voice-to-human flows.' },
+  { q: 'What does he do outside work?', keys: ['hobby', 'hobbies', 'outside', 'fun', 'photo', 'art', 'chess', 'badminton', 'trip', 'travel', 'free'], a: 'Photography and art. He plays chess and badminton, and he loves going on trips.' },
+  { q: 'How do I reach him?', keys: ['contact', 'reach', 'email', 'hire', 'linkedin', 'github'], a: 'Email harshith130602@gmail.com, or find him on LinkedIn and GitHub (ByteTrooper). Links are below.' }
+];
+const FALLBACK = 'I only know what is on his resume. Try asking about his work, projects, speed, languages, college, stack or how to reach him.';
+
+const chips = document.getElementById('chips');
+qa.forEach((x) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'chip';
+  b.textContent = x.q;
+  b.addEventListener('click', () => find(x.q));
+  chips.appendChild(b);
+});
+
+const input = document.getElementById('q');
+const answer = document.getElementById('answer');
+const aq = document.getElementById('aq');
+const aa = document.getElementById('aa');
+
+function find(s) {
+  const t = s.toLowerCase().trim();
+  const exact = qa.find((x) => x.q.toLowerCase() === t);
+  let best = null;
+  for (const x of qa) {
+    const score = x.keys.reduce((n, k) => n + (t.includes(k) ? k.length : 0), 0);
+    if (score > 0 && (!best || score > best.score)) best = { x, score };
+  }
+  const hit = exact || (best && best.x);
+  aq.textContent = s;
+  aa.textContent = hit ? hit.a : FALLBACK;
+  answer.classList.add('show');
+}
+function ask() { if (input.value.trim()) find(input.value); }
+
+input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); ask(); } });
+document.getElementById('askbtn').addEventListener('click', ask);
+</script>
+</body>
+</html>
