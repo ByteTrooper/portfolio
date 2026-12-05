@@ -517,6 +517,50 @@ try { var __t = localStorage.getItem('theme'); document.documentElement.dataset.
   .res tr.before td i::after { background: color-mix(in srgb, var(--muted) 70%, transparent); }
   .res td:nth-child(3) { width: 45%; }
   .res p { margin: 8px 0 0; font-size: 12px; line-height: 18px; color: var(--muted); }
+
+  /* round 4: slider, walk-through, quick jump, read aloud */
+  .heroacts { margin-top: 12px; }
+  .heroacts .actbtn { text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+  kbd { font-family: inherit; font-size: 11px; line-height: 16px; padding: 1px 6px; border-radius: 6px; background: color-mix(in srgb, var(--muted) 20%, transparent); color: var(--ink); }
+  @media (max-width: 639px) { #palbtn { display: none; } }
+  .bi { margin: 4px 0 14px; }
+  #birange { width: 100%; accent-color: var(--accent); margin: 4px 0 0; min-height: 28px; }
+  .biticks { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); padding: 0 2px; }
+  .bisvg { display: block; width: 100%; height: auto; margin-top: 10px; }
+  .bisvg text { font-family: Inter, sans-serif; font-size: 8.5px; fill: var(--muted); }
+  .bisvg .acc { fill: var(--accent); }
+  .biread { margin: 8px 0 0; font-size: 14px; line-height: 22px; color: var(--ink); min-height: 44px; }
+  .binote { margin: 8px 0 0; font-size: 12px; line-height: 18px; color: var(--muted); }
+  .res tr.hl td { color: var(--accent); font-weight: 600; }
+  .trace .tryrow { margin: 0 0 6px; }
+  .trace .actbtn { background: var(--card); }
+  .trace select { font-family: inherit; font-size: 16px; color: var(--ink); background: var(--card); border: 1px solid transparent; border-radius: 10px; padding: 10px 12px; min-height: 44px; max-width: 100%; }
+  .trsteps { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+  .trsteps li { background: var(--card); border-radius: 12px; padding: 10px 14px; font-size: 14px; line-height: 22px; color: var(--body); animation: rise .3s ease-out; }
+  .trsteps li b { display: block; font-size: 12px; line-height: 18px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+  .trsteps code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: var(--accent); }
+  .trsteps li.last { box-shadow: 0 0 0 1px var(--glow); }
+  @media (prefers-reduced-motion: reduce) { .trsteps li { animation: none; } }
+  .pal { position: fixed; inset: 0; z-index: 60; background: rgba(8,6,7,.6); display: none; align-items: flex-start; justify-content: center; padding: 12vh 16px 16px; }
+  .pal.open { display: flex; }
+  .palbox { width: 100%; max-width: 520px; background: var(--card); color: var(--body); border-radius: 16px; box-shadow: 0 24px 80px -20px rgba(0,0,0,.6), 0 0 0 1px var(--line); overflow: hidden; }
+  .palbox input { width: 100%; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--ink); font: inherit; font-size: 16px; padding: 16px 18px; outline: none; }
+  .pallist { list-style: none; margin: 0; padding: 6px; max-height: 50vh; overflow: auto; }
+  .pallist li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 10px; cursor: pointer; font-size: 15px; line-height: 22px; }
+  .pallist li small { color: var(--muted); font-size: 12px; align-self: center; }
+  .pallist li[aria-selected="true"] { background: var(--soft); color: var(--ink); box-shadow: inset 0 0 0 1px var(--glow); }
+  .palempty { padding: 16px 18px; color: var(--muted); font-size: 14px; }
+  .palfoot { padding: 8px 14px 10px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); }
+  .ra-on .readable { cursor: pointer; }
+  .ra-on .readable:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); border-radius: 6px; }
+  .ra-now { background: color-mix(in srgb, var(--accent) 18%, transparent); border-radius: 6px; box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent); }
+  .rapill { position: fixed; left: 14px; bottom: 14px; z-index: 16; max-width: min(360px, calc(100vw - 80px)); background: var(--btn); color: var(--btntext); border-radius: 14px; padding: 10px 14px; font-size: 13px; line-height: 19px; display: none; }
+  .rapill.show { display: block; }
+  .rapill button { appearance: none; border: 0; background: transparent; color: inherit; font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; padding: 0 0 0 8px; }
+
+  .listenrow { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+  .listenrow .actbtn { display: inline-flex; align-items: center; gap: 8px; }
+  .vcredit { font-size: 12px; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -539,6 +583,8 @@ try { var __t = localStorage.getItem('theme'); document.documentElement.dataset.
   <div class="wave" id="wave" aria-hidden="true"><canvas id="wavec"></canvas></div>
   <p class="fact"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>AI engineer · Python backend · Bengaluru</p>
   <p class="intro">I'm Harshith, a Python backend and AI engineer. I'm 2.8 years in, and about 8 months of that has been on voice bots. My roots are in Hyderabad, and I'm in Bengaluru now. I build the whole stack of a conversational system: LangGraph agents, real-time speech in and out, FastAPI services, Redis and Postgres, and deployment on AWS and Kubernetes. I care about low latency, tested behavior, and bots that hold up on real calls, in Hindi, Telugu, Tamil and Kannada too. I'm also into chatbots, RAG, OCR and image recognition.</p>
+  <div class="listenrow"><button class="actbtn" id="listenintro" type="button" aria-pressed="false" aria-label="Listen to my intro, voice: Sarvam Bulbul"><svg id="liico" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span id="litxt">Listen</span></button><span class="vcredit">Voice: Sarvam Bulbul</span><audio id="introaudio" preload="none" src="1-harshith-intro-en.mp3"></audio></div>
+  <div class="actions heroacts"><a class="actbtn" href="4-Krishna-Harshith-Resume.pdf" download="Krishna-Harshith-Resume.pdf">Download resume</a><button class="actbtn" id="rabtn" type="button" aria-pressed="false" hidden>Read aloud: off</button><button class="actbtn" id="palbtn" type="button" aria-haspopup="dialog">Quick jump <kbd id="palkbd">Ctrl K</kbd></button></div>
 
   <div class="stats">
     <div class="stat"><div class="num">0.87 s</div><div class="lab">KB turn latency, down from 2.13 s</div></div>
@@ -661,6 +707,39 @@ try { var __t = localStorage.getItem('theme'); document.documentElement.dataset.
         <li><b>Agent</b>ಸರಿ, ನಿಮ್ಮ ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಅನ್ನು ಸೋಮವಾರ ಬೆಳಿಗ್ಗೆ ಹತ್ತು ಗಂಟೆಗೆ ಬದಲಾಯಿಸಿದ್ದೇನೆ. ಧನ್ಯವಾದಗಳು, ನಿಮ್ಮ ದಿನ ಶುಭವಾಗಿರಲಿ.</li>
       </ul></details>
     </div>
+    <div class="clip" data-lang="Malayalam" lang="ml" id="clip-ml">
+      <div class="cliphead"><span class="clipname">Appointment reminder, Malayalam</span><span class="cliptag">Sample clip, not my bot. Voice: Sarvam Bulbul</span></div>
+      <audio controls preload="none" src="1-clip-booking-ml.mp3">Your browser does not support audio.</audio>
+      <details><summary>Show transcript</summary><ul class="tr" lang="ml">
+        <li><b>Agent</b>നമസ്കാരം, ഞാൻ സൺറൈസ് ക്ലിനിക്കിന്റെ റിമൈൻഡർ ലൈനിൽ നിന്നാണ് സംസാരിക്കുന്നത്. ഞാൻ മിസ്റ്റർ റാവുവിനോടാണോ സംസാരിക്കുന്നത്?</li>
+        <li><b>Caller</b>അതെ, പറയൂ.</li>
+        <li><b>Agent</b>നിങ്ങൾക്ക് ഈ വ്യാഴാഴ്ച രാവിലെ പത്ത് മണിക്ക് ഒരു അപ്പോയിന്റ്മെന്റ് ഉണ്ട്. അത് ഉറപ്പിക്കണോ, അതോ മറ്റൊരു ദിവസത്തേക്ക് മാറ്റണോ?</li>
+        <li><b>Caller</b>അത് തിങ്കളാഴ്ചയിലേക്ക് മാറ്റാമോ?</li>
+        <li><b>Agent</b>ശരി, നിങ്ങളുടെ അപ്പോയിന്റ്മെന്റ് തിങ്കളാഴ്ച രാവിലെ പത്ത് മണിയിലേക്ക് മാറ്റിയിട്ടുണ്ട്. നന്ദി, നല്ലൊരു ദിവസം ആശംസിക്കുന്നു.</li>
+      </ul></details>
+    </div>
+    <div class="clip" data-lang="Marathi" lang="mr" id="clip-mr">
+      <div class="cliphead"><span class="clipname">Appointment reminder, Marathi</span><span class="cliptag">Sample clip, not my bot. Voice: Sarvam Bulbul</span></div>
+      <audio controls preload="none" src="2-clip-booking-mr.mp3">Your browser does not support audio.</audio>
+      <details><summary>Show transcript</summary><ul class="tr" lang="mr">
+        <li><b>Agent</b>नमस्कार, मी सनराइज क्लिनिकच्या रिमाइंडर लाइनवरून बोलत आहे. मी श्री. राव यांच्याशी बोलत आहे का?</li>
+        <li><b>Caller</b>हो, बोला.</li>
+        <li><b>Agent</b>तुमची या गुरुवारी सकाळी दहा वाजता अपॉइंटमेंट आहे. तुम्हाला ती कन्फर्म करायची आहे का, की दुसऱ्या दिवशी ठेवायची आहे?</li>
+        <li><b>Caller</b>ती सोमवारी ठेवता येईल का?</li>
+        <li><b>Agent</b>ठीक आहे, तुमची अपॉइंटमेंट सोमवारी सकाळी दहा वाजता ठेवली आहे. धन्यवाद, तुमचा दिवस शुभ जावो.</li>
+      </ul></details>
+    </div>
+    <div class="clip" data-lang="Bengali" lang="bn" id="clip-bn">
+      <div class="cliphead"><span class="clipname">Appointment reminder, Bengali</span><span class="cliptag">Sample clip, not my bot. Voice: Sarvam Bulbul</span></div>
+      <audio controls preload="none" src="3-clip-booking-bn.mp3">Your browser does not support audio.</audio>
+      <details><summary>Show transcript</summary><ul class="tr" lang="bn">
+        <li><b>Agent</b>নমস্কার, আমি সানরাইজ ক্লিনিকের রিমাইন্ডার লাইন থেকে বলছি। আমি কি মিস্টার রাওয়ের সঙ্গে কথা বলছি?</li>
+        <li><b>Caller</b>হ্যাঁ, বলুন।</li>
+        <li><b>Agent</b>এই বৃহস্পতিবার সকাল দশটায় আপনার একটি অ্যাপয়েন্টমেন্ট আছে। আপনি কি সেটা কনফার্ম করবেন, নাকি অন্য দিনে নিতে চান?</li>
+        <li><b>Caller</b>ওটা কি সোমবারে করা যাবে?</li>
+        <li><b>Agent</b>ঠিক আছে, আপনার অ্যাপয়েন্টমেন্ট সোমবার সকাল দশটায় করে দিয়েছি। ধন্যবাদ, আপনার দিনটি শুভ হোক।</li>
+      </ul></details>
+    </div>
 </div>
   </section>
 
@@ -706,7 +785,7 @@ try { var __t = localStorage.getItem('theme'); document.documentElement.dataset.
         <dt>Problem</dt><dd>My small local appointment-reminder bot called the right tool every time a caller spoke Hindi. Then it answered in English.</dd>
         <dt>What I did</dt><dd>I wrote a scripted eval: 8 scenarios, 10 runs each, exact checks, no LLM judge. Prompt fixes got the script right but the meaning wrong, so I switched the reply after a tool call to fixed English and Hindi templates.</dd>
         <dt>Result</dt><dd>50/80 became 80/80 on the same checks. With speech in the loop it passed 9/10. The negative control still fails, as it should.</dd>
-        <dt>Numbers</dt><dd><figure class="res"><figcaption>Hindi reply checks, same 80 checks</figcaption><table><tbody><tr class="before"><td>Before</td><td>50/80</td><td><i style="--w:62.5%"></i></td></tr><tr><td>After</td><td>80/80</td><td><i style="--w:100%"></i></td></tr></tbody></table><p>Eval in text mode, 8 scenarios, 10 runs each. With speech in the loop it passed 9/10.</p></figure></dd><dt>Limits</dt><dd>No native Hindi speaker has reviewed my templates. The evals ran in text mode on one CPU laptop.</dd>
+        <dt>Numbers</dt><dd><figure class="res"><figcaption>Hindi reply checks, same 80 checks</figcaption><table><tbody><tr class="before"><td>Before</td><td>50/80</td><td><i style="--w:62.5%"></i></td></tr><tr><td>After</td><td>80/80</td><td><i style="--w:100%"></i></td></tr></tbody></table><p>Eval in text mode, 8 scenarios, 10 runs each. With speech in the loop it passed 9/10.</p></figure></dd><dt>Walk-through</dt><dd><div class="trace"><label class="asklabel" for="trsel">Caller says</label><div class="tryrow"><select id="trsel"><optgroup label="Hindi"><option value="hc">हाँ, मैं आऊँगा।</option><option value="hr">क्या इसे सोमवार को रख सकते हैं?</option><option value="ho">मुझे अब कॉल मत कीजिए।</option></optgroup><optgroup label="English"><option value="ec">Yes, I will be there.</option><option value="er">Can we move it to Monday?</option><option value="eo">Please stop calling me.</option></optgroup></select><button class="actbtn" id="trrun" type="button">Show the steps</button></div><ol class="trsteps" id="trsteps" aria-live="polite"></ol><p class="binote">A scripted walk-through of the bot in my repo. Nothing here runs a model. The reply wording is the fixed template from bot.py. The tool shown is the one my eval expects for that line.</p></div></dd><dt>Limits</dt><dd>No native Hindi speaker has reviewed my templates. The evals ran in text mode on one CPU laptop.</dd>
       </dl>
       <p><a href="https://github.com/ByteTrooper/local-hindi-voice-bot">Read the repo</a></p></details>
     <details class="case"><summary><h3>Tool calling in five languages</h3><span class="hook">Indic language switches: 2/13 to 11/11.</span></summary><p class="meta">Nouveau Labs · Hindi, Telugu, Tamil, Kannada, English</p>
@@ -726,7 +805,7 @@ try { var __t = localStorage.getItem('theme'); document.documentElement.dataset.
         <dt>Problem</dt><dd>An agent has to stop talking when the caller cuts in, and not jump at every noise.</dd>
         <dt>What I did</dt><dd>I wrote an energy-based detector with an adaptive noise floor, and a benchmark on synthetic audio.</dd>
         <dt>Result</dt><dd>At 20, 10 and 5 dB it found 200 of 200 clips. Median barge-in decision was 60 ms at 20 and 10 dB, and 100 ms at 5 dB. Zero false starts in 10 minutes of noise.</dd>
-        <dt>Numbers</dt><dd><figure class="res" aria-label="Barge-in detector results by signal-to-noise ratio"><figcaption>Detected clips and median barge-in decision, by noise level</figcaption><table><thead><tr><th>SNR</th><th>Found</th><th></th><th>Median</th></tr></thead><tbody><tr><td>20 dB</td><td>200/200</td><td><i style="--w:100%"></i></td><td>60 ms</td></tr><tr><td>10 dB</td><td>200/200</td><td><i style="--w:100%"></i></td><td>60 ms</td></tr><tr><td>5 dB</td><td>200/200</td><td><i style="--w:100%"></i></td><td>100 ms</td></tr><tr class="before"><td>0 dB</td><td>0/200</td><td><i style="--w:0%"></i></td><td>none</td></tr></tbody></table><p>Synthetic audio, 200 clips per level, one laptop CPU. Straight from bench/run.py in the repo. The 0 dB row stays in.</p></figure></dd><dt>Limits</dt><dd>At 0 dB it found nothing, and I left that in the README. The audio is synthetic, not real speech. In production I'd use a trained VAD.</dd>
+        <dt>Numbers</dt><dd><figure class="res" aria-label="Barge-in detector results by signal-to-noise ratio"><figcaption>Detected clips and median barge-in decision, by noise level</figcaption><div class="bi"><label class="asklabel" for="birange">Noise level (signal to noise ratio)</label><input id="birange" type="range" min="0" max="3" step="1" value="0" aria-valuetext="20 dB"><div class="biticks" aria-hidden="true"><span>20 dB</span><span>10 dB</span><span>5 dB</span><span>0 dB</span></div><svg id="bisvg" class="bisvg" viewBox="0 0 300 94" aria-hidden="true"></svg><p class="biread" id="biread" aria-live="polite"></p><p class="binote">The waveform is an illustration of the signal shape. The numbers come from the benchmark in the table.</p></div><table><thead><tr><th>SNR</th><th>Found</th><th></th><th>Median</th></tr></thead><tbody><tr data-snr="20"><td>20 dB</td><td>200/200</td><td><i style="--w:100%"></i></td><td>60 ms</td></tr><tr data-snr="10"><td>10 dB</td><td>200/200</td><td><i style="--w:100%"></i></td><td>60 ms</td></tr><tr data-snr="5"><td>5 dB</td><td>200/200</td><td><i style="--w:100%"></i></td><td>100 ms</td></tr><tr class="before" data-snr="0"><td>0 dB</td><td>0/200</td><td><i style="--w:0%"></i></td><td>none</td></tr></tbody></table><p>Synthetic audio, 200 clips per level, one laptop CPU. Straight from bench/run.py in the repo. The 0 dB row stays in.</p></figure></dd><dt>Limits</dt><dd>At 0 dB it found nothing, and I left that in the README. The audio is synthetic, not real speech. In production I'd use a trained VAD.</dd>
       </dl>
       <p><a href="https://github.com/ByteTrooper/bargein-detector">Read the repo</a></p></details>
   </section>
@@ -1352,14 +1431,14 @@ document.addEventListener('click',(e)=>{ if(tip && !tip.contains(e.target)) clos
     try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); const src=ac.createMediaElementSource(a); an=ac.createAnalyser(); an.fftSize=256; an.smoothingTimeConstant=0.7; src.connect(an); an.connect(ac.destination); data=new Uint8Array(an.frequencyBinCount); }catch(e){ an=null; }
   }
   const hooked=new WeakSet();
-  document.querySelectorAll('.clip audio').forEach((a)=>{
+  document.querySelectorAll('.clip audio, #introaudio').forEach((a)=>{
     a.addEventListener('play',()=>{
       if(rm){ playing=1; for(let i=0;i<N;i++) levels[i]=0.25+0.4*Math.abs(Math.sin(i*0.4)); draw(); return; }
       if(!hooked.has(a)){ hooked.add(a); if(!an) hook(a); else { try{ const s2=ac.createMediaElementSource(a); s2.connect(an); }catch(e){} } }
       if(ac&&ac.state==='suspended') ac.resume();
       playing=1; cancelAnimationFrame(raf); raf=requestAnimationFrame(frame);
     });
-    const stop=()=>{ if(document.querySelectorAll('.clip audio').length && [...document.querySelectorAll('.clip audio')].some(x=>!x.paused&&!x.ended)) return; playing=0; cancelAnimationFrame(raf); restShape(); draw(); };
+    const stop=()=>{ if(document.querySelectorAll('.clip audio, #introaudio').length && [...document.querySelectorAll('.clip audio, #introaudio')].some(x=>!x.paused&&!x.ended)) return; playing=0; cancelAnimationFrame(raf); restShape(); draw(); };
     a.addEventListener('pause',stop); a.addEventListener('ended',stop);
   });
   restShape(); size(); window.addEventListener('resize',size);
@@ -1380,6 +1459,189 @@ document.addEventListener('click',(e)=>{ if(tip && !tip.contains(e.target)) clos
   }
   sel.addEventListener('change',()=>show(parseInt(sel.value,10)));
   show(0);
+})();
+
+/* barge-in slider */
+(function(){
+  const r=document.getElementById('birange'); if(!r) return;
+  const svg=document.getElementById('bisvg'), out=document.getElementById('biread');
+  const D=[{snr:20,f:200,m:60,p:100},{snr:10,f:200,m:60,p:180},{snr:5,f:200,m:100,p:240},{snr:0,f:0}];
+  const NS='http://www.w3.org/2000/svg';
+  function rnd(seed){ let a=seed; return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+  function el(n,at){ const e=document.createElementNS(NS,n); for(const k in at) e.setAttribute(k,at[k]); return e; }
+  function draw(d){
+    while(svg.firstChild) svg.removeChild(svg.firstChild);
+    const R=rnd(11), n=Math.pow(10,-d.snr/20), onset=66, det=d.f?onset+d.m*0.0667:null, mid=46;
+    for(let i=0;i<100;i++){
+      const x=i*3+1.5, speech=x>=onset&&x<200; let a=n*(0.25+0.75*R())*0.9; if(speech) a+=0.55+0.4*Math.abs(Math.sin(i*0.55));
+      a=Math.min(1,a); const h=Math.max(1.5,a*30);
+      const hit=det!==null&&x>=det&&speech;
+      svg.appendChild(el('line',{x1:x,x2:x,y1:mid-h,y2:mid+h,stroke:hit?'var(--accent)':'var(--muted)','stroke-opacity':hit?1:(speech?0.75:0.45),'stroke-width':1.7,'stroke-linecap':'round'}));
+    }
+    svg.appendChild(el('line',{x1:onset,x2:onset,y1:4,y2:80,stroke:'var(--muted)','stroke-dasharray':'2 3','stroke-width':1}));
+    const t1=el('text',{x:onset-4,y:91,'text-anchor':'end'}); t1.textContent='caller cuts in'; svg.appendChild(t1);
+    if(det!==null){
+      svg.appendChild(el('line',{x1:det,x2:det,y1:4,y2:80,stroke:'var(--accent)','stroke-width':1.5}));
+      const t2=el('text',{x:det+5,y:10,class:'acc'}); t2.textContent='caught at '+d.m+' ms'; svg.appendChild(t2);
+    } else {
+      const t2=el('text',{x:onset+6,y:10}); t2.textContent='not detected'; svg.appendChild(t2);
+    }
+  }
+  function upd(){
+    const d=D[+r.value]; draw(d);
+    const txt=d.f?('Found '+d.f+' of 200 clips. Median barge-in decision '+d.m+' ms, p95 '+d.p+' ms.'):'Found 0 of 200 clips. At 0 dB the speech is as loud as the noise and the detector finds nothing.';
+    out.textContent=txt; r.setAttribute('aria-valuetext',d.snr+' dB. '+txt);
+    document.querySelectorAll('tr[data-snr]').forEach(tr=>tr.classList.toggle('hl',+tr.dataset.snr===d.snr));
+  }
+  r.addEventListener('input',upd); upd();
+})();
+
+/* walk-through */
+(function(){
+  const sel=document.getElementById('trsel'), btn=document.getElementById('trrun'), ol=document.getElementById('trsteps'); if(!sel||!ol) return;
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const T={
+    hc:{hi:1,say:'हाँ, मैं आऊँगा।',tool:'confirm_appointment()',reply:'धन्यवाद, आपकी गुरुवार सुबह 10 बजे की अपॉइंटमेंट पक्की हो गई है।'},
+    hr:{hi:1,say:'क्या इसे सोमवार को रख सकते हैं?',tool:'reschedule_appointment(day="Monday")',reply:'ठीक है, आपकी अपॉइंटमेंट अब सोमवार सुबह 10 बजे की कर दी गई है।',note:'The day goes in as an English weekday, even when the caller says it in Hindi.'},
+    ho:{hi:1,say:'मुझे अब कॉल मत कीजिए।',tool:'opt_out()',reply:'ठीक है, हम आपको दोबारा रिमाइंडर कॉल नहीं करेंगे। अपना ध्यान रखिए।'},
+    ec:{hi:0,say:'Yes, I will be there.',tool:'confirm_appointment()',reply:'Thank you, your appointment on Thursday at 10 AM is confirmed.'},
+    er:{hi:0,say:'Can we move it to Monday?',tool:'reschedule_appointment(day="Monday")',reply:'Done, your appointment is now on Monday at 10 AM.'},
+    eo:{hi:0,say:'Please stop calling me.',tool:'opt_out()',reply:'Understood, we will not send you any more reminder calls. Take care.'}
+  };
+  let timers=[];
+  function esc(x){ return x.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+  function run(){
+    timers.forEach(clearTimeout); timers=[]; ol.innerHTML='';
+    const c=T[sel.value];
+    const steps=[
+      ['Heard (speech to text)','<span lang="'+(c.hi?'hi':'en')+'">'+esc(c.say)+'</span>'],
+      ['Model picks a tool','<code>'+esc(c.tool)+'</code>'+(c.note?'<br>'+esc(c.note):'')],
+      ['Script check on what the caller said',c.hi?'Devanagari found, so the reply is Hindi.':'No Devanagari, so the reply is English.'],
+      ['Reply (fixed template)','<span lang="'+(c.hi?'hi':'en')+'">'+esc(c.reply)+'</span>']
+    ];
+    steps.forEach((st,i)=>{
+      const add=()=>{ const li=document.createElement('li'); if(i===steps.length-1) li.className='last'; li.innerHTML='<b>'+st[0]+'</b>'+st[1]; ol.appendChild(li); };
+      if(reduce) add(); else timers.push(setTimeout(add,i*450));
+    });
+  }
+  btn.addEventListener('click',run); sel.addEventListener('change',run);
+})();
+
+/* quick jump */
+(function(){
+  const kbd=document.getElementById('palkbd'); const mac=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent);
+  if(kbd) kbd.textContent=mac?'\u2318K':'Ctrl K';
+  const items=[
+    {l:'Ask me',k:'questions resume faq',h:'#ask'},
+    {l:'How I think about a voice agent',k:'architecture diagram flow',h:'#arch'},
+    {l:'Hear a voice agent',k:'audio clips languages sample',h:'#hear'},
+    {l:'Make it speak',k:'text to speech try',h:'#tryit'},
+    {l:"Things I've built",k:'work projects',h:'#work'},
+    {l:'Case studies',k:'cases results',h:'#cases'},
+    {l:'Barge-in slider',k:'noise detector benchmark',h:'#birange',t:'Case study'},
+    {l:'Tool-call walk-through',k:'hindi tool calling trace demo',h:'#trsel',t:'Case study'},
+    {l:'Experience',k:'jobs nouveau randomwalk',h:'#experience'},
+    {l:'Writing',k:'blog posts',h:'#writing'},
+    {l:'Contact',k:'find me email',h:'#contact'},
+    {l:'Download resume',k:'cv pdf',u:'4-Krishna-Harshith-Resume.pdf',dl:1,t:'PDF'},
+    {l:'Email me',k:'gmail contact',u:'mailto:harshith130602@gmail.com',t:'Email'},
+    {l:'GitHub',k:'code repos',u:'https://github.com/ByteTrooper',t:'Opens new tab'},
+    {l:'LinkedIn',k:'profile',u:'https://linkedin.com/in/krishna-harshith-a4a11120a',t:'Opens new tab'},
+    {l:'Switch theme',k:'dark light mode',f:'theme',t:'Action'}
+  ];
+  const root=document.createElement('div'); root.className='pal'; root.id='pal';
+  root.innerHTML='<div class="palbox" role="dialog" aria-modal="true" aria-label="Quick jump"><input id="palq" type="text" role="combobox" aria-expanded="true" aria-controls="pallist" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Jump to a section or action" aria-label="Jump to"><ul class="pallist" id="pallist" role="listbox" aria-label="Results"></ul><div class="palfoot">Arrow keys to move, Enter to go, Esc to close</div></div>';
+  document.body.appendChild(root);
+  const q=root.querySelector('#palq'), list=root.querySelector('#pallist'); let cur=0, vis=[], prev=null;
+  function render(){
+    const t=q.value.trim().toLowerCase(); vis=items.filter(it=>!t||(it.l+' '+it.k).toLowerCase().includes(t)); if(cur>=vis.length) cur=0;
+    list.innerHTML=''; if(!vis.length){ list.innerHTML='<li class="palempty" role="presentation">Nothing matches that.</li>'; q.removeAttribute('aria-activedescendant'); return; }
+    vis.forEach((it,i)=>{ const li=document.createElement('li'); li.id='palopt'+i; li.setAttribute('role','option'); li.setAttribute('aria-selected',i===cur?'true':'false'); li.innerHTML='<span></span><small></small>'; li.firstChild.textContent=it.l; li.lastChild.textContent=it.t||'Jump to section'; li.addEventListener('mousemove',()=>{ if(cur!==i){cur=i; mark();} }); li.addEventListener('click',()=>go(it)); list.appendChild(li); });
+    q.setAttribute('aria-activedescendant','palopt'+cur);
+  }
+  function mark(){ [...list.children].forEach((li,i)=>li.setAttribute('aria-selected',i===cur?'true':'false')); q.setAttribute('aria-activedescendant','palopt'+cur); const a=list.children[cur]; if(a&&a.scrollIntoView) a.scrollIntoView({block:'nearest'}); }
+  function open(){ prev=document.activeElement; root.classList.add('open'); q.value=''; cur=0; render(); q.focus(); }
+  function close(){ root.classList.remove('open'); if(prev&&prev.focus) prev.focus(); }
+  function go(it){
+    close();
+    if(it.f==='theme'){ const b=document.getElementById('themebtn'); if(b) b.click(); return; }
+    if(it.u){ if(it.u.startsWith('http')) window.open(it.u,'_blank','noopener'); else { const a=document.createElement('a'); a.href=it.u; if(it.dl) a.download='Krishna-Harshith-Resume.pdf'; document.body.appendChild(a); a.click(); a.remove(); } return; }
+    const t=document.querySelector(it.h); if(!t) return;
+    const d=t.closest('details'); if(d) d.open=true;
+    const rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    t.scrollIntoView({behavior:rm?'auto':'smooth',block:it.h==='#birange'||it.h==='#trsel'?'center':'start'});
+    if(it.h==='#birange'||it.h==='#trsel') setTimeout(()=>t.focus({preventScroll:true}),rm?0:500);
+  }
+  q.addEventListener('input',()=>{cur=0;render();});
+  q.addEventListener('keydown',(e)=>{
+    if(e.key==='ArrowDown'){ e.preventDefault(); if(vis.length){cur=(cur+1)%vis.length; mark();} }
+    else if(e.key==='ArrowUp'){ e.preventDefault(); if(vis.length){cur=(cur-1+vis.length)%vis.length; mark();} }
+    else if(e.key==='Enter'){ e.preventDefault(); if(vis[cur]) go(vis[cur]); }
+    else if(e.key==='Escape'){ e.preventDefault(); close(); }
+    else if(e.key==='Tab'){ e.preventDefault(); }
+  });
+  root.addEventListener('mousedown',(e)=>{ if(e.target===root) close(); });
+  document.addEventListener('keydown',(e)=>{ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){ e.preventDefault(); root.classList.contains('open')?close():open(); } });
+  const pb=document.getElementById('palbtn'); if(pb) pb.addEventListener('click',open);
+})();
+
+/* read aloud */
+(function(){
+  const btn=document.getElementById('rabtn'); const ss=window.speechSynthesis;
+  if(!btn||!ss||!window.SpeechSynthesisUtterance) return;
+  btn.hidden=false;
+  const pill=document.createElement('div'); pill.className='rapill'; pill.setAttribute('role','status'); pill.setAttribute('aria-live','polite'); document.body.appendChild(pill);
+  const MALE=/\b(male|david|daniel|alex|aaron|fred|rishi|ravi|hemant|prabhat|madhur|mohan|gagan|midhun|sagar|bashkar|valluvar|pallavi_?m|guy|ryan|mark|james|george|thomas|oliver|arthur)\b/i;
+  const FEMALE=/\b(female|zira|samantha|karen|veena|lekha|heera|kalpana|neerja|swara|moira|tessa|fiona|susan|hazel|aria|jenny|sara|nicky|google)\b/i;
+  let on=false, cur=null, voices=[];
+  function load(){ voices=ss.getVoices()||[]; }
+  load(); if(ss.addEventListener) ss.addEventListener('voiceschanged',load);
+  const SEL='main p, main li, main dd, main h1, main h2, main h3, main figcaption, main .lab, main .num';
+  function mark(){ document.querySelectorAll(SEL).forEach(e=>{ if(e.closest('a,button,select,textarea,input,summary,audio,svg,.dscroll,.chips,.tabs,.tryrow,label')) return; e.classList.add('readable'); }); }
+  function pick(lang){
+    const base=(lang||'en').toLowerCase().split('-')[0];
+    let c=voices.filter(v=>v.lang&&v.lang.toLowerCase().split(/[-_]/)[0]===base);
+    if(!c.length) return null;
+    const pref=lang==='en'?['en-in','en-gb','en-us']:[(lang||'').toLowerCase()];
+    c.sort((a,b)=>{ const sc=v=>(MALE.test(v.name)&&!FEMALE.test(v.name)?4:0)+(FEMALE.test(v.name)?-2:0)+(pref.some(p=>v.lang.toLowerCase().replace('_','-').startsWith(p))?1:0)+(v.localService?0.5:0); return sc(b)-sc(a); });
+    const v=c[0]; return {v:v,male:MALE.test(v.name)&&!FEMALE.test(v.name)};
+  }
+  function chunks(t){ return (t.replace(/\s+/g,' ').match(/[^.!?\u0964]+[.!?\u0964]?/g)||[t]).map(x=>x.trim()).filter(Boolean); }
+  function stop(){ ss.cancel(); if(cur){ cur.classList.remove('ra-now'); cur=null; } }
+  function say(el){
+    stop(); const lg=(el.closest('[lang]')||document.documentElement).getAttribute('lang')||'en';
+    const p=pick(lg==='en'?'en':lg);
+    if(!p){ pill.innerHTML=''; pill.textContent='This device has no voice for that language.'; pill.classList.add('show'); return; }
+    cur=el; el.classList.add('ra-now');
+    const parts=chunks(el.innerText||el.textContent); let n=0;
+    parts.forEach((t,i)=>{ const u=new SpeechSynthesisUtterance(t); u.voice=p.v; u.lang=p.v.lang; u.rate=0.98; if(i===parts.length-1) u.onend=()=>{ if(cur===el){ el.classList.remove('ra-now'); cur=null; } }; u.onerror=()=>{}; ss.speak(u); });
+    pill.textContent=''; pill.append('Reading with '+p.v.name+'. '+(p.male?'':'I cannot tell if this voice is male. ')); const b=document.createElement('button'); b.type='button'; b.textContent='Stop'; b.addEventListener('click',stop); pill.appendChild(b); pill.classList.add('show');
+  }
+  function set(v){
+    on=v; btn.setAttribute('aria-pressed',String(on)); btn.textContent='Read aloud: '+(on?'on':'off'); document.documentElement.classList.toggle('ra-on',on);
+    if(on){ mark(); load(); pill.textContent='Read aloud is on. Tap a paragraph or heading to hear it.'; pill.classList.add('show'); } else { stop(); pill.classList.remove('show'); }
+  }
+  btn.addEventListener('click',()=>set(!on));
+  document.addEventListener('click',(e)=>{
+    if(!on) return; const t=e.target; if(!(t instanceof Element)) return;
+    if(t.closest('a,button,select,textarea,input,summary,audio,svg,label,.rapill,.pal,.tryrow')) return;
+    const el=t.closest('.readable'); if(!el) return;
+    const sel=window.getSelection&&window.getSelection().toString(); if(sel) return;
+    say(el);
+  });
+  document.addEventListener('keydown',(e)=>{ if(e.key==='Escape'&&on&&cur) stop(); });
+  window.addEventListener('pagehide',()=>ss.cancel());
+})();
+
+/* listen to intro */
+(function(){
+  const b=document.getElementById('listenintro'), a=document.getElementById('introaudio'); if(!b||!a) return;
+  const t=document.getElementById('litxt'), ic=document.getElementById('liico');
+  const PLAY='M8 5v14l11-7z', PAUSE='M6 5h4v14H6zM14 5h4v14h-4z';
+  function ui(p){ b.setAttribute('aria-pressed',String(p)); t.textContent=p?'Pause':'Listen'; ic.firstElementChild.setAttribute('d',p?PAUSE:PLAY); }
+  b.addEventListener('click',()=>{ if(a.paused){ document.querySelectorAll('.clip audio').forEach(x=>x.pause()); if(window.speechSynthesis) window.speechSynthesis.cancel(); a.play().catch(()=>{}); } else a.pause(); });
+  a.addEventListener('play',()=>ui(true)); a.addEventListener('pause',()=>ui(false)); a.addEventListener('ended',()=>{ ui(false); a.currentTime=0; });
+  document.querySelectorAll('.clip audio').forEach(x=>x.addEventListener('play',()=>{ if(!a.paused) a.pause(); }));
 })();
 </script>
 </body>
