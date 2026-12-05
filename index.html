@@ -407,6 +407,28 @@ try { var __t = localStorage.getItem('theme'); document.documentElement.dataset.
   @media (max-width: 600px) { section { margin-top: 34px; } .pipe li { margin-bottom: 14px; padding-top: 10px; padding-bottom: 10px; } .pipe li::after { height: 14px; } }
   .brand { white-space: nowrap; } .brole { font-family: Inter, system-ui, sans-serif; font-size: 13px; color: var(--muted); font-weight: 400; letter-spacing: 0; }
   @media (max-width: 340px) { .brole { display: none; } }
+
+  .dg { margin-top: 14px; }
+  .dleg { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--muted); align-items: center; }
+  .dleg .dtap { margin-left: auto; color: var(--accent); }
+  .ld { display: inline-block; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--muted); margin-right: 6px; vertical-align: -1px; }
+  .ld.mine { background: var(--accent); border-color: var(--accent); }
+  .lane { margin-top: 16px; }
+  .lh { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 0 0 8px; }
+  .drow { align-items: stretch; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .blk { margin: 0; align-self: stretch; width: auto; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; appearance: none; font: inherit; text-align: left; color: var(--ink); background: var(--card); border: 1px solid var(--edge); border-radius: 12px; padding: 10px 12px 10px 26px; cursor: pointer; position: relative; min-height: 56px; transition: border-color .15s, background .15s; }
+  .blk::before { content: ''; position: absolute; left: 10px; top: 15px; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--muted); }
+  .blk.mine::before { background: var(--accent); border-color: var(--accent); }
+  .blk b { display: block; font-size: 14px; line-height: 20px; font-weight: 600; }
+  .blk i { display: block; font-style: normal; font-size: 12px; line-height: 16px; color: var(--muted); margin-top: 2px; }
+  .blk:hover { border-color: var(--muted); }
+  .blk[aria-pressed="true"] { border-color: var(--accent); background: var(--soft); }
+  .blk:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .dnote { position: sticky; bottom: 12px; margin-top: 16px; background: var(--soft); border: 1px solid var(--accent); border-radius: 12px; padding: 12px 14px; font-size: 14px; line-height: 21px; color: var(--body); box-shadow: 0 6px 24px rgba(0,0,0,.35); }
+  .dnote b { color: var(--ink); }
+  @media (min-width: 760px) { .drow { grid-template-columns: repeat(var(--c), 1fr); } }
+  @media (max-width: 759px) { .drow .blk:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+  .lane:first-of-type .blk:not(:last-child)::after { content: ''; }
 </style>
 </head>
 <body>
@@ -470,16 +492,16 @@ try { var __t = localStorage.getItem('theme'); document.documentElement.dataset.
   </section>
 
   <section id="arch">
-    <h2>How I think about the pipeline</h2>
-    <p class="sub">The general shape of a real-time voice agent, as I picture it. Not one specific system.</p>
-    <ol class="pipe">
-      <li><div class="pt">Transport</div><div class="pd">Phone (PSTN/SIP), browser (WebRTC) or WhatsApp. Audio arrives in small frames.</div></li>
-      <li><div class="pt">Turn detection</div><div class="pd">Has the caller finished? Often the biggest single delay.</div><span class="pm">Watch: end of speech</span></li>
-      <li><div class="pt">Speech to text</div><div class="pd">Streams words while they talk. Each Indian language needs its own testing.</div></li>
-      <li><div class="pt">LLM, tools, guardrails</div><div class="pd">Picks a tool or writes the reply. Facts come from a knowledge base.</div></li>
-      <li><div class="pt">Text to speech</div><div class="pd">Starts on the first clause, not the whole answer.</div><span class="pm">Watch: first audio</span></li>
-      <li><div class="pt">Back to the caller</div><div class="pd">Same transport out, then back to listening.</div></li>
-    </ol>
+    <h2>How I think about a voice agent</h2>
+    <p class="sub">The general shape, as I picture it. Not one specific system.</p>
+    <div class="dg" id="dg">
+<div class="dleg"><span><i class="ld mine"></i>I've done this</span><span><i class="ld"></i>How I think about it</span><span class="dtap">Tap a block</span></div>
+<div class="lane"><div class="lh">The call, in order</div><div class="drow" style="--c:6"><button class="blk mine" type="button" data-n="Audio comes in as small frames. I've wired phone, web SDK and WhatsApp for clients, and debugged the SIP path when calls went silent."><b>Transport</b><i>PSTN/SIP · WebRTC · WhatsApp</i></button><button class="blk" type="button" data-n="Has the caller finished? A fixed silence timer is simple but slow. Newer setups also read the words so far. Often the biggest single delay."><b>Turn detection</b><i>VAD · endpointing</i></button><button class="blk mine" type="button" data-n="If the caller talks over the agent, stop speaking, drop the queued audio and listen. I wrote a small detector for this, and it fails at 0 dB. The README says so."><b>Barge-in</b><i>stop on interrupt</i></button><button class="blk mine" type="button" data-n="Words arrive while they talk, so the transcript is nearly ready when they stop. I've used Sarvam, Deepgram, Google and Cartesia, and I test each Indian language on its own."><b>Streaming STT</b><i>words as they speak</i></button><button class="blk" type="button" data-n="One prompt, a clear language rule, and a way to pick a model per turn. Small model for easy turns, bigger one when needed. This is how I think about it, not a claim about my systems."><b>LLM</b><i>prompt · routing</i></button><button class="blk mine" type="button" data-n="Speech starts on the first clause, not the whole answer. Fixed lines like greetings can be pre-rendered. Provider can be set per tenant."><b>Streaming TTS</b><i>first clause out fast</i></button></div></div>
+<div class="lane"><div class="lh">What the brain leans on</div><div class="drow" style="--c:5"><button class="blk mine" type="button" data-n="The model picks a tool and fills the arguments. Anything with a side effect waits for a final transcript. I built tool-calling agents and tested them in five languages."><b>Tool calling</b><i>bookings · lookups · MCP</i></button><button class="blk mine" type="button" data-n="Answers come from a knowledge base, not memory. I've built pgvector RAG over 7,000+ books and KB retrieval in dcx-bot."><b>RAG and knowledge base</b><i>pgvector · search</i></button><button class="blk mine" type="button" data-n="State per call in Redis, durable data in Postgres. Caching repeated lookups saves a round trip. I've run both, and tested a Redis outage on purpose."><b>Session state and cache</b><i>Redis · Postgres</i></button><button class="blk mine" type="button" data-n="Strict structured outputs, grounding checks, flow validation before publish. Guardrails check what goes out, not just what comes in."><b>Guardrails</b><i>validate in and out</i></button><button class="blk mine" type="button" data-n="A 429 or a bad turn falls back to another model or a safe line. When the bot is stuck, it hands off to a person. I've debugged transfer-to-human chains."><b>Fallbacks and handoff</b><i>retry · human</i></button></div></div>
+<div class="lane"><div class="lh">Making it fast</div><div class="drow" style="--c:5"><button class="blk mine" type="button" data-n="Every stage streams, so the next one starts before the last finishes."><b>Streaming everywhere</b><i>each step starts early</i></button><button class="blk mine" type="button" data-n="Run tool calls in parallel, look ahead on likely KB or API lookups, and prefill in the background. Part of how I took KB turns from 2.13 s to 0.87 s."><b>Parallel and prefetch</b><i>tools · KB lookahead</i></button><button class="blk mine" type="button" data-n="Hedge slow LLM calls with a second try and use a short filler line when a lookup is slow."><b>Hedging and filler</b><i>cover the wait</i></button><button class="blk" type="button" data-n="Send easy turns to a small, fast model. An idea I like, not something I'm claiming I shipped."><b>Small-model routing</b><i>right size per turn</i></button><button class="blk" type="button" data-n="Cache the stable prompt prefix and common answers. An idea I like, not a claim about my work."><b>Prompt and semantic cache</b><i>skip repeat work</i></button></div></div>
+<div class="lane"><div class="lh">Proving and running it</div><div class="drow" style="--c:4"><button class="blk mine" type="button" data-n="A 212-turn tool-calling eval across 5 languages and 7 LLMs. Replays of 48 real calls. Exact checks with a negative control that has to fail."><b>Evals</b><i>scripted · replays</i></button><button class="blk mine" type="button" data-n="A timing for every stage, plus Langfuse traces. If I can't measure a stage, I can't fix it."><b>Metrics and tracing</b><i>per stage · Langfuse</i></button><button class="blk mine" type="button" data-n="200 concurrent calls at p95 1.5 s with 0 errors on one process, with a mock model. Also a Redis outage, pod kills and 429 fallback."><b>Load and chaos tests</b><i>200 calls · pods killed</i></button><button class="blk mine" type="button" data-n="Jenkins builds, Argo CD on EKS, image-tag rollbacks. I traced a Scylla outage to a pod pinned to one AZ."><b>Deploy</b><i>AWS · EKS · Argo CD</i></button></div></div>
+<div class="dnote" id="dnote" role="status" aria-live="polite"><b>Tap any block.</b> Filled dot means I've done it in real work. Hollow means it is how I think about it.</div>
+</div>
     <details class="more"><summary>Barge-in, latency, evals, and what I've worked on</summary>
     <p class="archnote"><b>Barge-in.</b> If the caller talks over the agent, voice activity detection fires, the agent stops speaking, the queued audio is dropped, and it goes back to listening. This is the loop from step 5 back to step 2.</p>
     <p class="archnote"><b>Latency budget.</b> I measure from the end of the caller's speech to the first audio of the reply, one stage at a time. One public write-up says callers stop noticing delay below about 700 ms and start talking over the agent above about 1,100 ms (<a href="https://pazau.com/blog/voice-agents-under-800ms">Pazau, Aug 2026</a>). Those are their numbers for their system, not mine.</p>
@@ -1176,6 +1198,9 @@ if (topbtn) {
     setStatus("This browser can't speak text aloud. Try Chrome, Edge or Safari.", true);
   }
 })();
+
+(function(){ const dg=document.getElementById('dg'); if(!dg) return; const note=document.getElementById('dnote'); const bl=dg.querySelectorAll('.blk');
+bl.forEach((b)=>{ b.setAttribute('aria-pressed','false'); b.addEventListener('click',()=>{ bl.forEach((x)=>x.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed','true'); const m=b.classList.contains('mine'); note.innerHTML=''; const t=document.createElement('b'); t.textContent=b.querySelector('b').textContent+'. '; note.appendChild(t); note.appendChild(document.createTextNode(b.dataset.n)); const tag=document.createElement('span'); tag.style.cssText='display:block;margin-top:6px;font-size:12px;color:var(--muted)'; tag.textContent=m?'From my work and repos.':'How I think about it.'; note.appendChild(tag); }); }); })();
 </script>
 </body>
 </html>
