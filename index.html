@@ -374,6 +374,37 @@ try { var __t = localStorage.getItem('theme'); document.documentElement.dataset.
   .vlist .ok::before { content: '\2713 '; color: var(--accent); font-weight: 600; }
   .vlist .no::before { content: '\2715 '; color: var(--muted); }
   @media print { .mascot, .micbtn, .bars, .livecard, .themebtn, .topbtn, .copybtn, .rel, .listenbtn, .actbtn, .progress { display: none; } .nav { display: none; } body { background: #fff; padding: 0; } .card { box-shadow: none; } .chips, .askrow, .asklabel { display: none; } }
+
+  section { margin-top: 44px; }
+  details.case { border: 1px solid var(--edge); background: var(--card); border-radius: 14px; padding: 0; margin: 10px 0; border-top: 1px solid var(--edge); }
+  details.case > summary { list-style: none; cursor: pointer; padding: 14px 44px 14px 16px; position: relative; }
+  details.case > summary::-webkit-details-marker { display: none; }
+  details.case > summary::after { content: '+'; position: absolute; right: 16px; top: 12px; font-size: 22px; color: var(--accent); }
+  details.case[open] > summary::after { content: '\2212'; }
+  details.case h3 { margin: 0; font-size: 16px; line-height: 22px; }
+  .hook { display: block; color: var(--accent); font-size: 14px; line-height: 20px; margin-top: 4px; font-weight: 600; }
+  details.case > :not(summary) { margin-left: 16px; margin-right: 16px; }
+  details.case > :last-child { margin-bottom: 16px; }
+  details.more { margin-top: 14px; }
+  details.more > summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: 14px; padding: 8px 0; }
+  details.more.inl { display: inline-block; margin-top: 0; }
+  .pipe { display: grid; grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .pipe { grid-template-columns: 1fr 1fr; column-gap: 14px; } .pipe li { margin-bottom: 14px; } .pipe li::after { display: none; } }
+  .post { border: 1px solid var(--edge); background: var(--card); border-radius: 14px; padding: 14px 16px; margin: 10px 0; }
+  .post:first-of-type { border-top: 1px solid var(--edge); }
+
+  details.row2 { border-top: 1px solid var(--line); padding: 0; }
+  details.row2 > summary { list-style: none; cursor: pointer; padding: 12px 28px 12px 0; position: relative; }
+  details.row2 > summary::-webkit-details-marker { display: none; }
+  details.row2 > summary::after { content: '+'; position: absolute; right: 4px; top: 8px; font-size: 20px; color: var(--accent); }
+  details.row2[open] > summary::after { content: '\2212'; }
+  details.row2 .rdetail { padding: 0 0 14px; }
+  details.post > summary { list-style: none; cursor: pointer; position: relative; padding-right: 28px; }
+  details.post > summary::-webkit-details-marker { display: none; }
+  details.post > summary::after { content: '+'; position: absolute; right: 0; top: 0; font-size: 22px; color: var(--accent); }
+  details.post[open] > summary::after { content: '\2212'; }
+  details.post .meta { display: block; margin-top: 4px; }
+  @media (max-width: 600px) { section { margin-top: 34px; } .pipe li { margin-bottom: 14px; padding-top: 10px; padding-bottom: 10px; } .pipe li::after { height: 14px; } }
 </style>
 </head>
 <body>
@@ -394,7 +425,7 @@ try { var __t = localStorage.getItem('theme'); document.documentElement.dataset.
   <h1 id="top">I build voice AI agents</h1>
   <p class="opento"><span class="dot" aria-hidden="true"></span><b>Open to work</b><span>60 days notice</span><span>Open to relocating anywhere in India</span></p>
   <p class="fact"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>AI engineer, Bengaluru</p>
-  <p class="intro">I'm Harshith. For 2.5+ years I've been building voice and chat agents that talk to real customers. I work on all of it: the call flow, latency, evals and deployment.</p>
+  <p class="intro">I'm Harshith. I build voice and chat agents that talk to real customers. 2.5+ years in.</p>
 
   <div class="stats">
     <div class="stat"><div class="num">0.87 s</div><div class="lab">KB turn latency, down from 2.13 s</div></div>
@@ -423,7 +454,7 @@ try { var __t = localStorage.getItem('theme'); document.documentElement.dataset.
         </svg>
       </div>
     </div>
-    <p>Pick a question or type one. I wrote the answers from my resume. There's no live AI behind this box.</p>
+    <p>Tap a question. I wrote the answers from my resume. No live AI here.</p>
     <div class="chips" id="chips" role="group" aria-label="Suggested questions"></div>
     <label class="asklabel" for="q">Your question</label>
     <div class="askrow">
@@ -436,27 +467,18 @@ try { var __t = localStorage.getItem('theme'); document.documentElement.dataset.
     <div class="answer" id="answer" role="status" aria-live="polite"><button class="listenbtn" id="listenbtn" type="button" aria-label="Read answer aloud" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button><p class="aq" id="aq"></p><div class="dots" id="dots" hidden><i></i><i></i><i></i></div><p class="aa" id="aa"></p><div class="rel" id="rel" hidden></div></div>
   </section>
 
-  <section>
-    <h2>How a voice agent works</h2>
-    <div class="flow">
-      <div class="step"><div class="idx">01</div><div class="st">Listen</div><div class="sd">Phone, web or WhatsApp. Real-time speech to text in Hindi, Telugu, Tamil, Kannada and English.</div></div>
-      <div class="step"><div class="idx">02</div><div class="st">Think</div><div class="sd">A LangGraph runtime picks tools, checks guardrails and answers from a knowledge base.</div></div>
-      <div class="step"><div class="idx">03</div><div class="st">Speak</div><div class="sd">Text to speech streams back fast, with barge-in so callers can interrupt.</div></div>
-      <div class="step"><div class="idx">04</div><div class="st">Prove</div><div class="sd">LLM-as-judge evals and load tests decide what ships.</div></div>
-    </div>
-  </section>
-
   <section id="arch">
     <h2>How I think about the pipeline</h2>
-    <p class="sub">This is the general shape of a modern real-time voice agent, the way I picture one. It's not a diagram of one specific system. Everything streams, so each step starts before the one before it has finished.</p>
+    <p class="sub">The general shape of a real-time voice agent, as I picture it. Not one specific system.</p>
     <ol class="pipe">
-      <li><div class="pt">Transport</div><div class="pd">The caller arrives over a phone line (PSTN/SIP), a browser (WebRTC) or WhatsApp. Audio comes in as small frames, often 20 ms each.</div></li>
-      <li><div class="pt">Voice activity and turn detection</div><div class="pd">Is the caller talking? Have they finished? A fixed silence timer is simple but slow. Newer setups also look at the words so far. In the public latency write-ups I've read, this is often the biggest single delay.</div><span class="pm">Watch: end of speech detected</span></li>
-      <li><div class="pt">Streaming speech to text</div><div class="pd">Words arrive while the caller is still talking, so most of the transcript is ready when they stop. Hindi, Telugu, Tamil and Kannada each need their own testing.</div></li>
-      <li><div class="pt">LLM, tools and guardrails</div><div class="pd">The model picks a tool or writes the reply. A knowledge base or RAG gives it facts. Guardrails check what goes out. Anything with a side effect, like a booking, should wait for the final transcript.</div></li>
-      <li><div class="pt">Streaming text to speech</div><div class="pd">Speech starts on the first clause, not the whole answer. Greetings and standard lines can be pre-rendered.</div><span class="pm">Watch: first audio reaches the caller</span></li>
-      <li><div class="pt">Back to the caller</div><div class="pd">Audio goes out over the same transport, and the agent goes back to listening.</div></li>
+      <li><div class="pt">Transport</div><div class="pd">Phone (PSTN/SIP), browser (WebRTC) or WhatsApp. Audio arrives in small frames.</div></li>
+      <li><div class="pt">Turn detection</div><div class="pd">Has the caller finished? Often the biggest single delay.</div><span class="pm">Watch: end of speech</span></li>
+      <li><div class="pt">Speech to text</div><div class="pd">Streams words while they talk. Each Indian language needs its own testing.</div></li>
+      <li><div class="pt">LLM, tools, guardrails</div><div class="pd">Picks a tool or writes the reply. Facts come from a knowledge base.</div></li>
+      <li><div class="pt">Text to speech</div><div class="pd">Starts on the first clause, not the whole answer.</div><span class="pm">Watch: first audio</span></li>
+      <li><div class="pt">Back to the caller</div><div class="pd">Same transport out, then back to listening.</div></li>
     </ol>
+    <details class="more"><summary>Barge-in, latency, evals, and what I've worked on</summary>
     <p class="archnote"><b>Barge-in.</b> If the caller talks over the agent, voice activity detection fires, the agent stops speaking, the queued audio is dropped, and it goes back to listening. This is the loop from step 5 back to step 2.</p>
     <p class="archnote"><b>Latency budget.</b> I measure from the end of the caller's speech to the first audio of the reply, one stage at a time. One public write-up says callers stop noticing delay below about 700 ms and start talking over the agent above about 1,100 ms (<a href="https://pazau.com/blog/voice-agents-under-800ms">Pazau, Aug 2026</a>). Those are their numbers for their system, not mine.</p>
     <p class="archnote"><b>Evals and tracing.</b> Scripted checks for tool calls and replies, load tests, and a timing for every stage. If I can't measure a stage, I can't fix it.</p>
@@ -468,11 +490,12 @@ try { var __t = localStorage.getItem('theme'); document.documentElement.dataset.
       <li>A small barge-in detector: <a href="https://github.com/ByteTrooper/bargein-detector">bargein-detector</a>.</li>
       <li>Scripted evals for tool-calling voice agents: <a href="https://github.com/ByteTrooper/voice-agent-evalkit">voice-agent-evalkit</a>.</li>
     </ul>
+    </details>
   </section>
 
   <section id="hear">
     <h2>Hear a voice agent</h2>
-    <p class="sub">Two short appointment-reminder calls, one in English and one in Hindi. They are sample clips with synthetic voices, to show the kind of calls I build. They are not recordings of my bot. Real ones will replace them.</p>
+    <p class="sub">Two sample calls with synthetic voices. They show the kind of calls I build. They are not recordings of my bots.</p>
     <div class="clip">
       <div class="cliphead"><span class="clipname">Appointment reminder, English</span><span class="cliptag">Sample clip, not my bot</span></div>
       <audio controls preload="none" src="2-booking-en.mp3">Your browser does not support audio.</audio>
@@ -499,7 +522,7 @@ try { var __t = localStorage.getItem('theme'); document.documentElement.dataset.
 
   <section id="tryit">
     <h2>Make it speak</h2>
-    <p class="sub">Type a sentence, pick a language, press Speak. Your browser does the talking, using the voices installed on your device. Nothing is sent to me or to any server. If your device has no voice for a language, I'll say so instead of faking it.</p>
+    <p class="sub">Type a sentence, pick a language, press Speak. It runs on your device and sends nothing anywhere.</p>
     <label class="asklabel" for="trylang">Language</label>
     <div class="tryrow">
       <select id="trylang" aria-label="Language">
@@ -518,62 +541,50 @@ try { var __t = localStorage.getItem('theme'); document.documentElement.dataset.
     </div>
     <p class="trystatus" id="trystatus" role="status" aria-live="polite"></p>
     <ul class="vlist" id="vlist" aria-label="Voices found on this device"></ul>
-    <p class="sub" style="margin-top:14px">Being honest: browser voices are the quick option here, not the best one. They come from your device, not from a speech API, so quality changes a lot between phones and laptops, and some languages are missing. For better Indian-language voices, try <a href="https://huggingface.co/spaces/Oomni/mithi-tiny-demo">Mithi Tiny</a>. It's a free, open (Apache-2.0) 9.9 MB model that runs in your browser.</p>
+    <p class="sub" style="margin-top:14px">Honest note: browser voices aren't the best option. They come from your device, not from an API, so quality varies and some languages may be missing. Better: <a href="https://huggingface.co/spaces/Oomni/mithi-tiny-demo">Mithi Tiny</a>, a free 9.9 MB model that runs in the browser.</p>
   </section>
 
   <section id="work">
     <h2>Things I've built</h2>
     <div class="rows">
-      <div class="row"><div class="rowhead"><span class="rname">dcx-bot</span><span class="rvalue">Nouveau Labs</span></div><div class="rdetail">A LangGraph runtime for voice and chat bots. Around it, 5+ client demos and pilots: lending collections, IT helpdesk, home-services booking, and bank flows that go from WhatsApp to voice to a human.</div></div>
-      <div class="row"><div class="rowhead"><span class="rname">AI Book Concierge</span><span class="rvalue">HarperCollins India</span></div><div class="rdetail">A voice concierge on the OpenAI Realtime API, with pgvector RAG over 7,000+ books.</div></div>
-      <div class="row"><div class="rowhead"><span class="rname">Financial PDF pipeline</span><span class="rvalue">Randomwalk AI</span></div><div class="rdetail">A Gemini and Docling pipeline that pulls tables out of financial documents.</div></div>
-      <div class="row"><div class="rowhead"><span class="rname">Floor-plan extractor</span><span class="rvalue">Randomwalk AI</span></div><div class="rdetail">YOLO and OCR behind FastAPI. 90% accuracy and 75% less manual entry.</div></div>
-      <div class="row"><div class="rowhead"><span class="rname">Indic tool-calling eval</span><span class="rvalue">Nouveau Labs</span></div><div class="rdetail">212 turns across 5 languages and 7 LLMs. GPT-4.1 scored 94% against 84% in the comparison.</div></div>
+      <details class="row2"><summary><div class="rowhead"><span class="rname">dcx-bot</span><span class="rvalue">Nouveau Labs</span></div></summary><div class="rdetail">A LangGraph runtime for voice and chat bots. Around it, 5+ client demos and pilots: lending collections, IT helpdesk, home-services booking, and bank flows that go from WhatsApp to voice to a human.</div></details>
+      <details class="row2"><summary><div class="rowhead"><span class="rname">AI Book Concierge</span><span class="rvalue">HarperCollins India</span></div></summary><div class="rdetail">A voice concierge on the OpenAI Realtime API, with pgvector RAG over 7,000+ books.</div></details>
+      <details class="row2"><summary><div class="rowhead"><span class="rname">Financial PDF pipeline</span><span class="rvalue">Randomwalk AI</span></div></summary><div class="rdetail">A Gemini and Docling pipeline that pulls tables out of financial documents.</div></details>
+      <details class="row2"><summary><div class="rowhead"><span class="rname">Floor-plan extractor</span><span class="rvalue">Randomwalk AI</span></div></summary><div class="rdetail">YOLO and OCR behind FastAPI. 90% accuracy and 75% less manual entry.</div></details>
+      <details class="row2"><summary><div class="rowhead"><span class="rname">Indic tool-calling eval</span><span class="rvalue">Nouveau Labs</span></div></summary><div class="rdetail">212 turns across 5 languages and 7 LLMs. GPT-4.1 scored 94% against 84% in the comparison.</div></details>
     </div>
   </section>
 
   <section id="cases">
     <h2>Case studies</h2>
-    <div class="case">
-      <h3>Hindi replies after a tool call</h3>
-      <p class="meta">local-hindi-voice-bot · open source · Python, Pipecat, faster-whisper, Qwen2.5-3B, Piper, Kokoro</p>
+    <details class="case"><summary><h3>Hindi replies after a tool call</h3><span class="hook">50/80 to 80/80 on my Hindi reply checks.</span></summary><p class="meta">local-hindi-voice-bot · open source · Python, Pipecat, faster-whisper, Qwen2.5-3B, Piper, Kokoro</p>
       <dl>
         <dt>Problem</dt><dd>My small local appointment-reminder bot called the right tool every time a caller spoke Hindi. Then it answered in English.</dd>
         <dt>What I did</dt><dd>I wrote a scripted eval: 8 scenarios, 10 runs each, exact checks, no LLM judge. Prompt fixes got the script right but the meaning wrong, so I switched the reply after a tool call to fixed English and Hindi templates.</dd>
         <dt>Result</dt><dd>50/80 became 80/80 on the same checks. With speech in the loop it passed 9/10. The negative control still fails, as it should.</dd>
         <dt>Limits</dt><dd>No native Hindi speaker has reviewed my templates. The evals ran in text mode on one CPU laptop.</dd>
       </dl>
-      <p><a href="https://github.com/ByteTrooper/local-hindi-voice-bot">Read the repo</a></p>
-    </div>
-    <div class="case">
-      <h3>Tool calling in five languages</h3>
-      <p class="meta">Nouveau Labs · Hindi, Telugu, Tamil, Kannada, English</p>
+      <p><a href="https://github.com/ByteTrooper/local-hindi-voice-bot">Read the repo</a></p></details>
+    <details class="case"><summary><h3>Tool calling in five languages</h3><span class="hook">Indic language switches: 2/13 to 11/11.</span></summary><p class="meta">Nouveau Labs · Hindi, Telugu, Tamil, Kannada, English</p>
       <dl>
         <dt>Problem</dt><dd>Voice agents for Indian clients have to call tools correctly and switch language when the caller does.</dd>
         <dt>What I did</dt><dd>I ran a 212-turn tool-calling eval across 5 languages and 7 LLMs, then tuned the language rules.</dd>
         <dt>Result</dt><dd>GPT-4.1 scored 94% against 84% in the comparison. Replies that switch to an Indic language went from 2/13 to 11/11.</dd>
-      </dl>
-    </div>
-    <div class="case">
-      <h3>Faster knowledge-base turns, and a load test</h3>
-      <p class="meta">Nouveau Labs · dcx-bot, a LangGraph runtime for voice and chat bots</p>
+      </dl></details>
+    <details class="case"><summary><h3>Faster knowledge-base turns, and a load test</h3><span class="hook">Knowledge-base turns: 2.13 s to 0.87 s.</span></summary><p class="meta">Nouveau Labs · dcx-bot, a LangGraph runtime for voice and chat bots</p>
       <dl>
         <dt>Problem</dt><dd>A voice call needs quick knowledge-base answers, and I wanted proof the runtime could hold many calls at once.</dd>
         <dt>Result</dt><dd>Knowledge-base turns went from 2.13 s to 0.87 s. A load test held 200 concurrent calls at p95 1.5 s with 0 errors, using a mock model.</dd>
         <dt>Limits</dt><dd>The load test used a mock model, so it tests the runtime, not a real LLM.</dd>
-      </dl>
-    </div>
-    <div class="case">
-      <h3>A small barge-in detector</h3>
-      <p class="meta">bargein-detector · open source · Python, numpy</p>
+      </dl></details>
+    <details class="case"><summary><h3>A small barge-in detector</h3><span class="hook">Found 200/200 clips down to 5 dB. Fails at 0 dB, and I say so.</span></summary><p class="meta">bargein-detector · open source · Python, numpy</p>
       <dl>
         <dt>Problem</dt><dd>An agent has to stop talking when the caller cuts in, and not jump at every noise.</dd>
         <dt>What I did</dt><dd>I wrote an energy-based detector with an adaptive noise floor, and a benchmark on synthetic audio.</dd>
         <dt>Result</dt><dd>At 20, 10 and 5 dB it found 200 of 200 clips. Median barge-in decision was 60 ms at 20 and 10 dB, and 100 ms at 5 dB. Zero false starts in 10 minutes of noise.</dd>
         <dt>Limits</dt><dd>At 0 dB it found nothing, and I left that in the README. The audio is synthetic, not real speech. In production I'd use a trained VAD.</dd>
       </dl>
-      <p><a href="https://github.com/ByteTrooper/bargein-detector">Read the repo</a></p>
-    </div>
+      <p><a href="https://github.com/ByteTrooper/bargein-detector">Read the repo</a></p></details>
   </section>
 
   <section id="experience">
@@ -609,63 +620,40 @@ try { var __t = localStorage.getItem('theme'); document.documentElement.dataset.
 
   <section id="writing">
     <h2>Writing</h2>
-    <p class="sub">Short notes from things I've built. Each one comes from a repo you can read.</p>
-    <div class="post">
-      <h3>Right script, wrong meaning</h3>
-      <p class="meta">Dec 2026 · from local-hindi-voice-bot</p>
-      <p>My local Hindi bot called the right tool every time. Then it replied in English. The English tool result and the English system prompt were louder than the caller.</p>
-      <details><summary>Read more</summary>
+    <p class="sub">Short notes from repos you can read. Tap a title.</p>
+    <details class="post"><summary><h3>Right script, wrong meaning</h3><span class="meta">Dec 2026 · from local-hindi-voice-bot</span></summary><p>My local Hindi bot called the right tool every time. Then it replied in English. The English tool result and the English system prompt were louder than the caller.</p>
         <p>I asked the model for a Hindi sentence after the tool ran. The script came out right, but the meaning often didn't. One reply read like a blessing instead of a confirmation. A language hint inside the tool result gave the same thing: Devanagari, worse Hindi.</p>
         <p>In the end I did something boring. After a tool call, the bot looks at the script of what the caller just said and speaks a fixed Hindi or English sentence built from the tool arguments. Same 80 runs, 50 went to 80.</p>
         <p>It costs flexibility. The bot can't react to anything extra the caller says, and every new tool needs a new template. A bigger model might not need this. I haven't tried one.</p>
         <p><a href="https://github.com/ByteTrooper/local-hindi-voice-bot">Repo and full results</a></p>
       </details>
-    </div>
-    <div class="post">
-      <h3>Where the time goes in one voice turn</h3>
-      <p class="meta">Dec 2026 · from local-hindi-voice-bot and my work at Nouveau Labs</p>
-      <p>When a voice agent feels slow, it's rarely one thing. Before I change anything, I write down what each stage costs.</p>
-      <details><summary>Read more</summary>
+    <details class="post"><summary><h3>Where the time goes in one voice turn</h3><span class="meta">Dec 2026 · from local-hindi-voice-bot and my work at Nouveau Labs</span></summary><p>When a voice agent feels slow, it's rarely one thing. Before I change anything, I write down what each stage costs.</p>
         <p>On my local bot, on a laptop CPU with no GPU, Whisper small took a median 3.7 s for a 2 to 3 s utterance. The first LLM token took a median 0.77 s once warm. First audio took 0.2 s for Hindi and 1.1 to 1.6 s for English. Together that's roughly 5 to 6 s from end of speech to first audio. That's an estimate from the stages, not an end-to-end measurement.</p>
         <p>Two things jumped out. Speech to text was the biggest piece, so prompt tuning wouldn't help much. And a tool turn used to run the model twice, once for the call and once for the spoken reply. The template removed a whole stage.</p>
         <p>At work the habit is the same. Knowledge-base turns on dcx-bot went from 2.13 s to 0.87 s. Measure each stage, then fix the biggest one.</p>
         <p>I took the laptop numbers with a desktop running alongside, so treat them as rough.</p>
         <p><a href="https://github.com/ByteTrooper/local-hindi-voice-bot">Repo and latency table</a></p>
       </details>
-    </div>
-    <div class="post">
-      <h3>Testing a voice agent without an LLM judge</h3>
-      <p class="meta">Dec 2026 · from voice-agent-evalkit</p>
-      <p>A lot of voice agent checks don't need a judge model. Did it call the right tool? With the right arguments? Is the right word in the reply? Exact checks can answer that, and they run in CI.</p>
-      <details><summary>Read more</summary>
+    <details class="post"><summary><h3>Testing a voice agent without an LLM judge</h3><span class="meta">Dec 2026 · from voice-agent-evalkit</span></summary><p>A lot of voice agent checks don't need a judge model. Did it call the right tool? With the right arguments? Is the right word in the reply? Exact checks can answer that, and they run in CI.</p>
         <p>That's why I wrote voice-agent-evalkit. A scenario is a few turns. Each turn can expect a tool and its arguments, forbid a tool, match the reply with a regex, or record word error rate. It also reports latency per turn.</p>
         <p>It ships with a mock agent, so the suite runs offline. The same scenarios can point at any OpenAI-compatible endpoint. One test is a negative control that has to fail.</p>
         <p>The README lists what it can't do. The mock's latency says nothing about a real model, and a regex tests words, not fluency.</p>
         <p><a href="https://github.com/ByteTrooper/voice-agent-evalkit">Repo</a></p>
       </details>
-    </div>
-    <div class="post">
-      <h3>A green eval is not a good call</h3>
-      <p class="meta">Dec 2026 · from local-hindi-voice-bot</p>
-      <p>My Hindi bot scored 80 out of 80 on its evals. I still don't call it done.</p>
-      <details><summary>Read more</summary>
+    <details class="more"><summary>2 more notes</summary>
+    <details class="post"><summary><h3>A green eval is not a good call</h3><span class="meta">Dec 2026 · from local-hindi-voice-bot</span></summary><p>My Hindi bot scored 80 out of 80 on its evals. I still don't call it done.</p>
         <p>Those 80 runs are text only. With speech in the loop (synthetic callers, real Whisper) it scored 9 out of 10. The one failure was a spurious second speech start from the caller's audio tail, and no tool call within 60 s. I haven't chased it yet.</p>
         <p>The text evals also can't judge Hindi quality. I wrote the Hindi sentences and no native speaker has reviewed them. A pass tells you the reply has Devanagari, not that it sounds right.</p>
         <p>So next to every pass rate I keep three things: the mode it was measured in, a negative control that has to fail, and a list of what the check can't see.</p>
         <p><a href="https://github.com/ByteTrooper/local-hindi-voice-bot">Repo</a></p>
       </details>
-    </div>
-    <div class="post">
-      <h3>Where a simple barge-in detector stops working</h3>
-      <p class="meta">Dec 2026 · from bargein-detector</p>
-      <p>Barge-in is when the caller cuts the agent off. A plain energy detector does fine on clean audio. It falls over when the noise is as loud as the voice.</p>
-      <details><summary>Read more</summary>
+    <details class="post"><summary><h3>Where a simple barge-in detector stops working</h3><span class="meta">Dec 2026 · from bargein-detector</span></summary><p>Barge-in is when the caller cuts the agent off. A plain energy detector does fine on clean audio. It falls over when the noise is as loud as the voice.</p>
         <p>A frame counts as loud when it's above an adaptive noise floor. Speech starts after 60 ms of loud frames and ends after 500 ms of quiet. The floor only updates outside speech.</p>
         <p>On synthetic audio it found all 200 clips at 20, 10 and 5 dB, and none at 0 dB. I kept the 0 dB row in the table on purpose.</p>
         <p>Energy can't tell speech from a door slam, or from the agent's own voice leaking into the mic. For production, use a trained VAD. This is a baseline.</p>
         <p><a href="https://github.com/ByteTrooper/bargein-detector">Repo</a></p>
       </details>
-    </div>
+    </details>
   </section>
 
   <section id="contact">
@@ -678,9 +666,9 @@ try { var __t = localStorage.getItem('theme'); document.documentElement.dataset.
     <div class="actions">
       <a class="actbtn" style="text-decoration:none;display:inline-flex;align-items:center" href="4-Krishna-Harshith-Resume.pdf" download="Krishna-Harshith-Resume.pdf">Download resume</a>
       <a class="actbtn" style="text-decoration:none;display:inline-flex;align-items:center" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=harshith130602@gmail.com&amp;su=Hello%20from%20your%20portfolio" target="_blank" rel="noopener">Email me on Gmail</a>
-      <button class="actbtn" id="sharebtn" type="button">Share this page</button>
+      <details class="more inl"><summary>More</summary><div class="actions"><button class="actbtn" id="sharebtn" type="button">Share this page</button>
       <button class="actbtn" id="printbtn" type="button">Print or save as PDF</button>
-      <button class="actbtn" id="vcardbtn" type="button">Save contact</button>
+      <button class="actbtn" id="vcardbtn" type="button">Save contact</button></div></details>
     </div>
     <p class="localtime" id="localtime" hidden></p>
     <a class="livecard" id="ghcard" href="https://github.com/ByteTrooper" target="_blank" rel="noopener" hidden><span class="livelabel"><span class="livedot"></span>Live from GitHub</span><span id="ghtext"></span></a>
@@ -730,6 +718,7 @@ qa.forEach((x) => {
   b.addEventListener('click', () => find(x.q));
   chips.appendChild(b);
 });
+{ const all = Array.from(chips.children); const extra = all.slice(7); extra.forEach((c) => { c.hidden = true; }); if (extra.length) { const mb = document.createElement('button'); mb.type = 'button'; mb.className = 'chip'; mb.textContent = 'More questions'; mb.addEventListener('click', () => { extra.forEach((c) => { c.hidden = false; }); mb.remove(); }); chips.appendChild(mb); } }
 
 const input = document.getElementById('q');
 const answer = document.getElementById('answer');
