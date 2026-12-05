@@ -1,0 +1,1029 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harshith builds voice AI that ships</title>
+<meta name="description" content="2.5+ years shipping production conversational AI: real-time voice and chat agents for enterprise clients, from orchestration to latency, evals and deployment.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Krishna Harshith">
+<meta property="og:title" content="Harshith builds voice AI that ships">
+<meta property="og:description" content="2.5+ years shipping production conversational AI: real-time voice and chat agents for enterprise clients, from orchestration to latency, evals and deployment.">
+<meta property="og:url" content="https://bytetrooper.github.io/portfolio/">
+<meta property="og:image" content="https://bytetrooper.github.io/portfolio/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Harshith builds voice AI that ships">
+<meta name="twitter:description" content="2.5+ years shipping production conversational AI: real-time voice and chat agents for enterprise clients, from orchestration to latency, evals and deployment.">
+<meta name="twitter:image" content="https://bytetrooper.github.io/portfolio/og.png">
+<script>
+try { var __t = localStorage.getItem('theme'); if (__t === 'dark' || __t === 'light') document.documentElement.dataset.theme = __t; } catch (e) {}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Krishna Harshith","jobTitle":"AI Engineer","address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressCountry":"IN"},"email":"mailto:harshith130602@gmail.com","url":"https://bytetrooper.github.io/portfolio/","sameAs":["https://linkedin.com/in/krishna-harshith-a4a11120a","https://github.com/ByteTrooper"],"alumniOf":{"@type":"CollegeOrUniversity","name":"IIITDM Kancheepuram"}}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23251f21'/%3E%3Crect x='8' y='12' width='3' height='8' rx='1.5' fill='%234f8577'/%3E%3Crect x='14.5' y='8' width='3' height='16' rx='1.5' fill='%234f8577'/%3E%3Crect x='21' y='12' width='3' height='8' rx='1.5' fill='%234f8577'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #251f21;
+    --body: #3d3639;
+    --muted: #585254;
+    --line: #eae9ea;
+    --ground: #f4efec;
+    --card: #ffffff;
+    --soft: #f6f2ef;
+    --edge: #e0dadb;
+    --accent: #4f8577;
+    --btn: #251f21;
+    --btntext: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ink: #f3eeea;
+      --body: #d6cfcb;
+      --muted: #a9a19d;
+      --line: #35302f;
+      --ground: #141112;
+      --card: #1d1a1b;
+      --soft: #262122;
+      --edge: #433c3d;
+      --accent: #8cc5b6;
+      --btn: #f3eeea;
+      --btntext: #1d1a1b;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ink: #f3eeea;
+    --body: #d6cfcb;
+    --muted: #a9a19d;
+    --line: #35302f;
+    --ground: #141112;
+    --card: #1d1a1b;
+    --soft: #262122;
+    --edge: #433c3d;
+    --accent: #8cc5b6;
+    --btn: #f3eeea;
+    --btntext: #1d1a1b;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--ground);
+    color: var(--body);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 25px;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .skip { position: absolute; left: -9999px; top: 8px; background: var(--btn); color: var(--btntext); padding: 8px 14px; border-radius: 8px; z-index: 20; }
+  .skip:focus { left: 8px; }
+  .nav {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--card) 88%, transparent);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .navin { max-width: 760px; margin: 0 auto; padding: 0 28px; height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: 17px; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
+  .links { display: flex; gap: 20px; font-size: 13px; }
+  .links a { color: var(--muted); text-decoration: none; padding: 6px 0; }
+  .links a:hover { color: var(--ink); }
+  .links a[aria-current="true"] { color: var(--ink); font-weight: 600; }
+  .navright { display: flex; align-items: center; gap: 14px; }
+  .themebtn { appearance: none; border: 1px solid var(--edge); background: var(--card); color: var(--ink); width: 34px; height: 34px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: border-color .15s; flex: none; }
+  .themebtn:hover { border-color: var(--ink); }
+  .themebtn .sun { display: none; }
+  .themebtn.dark .sun { display: inline; }
+  .themebtn.dark .moon { display: none; }
+  .links .hide-sm { display: none; }
+  @media (min-width: 640px) { .links .hide-sm { display: inline; } }
+  @media (min-width: 820px) { .navin { padding: 0 56px; } }
+  .card {
+    background: var(--card);
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 56px 28px 56px;
+  }
+  @media (min-width: 820px) {
+    body { padding: 0 24px 48px; }
+    .nav { margin: 0 -24px; }
+    .card { padding: 72px 56px 64px; border-radius: 0 0 14px 14px; box-shadow: 0 1px 2px rgba(37,31,33,0.06); }
+  }
+  section { scroll-margin-top: 68px; }
+  h1 {
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 500;
+    font-size: 38px;
+    line-height: 44px;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    margin: 0 0 14px;
+    text-wrap: balance;
+  }
+  @media (min-width: 768px) { h1 { font-size: 52px; line-height: 58px; } }
+  .fact { font-size: 13px; line-height: 20px; color: var(--accent); font-weight: 600; letter-spacing: 0.02em; margin: 0 0 18px; }
+  .intro { font-size: 17px; line-height: 28px; margin: 0 0 8px; color: var(--body); max-width: 60ch; }
+  h2 {
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 500;
+    font-size: 26px;
+    line-height: 32px;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin: 56px 0 8px;
+  }
+  p { margin: 0 0 14px; }
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--line);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    margin: 32px 0 8px;
+  }
+  .stat { background: var(--card); padding: 20px 16px 20px 0; }
+  .stat:nth-child(even) { padding-left: 16px; }
+  .num { font-family: Fraunces, Georgia, serif; font-size: 36px; line-height: 40px; letter-spacing: -0.025em; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .lab { font-size: 12px; line-height: 18px; color: var(--muted); margin-top: 6px; }
+  @media (min-width: 768px) {
+    .stats { grid-template-columns: repeat(4, 1fr); }
+    .stat, .stat:nth-child(even) { padding: 24px 16px; }
+    .stat:first-child { padding-left: 0; }
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 20px; }
+  .chip {
+    appearance: none;
+    background: var(--card);
+    border: 1px solid var(--edge);
+    border-radius: 999px;
+    padding: 8px 14px;
+    min-height: 36px;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--body);
+    cursor: pointer;
+    transition: border-color .15s, background .15s, color .15s;
+  }
+  .chip:hover { border-color: var(--ink); }
+  .chip[aria-pressed="true"] { background: var(--btn); color: var(--btntext); border-color: var(--btn); }
+  .asklabel { display: block; font-size: 12px; line-height: 18px; color: var(--muted); margin-bottom: 6px; }
+  .askrow { display: flex; gap: 8px; align-items: stretch; }
+  #q {
+    flex: 1;
+    min-width: 0;
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 22px;
+    padding: 11px 14px;
+    border: 1px solid var(--edge);
+    border-radius: 10px;
+    background: var(--card);
+    color: var(--ink);
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  #q::placeholder { color: var(--muted); opacity: .7; }
+  #q:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+  .askbtn {
+    appearance: none;
+    border: 0;
+    border-radius: 10px;
+    background: var(--btn);
+    color: var(--btntext);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 0 22px;
+    min-height: 44px;
+    cursor: pointer;
+    transition: opacity .15s;
+  }
+  .askbtn:hover { opacity: .85; }
+  .answer {
+    margin-top: 16px;
+    background: var(--soft);
+    border-left: 3px solid var(--accent);
+    border-radius: 4px 12px 12px 4px;
+    padding: 16px 18px;
+    display: none;
+  }
+  .answer.show { display: block; animation: rise .25s ease-out; }
+  .answer .aq { font-weight: 600; color: var(--ink); margin: 0 0 4px; }
+  .answer .aa { margin: 0; }
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .flow { display: grid; grid-template-columns: 1fr; gap: 0; margin-top: 14px; }
+  .step { padding: 16px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 36px 1fr; column-gap: 8px; }
+  .idx { grid-row: span 2; font-size: 12px; line-height: 25px; color: var(--accent); font-weight: 600; }
+  .st { font-weight: 600; color: var(--ink); }
+  .sd { color: var(--muted); }
+  @media (min-width: 768px) {
+    .flow { grid-template-columns: repeat(4, 1fr); column-gap: 24px; }
+    .step { display: block; border-top: 1px solid var(--ink); }
+    .idx { margin-bottom: 8px; }
+  }
+  .rows { margin-top: 8px; }
+  .row { padding: 16px 0; border-top: 1px solid var(--line); }
+  .row:first-child { border-top: 0; }
+  .rowhead { display: flex; flex-direction: column; gap: 2px; }
+  .rname { font-weight: 600; color: var(--ink); }
+  .rvalue { font-size: 13px; line-height: 20px; color: var(--muted); }
+  .rdetail { color: var(--muted); margin-top: 6px; }
+  @media (min-width: 640px) {
+    .rowhead { flex-direction: row; justify-content: space-between; align-items: baseline; gap: 16px; }
+    .rvalue { white-space: nowrap; }
+  }
+  .facts { margin-top: 8px; }
+  .factrow { display: grid; grid-template-columns: 1fr; gap: 2px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .factrow:first-child { border-top: 0; }
+  .flabel { font-size: 12px; line-height: 18px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .fvalue { color: var(--body); }
+  @media (min-width: 768px) { .factrow { grid-template-columns: 180px 1fr; gap: 16px; } }
+  ul.find { list-style: none; margin: 10px 0 0; padding: 0; }
+  ul.find li { padding: 4px 0; }
+  ul.find a { display: inline-block; padding: 4px 0; word-break: break-word; }
+  a { color: var(--ink); text-underline-offset: 3px; text-decoration-color: var(--edge); text-decoration-thickness: 1.5px; transition: text-decoration-color .15s; }
+  a:hover { text-decoration-color: var(--accent); }
+  .closing { margin-top: 56px; font-size: 13px; line-height: 20px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 20px; }
+  .js .rv { opacity: 0; transform: translateY(10px); transition: opacity .5s ease, transform .5s ease; }
+  .js .rv.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .rv { opacity: 1; transform: none; transition: none; }
+    .answer.show { animation: none; }
+    .bars i, .mascot, .mascot .eye, .mascot.talking .mbars rect, .dots i, .livedot, .micbtn.listening, .caret { animation: none; }
+  }
+  .bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 13px; margin-right: 8px; }
+  .bars i { width: 3px; height: 100%; border-radius: 2px; background: var(--accent); transform-origin: bottom; animation: bar 1.2s ease-in-out infinite; }
+  .bars i:nth-child(2) { animation-delay: .12s; } .bars i:nth-child(3) { animation-delay: .24s; } .bars i:nth-child(4) { animation-delay: .36s; } .bars i:nth-child(5) { animation-delay: .48s; }
+  @keyframes bar { 0%, 100% { transform: scaleY(.35); } 50% { transform: scaleY(1); } }
+  .askhead { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 56px 0 8px; }
+  .askhead h2 { margin: 0; }
+  .mascot { flex: none; width: 54px; height: 54px; animation: bob 4s ease-in-out infinite; }
+  .mascot svg { display: block; width: 100%; height: 100%; }
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+  .mascot .eye { transform-box: fill-box; transform-origin: center; animation: blink 4.6s ease-in-out infinite; }
+  @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95%, 97% { transform: scaleY(.12); } }
+  .mascot .mbars rect { transform-box: fill-box; transform-origin: center bottom; }
+  .mascot.talking .mbars rect { animation: bar .5s ease-in-out infinite; }
+  .mascot.talking .mbars rect:nth-child(2) { animation-delay: .1s; }
+  .mascot.talking .mbars rect:nth-child(3) { animation-delay: .2s; }
+  .micbtn { appearance: none; border: 1px solid var(--edge); background: var(--card); color: var(--ink); border-radius: 10px; min-width: 44px; min-height: 44px; padding: 0 12px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: border-color .15s, color .15s; }
+  .micbtn:hover { border-color: var(--ink); }
+  .micbtn.listening { border-color: #c2402f; color: #c2402f; animation: pulse 1.2s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(194,64,47,.25); } 50% { box-shadow: 0 0 0 6px rgba(194,64,47,0); } }
+  .caret { display: inline-block; width: 2px; height: 1em; background: var(--accent); margin-left: 1px; vertical-align: -0.15em; animation: caretblink .8s steps(1) infinite; }
+  @keyframes caretblink { 50% { opacity: 0; } }
+  .rel { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .rel .rellab { font-size: 12px; color: var(--muted); margin: 0; }
+  .rel .chip { font-size: 12px; min-height: 30px; padding: 5px 10px; }
+  .emailline { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .copybtn { appearance: none; border: 1px solid var(--edge); background: var(--card); color: var(--muted); border-radius: 8px; font-family: inherit; font-size: 12px; padding: 4px 10px; min-height: 28px; cursor: pointer; transition: border-color .15s, color .15s; }
+  .copybtn:hover { border-color: var(--ink); color: var(--ink); }
+  .topbtn { position: fixed; right: 18px; bottom: 18px; z-index: 15; width: 42px; height: 42px; border-radius: 50%; border: 0; background: var(--btn); color: var(--btntext); cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.18); display: flex; align-items: center; justify-content: center; transition: opacity .15s; }
+  .topbtn:hover { opacity: .85; }
+  .dots { display: inline-flex; gap: 5px; padding: 2px 0; }
+  .dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: bounce 1s ease-in-out infinite; }
+  .dots i:nth-child(2) { animation-delay: .15s; } .dots i:nth-child(3) { animation-delay: .3s; }
+  @keyframes bounce { 0%, 100% { transform: translateY(0); opacity: .5; } 50% { transform: translateY(-4px); opacity: 1; } }
+  .livecard { margin-top: 18px; display: flex; align-items: baseline; gap: 10px; border: 1px solid var(--edge); border-radius: 12px; padding: 12px 14px; font-size: 13px; line-height: 20px; color: var(--muted); }
+  .livelabel { flex: none; display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ink); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  .livedot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: pulse 2s ease-in-out infinite; }
+  .progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 30; pointer-events: none; }
+  .progress i { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+  .chip.surprise { border-style: dashed; color: var(--accent); font-weight: 600; }
+  .chip.surprise:hover { border-color: var(--accent); }
+  .answer { position: relative; }
+  .answer .aq { padding-right: 44px; }
+  .listenbtn { position: absolute; top: 10px; right: 10px; appearance: none; border: 1px solid var(--edge); background: var(--card); color: var(--muted); border-radius: 8px; width: 32px; height: 32px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: border-color .15s, color .15s; }
+  .listenbtn:hover { border-color: var(--ink); color: var(--ink); }
+  .listenbtn.speaking { border-color: var(--accent); color: var(--accent); }
+  .mascot .eyes { transform-box: fill-box; transform-origin: center; transition: transform .1s ease-out; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .actbtn { appearance: none; border: 1px solid var(--edge); background: var(--card); color: var(--body); border-radius: 999px; font-family: inherit; font-size: 13px; line-height: 18px; padding: 8px 16px; min-height: 36px; cursor: pointer; transition: border-color .15s, color .15s; }
+  .actbtn:hover { border-color: var(--ink); color: var(--ink); }
+  .localtime { margin: 14px 0 0; font-size: 13px; line-height: 20px; color: var(--muted); }
+  a.livecard { text-decoration: none; }
+  a.livecard:hover { border-color: var(--accent); }
+
+  .opento { display: flex; width: fit-content; max-width: 100%; align-items: center; gap: 2px 10px; flex-wrap: wrap; margin: 4px 0 18px; border: 1px solid var(--edge); background: var(--soft); border-radius: 16px; padding: 8px 14px; font-size: 13px; line-height: 20px; color: var(--body); }
+  .opento .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
+  @media (min-width: 640px) { .opento span::before { content: '\00b7'; margin-right: 10px; color: var(--muted); } }
+  .opento b { color: var(--ink); font-weight: 600; }
+  .sub { color: var(--muted); margin: 0 0 14px; max-width: 60ch; }
+  .clip { border: 1px solid var(--edge); border-radius: 12px; padding: 16px; margin-top: 12px; background: var(--card); }
+  .cliphead { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; align-items: baseline; margin-bottom: 10px; }
+  .clipname { font-weight: 600; color: var(--ink); }
+  .cliptag { font-size: 12px; line-height: 18px; color: var(--muted); border: 1px dashed var(--edge); border-radius: 999px; padding: 2px 10px; }
+  .clip audio { width: 100%; height: 40px; }
+  .clip details { margin-top: 10px; }
+  .clip summary, .post summary, .case summary { cursor: pointer; font-size: 13px; color: var(--accent); font-weight: 600; }
+  .tr { margin: 10px 0 0; padding: 0; list-style: none; font-size: 14px; line-height: 22px; color: var(--muted); }
+  .tr li { padding: 4px 0; }
+  .tr b { color: var(--ink); font-weight: 600; margin-right: 6px; }
+  .case, .post { border-top: 1px solid var(--line); padding: 18px 0; }
+  .case:first-of-type, .post:first-of-type { border-top: 0; }
+  .case h3, .post h3 { margin: 0 0 4px; font-size: 17px; line-height: 24px; color: var(--ink); font-weight: 600; }
+  .case .meta, .post .meta { font-size: 12px; line-height: 18px; color: var(--muted); margin: 0 0 8px; }
+  .case dl { margin: 10px 0 0; display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .case dt { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+  .case dd { margin: 0; color: var(--body); }
+  @media (min-width: 640px) { .case dl { grid-template-columns: 96px 1fr; gap: 10px 16px; } }
+  .post p { margin: 8px 0 0; color: var(--body); }
+  .post a, .case a { color: var(--ink); }
+  .case > p { margin: 12px 0 0; }
+  @media print { .mascot, .micbtn, .bars, .livecard, .themebtn, .topbtn, .copybtn, .rel, .listenbtn, .actbtn, .progress { display: none; } .nav { display: none; } body { background: #fff; padding: 0; } .card { box-shadow: none; } .chips, .askrow, .asklabel { display: none; } }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');</script>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><i id="progressbar"></i></div>
+<header class="nav"><div class="navin">
+  <a class="brand" href="#top">Harshith</a>
+  <div class="navright">
+  <nav class="links" aria-label="Sections"><a href="#ask" class="hide-sm">Ask</a><a href="#work" class="hide-sm">Work</a><a href="#hear" class="hide-sm">Hear it</a><a href="#cases" class="hide-sm">Cases</a><a href="#writing" class="hide-sm">Writing</a><a href="#experience" class="hide-sm">Experience</a><a href="#contact">Contact</a></nav>
+  <button class="themebtn" id="themebtn" type="button" aria-label="Toggle dark mode">
+    <svg class="moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+  </div>
+</div></header>
+<main class="card" id="main">
+  <h1 id="top">Harshith builds voice AI that ships</h1>
+  <p class="opento"><span class="dot" aria-hidden="true"></span><b>Open to work</b><span>60 days notice</span><span>Open to relocating anywhere in India</span></p>
+  <p class="fact"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>AI engineer, Bengaluru</p>
+  <p class="intro">2.5+ years shipping production conversational AI: real-time voice and chat agents for enterprise clients, from orchestration to latency, evals and deployment.</p>
+
+  <div class="stats">
+    <div class="stat"><div class="num">0.87 s</div><div class="lab">KB turn latency, down from 2.13 s</div></div>
+    <div class="stat"><div class="num">200</div><div class="lab">concurrent calls, p95 1.5 s, 0 errors (mock model)</div></div>
+    <div class="stat"><div class="num">11/11</div><div class="lab">Indic switch replies, up from 2/13</div></div>
+    <div class="stat"><div class="num">$42</div><div class="lab">a month for tooling, down from $300+</div></div>
+  </div>
+
+  <section id="ask">
+    <div class="askhead">
+      <h2>Ask about Harshith</h2>
+      <div class="mascot" id="mascot" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <line x1="32" y1="7" x2="32" y2="15" stroke="var(--edge)" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="32" cy="5" r="3" fill="var(--accent)"/>
+          <rect x="10" y="14" width="44" height="36" rx="10" fill="var(--soft)" stroke="var(--edge)" stroke-width="2"/>
+          <g class="eyes" id="eyes">
+            <circle class="eye" cx="24" cy="28" r="3.5" fill="var(--ink)"/>
+            <circle class="eye" cx="40" cy="28" r="3.5" fill="var(--ink)"/>
+          </g>
+          <g class="mbars" fill="var(--accent)">
+            <rect x="22" y="38" width="4" height="7" rx="2"/>
+            <rect x="30" y="36" width="4" height="9" rx="2"/>
+            <rect x="38" y="38" width="4" height="7" rx="2"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <p>Pick a question or type one. Answers come from his resume, not a live model.</p>
+    <div class="chips" id="chips" role="group" aria-label="Suggested questions"></div>
+    <label class="asklabel" for="q">Your question</label>
+    <div class="askrow">
+      <input id="q" type="text" autocomplete="off" enterkeyhint="send" placeholder="e.g. What has he shipped?">
+      <button class="askbtn" id="askbtn" type="button">Ask</button>
+      <button class="micbtn" id="mic" type="button" aria-label="Ask by voice" aria-pressed="false" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
+      </button>
+    </div>
+    <div class="answer" id="answer" role="status" aria-live="polite"><button class="listenbtn" id="listenbtn" type="button" aria-label="Read answer aloud" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button><p class="aq" id="aq"></p><div class="dots" id="dots" hidden><i></i><i></i><i></i></div><p class="aa" id="aa"></p><div class="rel" id="rel" hidden></div></div>
+  </section>
+
+  <section>
+    <h2>How a voice agent works</h2>
+    <div class="flow">
+      <div class="step"><div class="idx">01</div><div class="st">Listen</div><div class="sd">Phone, web or WhatsApp. Real-time speech to text in Hindi, Telugu, Tamil, Kannada and English.</div></div>
+      <div class="step"><div class="idx">02</div><div class="st">Think</div><div class="sd">A LangGraph runtime picks tools, checks guardrails and answers from a knowledge base.</div></div>
+      <div class="step"><div class="idx">03</div><div class="st">Speak</div><div class="sd">Text to speech streams back fast, with barge-in so callers can interrupt.</div></div>
+      <div class="step"><div class="idx">04</div><div class="st">Prove</div><div class="sd">LLM-as-judge evals and load tests decide what ships.</div></div>
+    </div>
+  </section>
+
+  <section id="hear">
+    <h2>Hear a voice agent</h2>
+    <p class="sub">Two short appointment-reminder calls, one in English and one in Hindi. These are sample clips made with synthetic voices to show the kind of call he builds. They are not recordings of his bot. Real recordings will replace them.</p>
+    <div class="clip">
+      <div class="cliphead"><span class="clipname">Appointment reminder, English</span><span class="cliptag">Sample clip, not his bot</span></div>
+      <audio controls preload="none" src="booking-en.mp3">Your browser does not support audio.</audio>
+      <details><summary>Show transcript</summary><ul class="tr">
+        <li><b>Agent</b>Hello, this is the reminder line at Sunrise Clinic. Am I speaking with Mr. Rao?</li>
+        <li><b>Caller</b>Yes, speaking.</li>
+        <li><b>Agent</b>You have an appointment this Thursday at ten A M. Would you like to confirm it, or move it to another day?</li>
+        <li><b>Caller</b>Can we move it to Monday?</li>
+        <li><b>Agent</b>Done. I have moved your appointment to Monday at ten A M. Thank you, and have a good day.</li>
+      </ul></details>
+    </div>
+    <div class="clip">
+      <div class="cliphead"><span class="clipname">Appointment reminder, Hindi</span><span class="cliptag">Sample clip, not his bot</span></div>
+      <audio controls preload="none" src="booking-hi.mp3">Your browser does not support audio.</audio>
+      <details><summary>Show transcript</summary><ul class="tr" lang="hi">
+        <li><b>Agent</b>नमस्ते, मैं सनराइज़ क्लिनिक की रिमाइंडर लाइन से बोल रही हूँ। क्या मेरी बात श्री राव से हो रही है?</li>
+        <li><b>Caller</b>हाँ, बोलिए।</li>
+        <li><b>Agent</b>आपका गुरुवार सुबह दस बजे का अपॉइंटमेंट है। क्या आप इसे कन्फ़र्म करना चाहेंगे, या किसी और दिन रखना है?</li>
+        <li><b>Caller</b>इसे सोमवार को रख दीजिए।</li>
+        <li><b>Agent</b>ठीक है, आपका अपॉइंटमेंट सोमवार सुबह दस बजे कर दिया गया है। धन्यवाद, आपका दिन शुभ हो।</li>
+      </ul></details>
+    </div>
+  </section>
+
+  <section id="work">
+    <h2>Things he has built</h2>
+    <div class="rows">
+      <div class="row"><div class="rowhead"><span class="rname">dcx-bot</span><span class="rvalue">Nouveau Labs</span></div><div class="rdetail">A LangGraph runtime for voice and chat bots. Alongside it, 5+ client demos and pilots: lending collections, IT helpdesk, home-services booking and bank WhatsApp-to-voice-to-human flows.</div></div>
+      <div class="row"><div class="rowhead"><span class="rname">AI Book Concierge</span><span class="rvalue">HarperCollins India</span></div><div class="rdetail">Voice concierge on the OpenAI Realtime API with pgvector RAG over 7,000+ books.</div></div>
+      <div class="row"><div class="rowhead"><span class="rname">Financial PDF pipeline</span><span class="rvalue">Randomwalk AI</span></div><div class="rdetail">Gemini and Docling extract tables from financial documents.</div></div>
+      <div class="row"><div class="rowhead"><span class="rname">Floor-plan extractor</span><span class="rvalue">Randomwalk AI</span></div><div class="rdetail">YOLO and OCR behind FastAPI. 90% accuracy, 75% less manual entry.</div></div>
+      <div class="row"><div class="rowhead"><span class="rname">Indic tool-calling eval</span><span class="rvalue">Nouveau Labs</span></div><div class="rdetail">212 turns across 5 languages and 7 LLMs. GPT-4.1 scored 94% against 84% in the comparison.</div></div>
+    </div>
+  </section>
+
+  <section id="cases">
+    <h2>Case studies</h2>
+    <div class="case">
+      <h3>Hindi replies after a tool call</h3>
+      <p class="meta">local-hindi-voice-bot · open source · Python, Pipecat, faster-whisper, Qwen2.5-3B, Piper, Kokoro</p>
+      <dl>
+        <dt>Problem</dt><dd>In a small local appointment-reminder bot, Hindi callers got the right tool call every time, but the spoken reply after the tool ran came back in English.</dd>
+        <dt>What I did</dt><dd>Wrote a repeatable scripted eval (8 scenarios, 10 runs each, exact checks, no LLM judge). Tried prompt fixes first. They fixed the script but not the meaning, so I replaced the post-tool reply with fixed English and Hindi templates.</dd>
+        <dt>Result</dt><dd>50/80 became 80/80 on the same checks. An audio-mode test with speech in the loop passed 9/10. A negative control fails as it should.</dd>
+        <dt>Limits</dt><dd>The Hindi template sentences were not reviewed by a native speaker. Evals ran in text mode on one CPU laptop.</dd>
+      </dl>
+      <p><a href="https://github.com/ByteTrooper/local-hindi-voice-bot">Read the repo</a></p>
+    </div>
+    <div class="case">
+      <h3>Tool calling in five languages</h3>
+      <p class="meta">Nouveau Labs · Hindi, Telugu, Tamil, Kannada, English</p>
+      <dl>
+        <dt>Problem</dt><dd>Voice agents for Indian enterprise clients need to call tools correctly and switch language when the caller does.</dd>
+        <dt>What I did</dt><dd>Ran a 212-turn tool-calling eval across 5 languages and 7 LLMs, then tuned the language rules.</dd>
+        <dt>Result</dt><dd>GPT-4.1 scored 94% against 84% in the comparison. Replies that switch to an Indic language went from 2/13 to 11/11.</dd>
+      </dl>
+    </div>
+    <div class="case">
+      <h3>Faster knowledge-base turns, and a load test</h3>
+      <p class="meta">Nouveau Labs · dcx-bot, a LangGraph runtime for voice and chat bots</p>
+      <dl>
+        <dt>Problem</dt><dd>Voice calls need quick knowledge-base answers, and the runtime needed evidence that it could hold many calls at once.</dd>
+        <dt>Result</dt><dd>Knowledge-base turns went from 2.13 s to 0.87 s. A load test held 200 concurrent calls at p95 1.5 s with 0 errors, using a mock model.</dd>
+        <dt>Limits</dt><dd>The load test used a mock model, so it measures the runtime, not a real LLM.</dd>
+      </dl>
+    </div>
+    <div class="case">
+      <h3>A small barge-in detector, with its failure shown</h3>
+      <p class="meta">bargein-detector · open source · Python, numpy</p>
+      <dl>
+        <dt>Problem</dt><dd>A voice agent has to stop talking when the caller cuts in, without reacting to noise.</dd>
+        <dt>What I did</dt><dd>Wrote an energy-based speech detector with an adaptive noise floor and a benchmark on synthetic audio.</dd>
+        <dt>Result</dt><dd>At 20, 10 and 5 dB signal to noise it found 200 of 200 clips. Median barge-in decision time was 60 ms at 20 and 10 dB and 100 ms at 5 dB. Zero false starts in 10 minutes of noise.</dd>
+        <dt>Limits</dt><dd>At 0 dB it found nothing, and the repo says so. The audio is synthetic, not real speech. A trained VAD should replace it in production.</dd>
+      </dl>
+      <p><a href="https://github.com/ByteTrooper/bargein-detector">Read the repo</a></p>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="rows">
+      <div class="row"><div class="rowhead"><span class="rname">AI Engineer, Nouveau Labs</span><span class="rvalue">May 2026 to now</span></div><div class="rdetail">Voice and chat agents for enterprise clients over PSTN/SIP, web SDK and WhatsApp. LangGraph runtime, real-time STT, LLM and TTS, Indic languages, guardrails, evals, AWS and Kubernetes. 5+ client demos and pilots.</div></div>
+      <div class="row"><div class="rowhead"><span class="rname">Software Developer, Randomwalk AI</span><span class="rvalue">Jan 2024 to Mar 2026</span></div><div class="rdetail">AI Book Concierge for HarperCollins India (OpenAI Realtime API, pgvector RAG over 7,000+ books). Gemini and Docling PDF pipeline for financial tables. YOLO and OCR floor-plan extractor behind FastAPI.</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Skills</h2>
+    <div class="facts">
+      <div class="factrow"><span class="flabel">Languages</span><span class="fvalue">Python, TypeScript, JavaScript, SQL, C/C++</span></div>
+      <div class="factrow"><span class="flabel">Voice and chat</span><span class="fvalue">PSTN/SIP, WebRTC, WebSockets, Sarvam, Deepgram, Google, Cartesia, barge-in, WhatsApp</span></div>
+      <div class="factrow"><span class="flabel">LLM and GenAI</span><span class="fvalue">LangGraph, MCP, RAG, tool calling, guardrails, LLM-as-judge evals, Langfuse, Azure OpenAI, Gemini</span></div>
+      <div class="factrow"><span class="flabel">Backend</span><span class="fvalue">FastAPI, Flask, async Python, Redis, ScyllaDB, Elasticsearch, PostgreSQL, pgvector</span></div>
+      <div class="factrow"><span class="flabel">DevOps</span><span class="fvalue">AWS (EC2, EKS, S3), Kubernetes, Docker, Argo CD, Jenkins, Nginx, pytest</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <div class="rows">
+      <div class="row"><div class="rowhead"><span class="rname">IIITDM Kancheepuram, Chennai</span><span class="rvalue">2020 to 2024</span></div><div class="rdetail">B.Tech, Computer Science and Engineering. CGPA 8.72.</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Beyond work</h2>
+    <p>Photographer and artist. Plays chess and badminton. I love getting away . . .</p>
+  </section>
+
+  <section id="writing">
+    <h2>Writing</h2>
+    <p class="sub">Short notes from things I built. Each one comes from a repo you can read.</p>
+    <div class="post">
+      <h3>Script right, meaning wrong</h3>
+      <p class="meta">Dec 2026 · from local-hindi-voice-bot</p>
+      <p>My small local voice bot called the right tool every time a caller spoke Hindi. Then it answered in English. The English tool result and the English system prompt outweighed the caller's language.</p>
+      <details><summary>Read more</summary>
+        <p>I asked the model for a Hindi sentence after the tool ran. That fixed the script, but the content was often wrong. One reply was close to a blessing instead of a confirmation. A language hint inside the tool result gave the same script with worse Hindi.</p>
+        <p>What worked was boring. After a successful tool call the bot checks the script of the caller's last transcript and speaks a fixed Hindi or English sentence built from the tool arguments. On the same 80 scripted runs, the score went from 50 to 80.</p>
+        <p>The cost is flexibility. The bot cannot acknowledge anything extra the caller said, and every new tool needs a new template. A bigger model might not need this. I did not try one.</p>
+        <p><a href="https://github.com/ByteTrooper/local-hindi-voice-bot">Repo and full results</a></p>
+      </details>
+    </div>
+    <div class="post">
+      <h3>Testing a voice agent without an LLM judge</h3>
+      <p class="meta">Dec 2026 · from voice-agent-evalkit</p>
+      <p>Many voice agent checks do not need a judge model. Did it call the right tool, with the right arguments? Did the reply contain the right words? You can test that with exact checks, and run it in CI.</p>
+      <details><summary>Read more</summary>
+        <p>voice-agent-evalkit runs scripted multi-turn scenarios. Each turn can expect a tool and its arguments, forbid a tool, match the reply with a regex, and record word error rate for an utterance. It also reports per-turn latency percentiles.</p>
+        <p>It ships with a mock agent so the suite runs offline, and an adapter that points the same scenarios at any OpenAI-compatible endpoint. A negative control that must fail is part of the tests.</p>
+        <p>The limits are in the README: the mock's latency says nothing about a real model, and regex checks test words, not fluency.</p>
+        <p><a href="https://github.com/ByteTrooper/voice-agent-evalkit">Repo</a></p>
+      </details>
+    </div>
+    <div class="post">
+      <h3>Where a simple barge-in detector stops working</h3>
+      <p class="meta">Dec 2026 · from bargein-detector</p>
+      <p>Barge-in is when a caller interrupts the agent. A plain energy detector handles it well on clean audio and fails when the noise is as loud as the speech.</p>
+      <details><summary>Read more</summary>
+        <p>The detector marks a 20 ms frame as loud when it rises above an adaptive noise floor. Speech starts after 60 ms of loud frames and ends after 500 ms of quiet. The noise floor only updates outside speech.</p>
+        <p>On synthetic audio it found all 200 clips at 20, 10 and 5 dB, and none at 0 dB. I left the 0 dB row in the table on purpose.</p>
+        <p>Energy cannot tell speech from a door slam or the agent's own audio leaking into the mic. For production, use a trained VAD and treat this as a baseline.</p>
+        <p><a href="https://github.com/ByteTrooper/bargein-detector">Repo</a></p>
+      </details>
+    </div>
+    <div class="post">
+      <h3>Where the time goes in one voice turn</h3>
+      <p class="meta">Dec 2026 · from local-hindi-voice-bot and Nouveau Labs work</p>
+      <p>When a voice agent feels slow, the cause is rarely one thing. I find it helps to write down the time each stage takes before changing anything.</p>
+      <details><summary>Read more</summary>
+        <p>On my local bot, running on a laptop CPU with no GPU, I measured each stage. Speech to text with Whisper small took a median of 3.7 s for a 2 to 3 s utterance. The first token from the local model took a median of 0.77 s once warm. First audio took 0.2 s for Hindi and 1.1 to 1.6 s for English. Adding it up, a turn takes roughly 5 to 6 s from the end of speech to the first audio. That is an estimate from the stage numbers, not an end-to-end measurement.</p>
+        <p>The table made two things obvious. Speech to text was the biggest piece, so tuning the prompt would not help much. And a tool turn used to run the model twice, once for the call and once for the spoken reply. Replacing the second run with a template removed a whole stage.</p>
+        <p>At work, the same habit applies to a different number. Knowledge-base turns on dcx-bot went from 2.13 s to 0.87 s. The lesson I take from both is the same: measure each stage, then fix the biggest one.</p>
+        <p>The laptop numbers were taken with a desktop running alongside, so treat them as indicative.</p>
+        <p><a href="https://github.com/ByteTrooper/local-hindi-voice-bot">Repo and latency table</a></p>
+      </details>
+    </div>
+    <div class="post">
+      <h3>A green eval is not a good call</h3>
+      <p class="meta">Dec 2026 · from local-hindi-voice-bot</p>
+      <p>My Hindi bot scored 80 out of 80 on its scripted evals. I still would not call it done, and the repo says why.</p>
+      <details><summary>Read more</summary>
+        <p>The 80 runs are in text mode. When I put speech in the loop, with synthetic callers and the real Whisper, the score was 9 out of 10. The one failure was a second, spurious speech start from the caller's audio tail, and no tool call came within 60 s. I did not chase it.</p>
+        <p>The text evals also cannot judge Hindi quality. The fixed Hindi sentences were written by me and reviewed by no native speaker. A passing check tells you the reply contains Devanagari, not that it sounds right.</p>
+        <p>So I keep three things next to every pass rate: the mode it was measured in, a negative control that has to fail, and a short list of what the check cannot see. A number with those three beside it is easier to trust.</p>
+        <p><a href="https://github.com/ByteTrooper/local-hindi-voice-bot">Repo</a></p>
+      </details>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Find him</h2>
+    <ul class="find">
+      <li class="emailline"><a href="mailto:harshith130602@gmail.com">harshith130602@gmail.com</a><button class="copybtn" id="copyemail" type="button">Copy</button></li>
+      <li><a href="https://linkedin.com/in/krishna-harshith-a4a11120a">LinkedIn</a></li>
+      <li><a href="https://github.com/ByteTrooper">GitHub: ByteTrooper</a></li>
+    </ul>
+    <div class="actions">
+      <a class="actbtn" style="text-decoration:none;display:inline-flex;align-items:center" href="Krishna-Harshith-Resume.pdf" download>Download resume</a>
+      <a class="actbtn" style="text-decoration:none;display:inline-flex;align-items:center" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=harshith130602@gmail.com&amp;su=Hello%20from%20your%20portfolio" target="_blank" rel="noopener">Email me on Gmail</a>
+      <button class="actbtn" id="sharebtn" type="button">Share this page</button>
+      <button class="actbtn" id="printbtn" type="button">Print or save as PDF</button>
+      <button class="actbtn" id="vcardbtn" type="button">Save contact</button>
+    </div>
+    <p class="localtime" id="localtime" hidden></p>
+    <a class="livecard" id="ghcard" href="https://github.com/ByteTrooper" target="_blank" rel="noopener" hidden><span class="livelabel"><span class="livedot"></span>Live from GitHub</span><span id="ghtext"></span></a>
+  </section>
+
+  <p class="closing">Built from his resume, Dec 2026. The chat answers from the resume, not a live model.</p>
+</main>
+<button class="topbtn" id="topbtn" type="button" aria-label="Back to top" hidden>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+const qa = [
+  { q: 'What does he do?', keys: ['what does he do', 'role', 'work', 'who', 'job', 'current', 'nouveau', 'experience', 'years'], a: 'He is an AI engineer at Nouveau Labs in Bengaluru. He builds voice and chat agents that talk to enterprise customers over phone, web and WhatsApp.' },
+  { q: 'What has he shipped?', keys: ['ship', 'built', 'project', 'build', 'made'], a: 'dcx-bot, a LangGraph runtime for voice and chat bots. An AI Book Concierge for HarperCollins India. A Gemini and Docling pipeline for financial PDFs. A YOLO and OCR floor-plan extractor.' },
+  { q: 'How fast are his agents?', keys: ['fast', 'latency', 'speed', 'perf', 'load'], a: 'He cut agent KB turns from 2.13 s to 0.87 s and voice first-text p50 is about 1.0 s. A load test held 200 concurrent calls at p95 1.5 s with 0 errors, using a mock model.' },
+  { q: 'Does he work with Indian languages?', keys: ['indic', 'hindi', 'telugu', 'tamil', 'kannada', 'language', 'multilingual'], a: 'Yes. He ran a 212-turn eval in Hindi, Telugu, Tamil, Kannada and English across 7 LLMs, and tuned language rules so switch-to-Indic replies went from 2/13 to 11/11.' },
+  { q: 'Where did he study?', keys: ['college', 'study', 'education', 'degree', 'cgpa', 'iiit', 'university', 'school'], a: 'IIITDM Kancheepuram, Chennai. B.Tech in Computer Science and Engineering, CGPA 8.72, Dec 2020 to Jun 2024.' },
+  { q: 'What is his tech stack?', keys: ['stack', 'tech', 'skill', 'python', 'tools', 'language'], a: 'Python and TypeScript first. LangGraph, MCP, RAG and the OpenAI, Azure and Gemini APIs for LLM work. FastAPI, Redis and PostgreSQL on the backend. AWS, Kubernetes and Argo CD for deployment.' },
+  { q: 'Has he worked with clients?', keys: ['client', 'demo', 'customer', 'deadline'], a: 'Yes. 5+ client demos and pilots in lending collections, IT helpdesk, home-services booking and bank WhatsApp-to-voice-to-human flows.' },
+  { q: 'What does he do outside work?', keys: ['hobby', 'hobbies', 'outside', 'fun', 'photo', 'art', 'chess', 'badminton', 'trip', 'travel', 'free'], a: 'Photography and art. He plays chess and badminton, and he loves going on trips.' },
+  { q: 'How do I reach him?', keys: ['contact', 'reach', 'email', 'hire', 'linkedin', 'github'], a: 'Email harshith130602@gmail.com, or find him on LinkedIn and GitHub (ByteTrooper). Links are below.' }
+  ,
+  { q: 'What is dcx-bot?', keys: ['dcx', 'runtime', 'langgraph', 'agent framework'], a: 'His main work at Nouveau Labs: a LangGraph runtime that powers voice and chat bots for enterprise clients, with 5+ client demos and pilots built on it.' },
+  { q: 'Tell me about the book concierge', keys: ['book', 'harper', 'concierge', 'rag', 'pgvector', 'realtime'], a: 'For HarperCollins India he built a voice concierge on the OpenAI Realtime API, with pgvector retrieval over a catalogue of 7,000+ books.' },
+  { q: 'Can he work with documents?', keys: ['pdf', 'pdfs', 'document', 'documents', 'docling', 'ocr', 'yolo', 'floor', 'extract'], a: 'Yes. A Gemini and Docling pipeline pulls tables from financial PDFs, and a YOLO plus OCR service extracts floor plans at 90% accuracy with 75% less manual entry.' },
+  { q: 'How does he test his agents?', keys: ['eval', 'judge', 'quality', 'testing', '212'], a: 'With LLM-as-judge evals and load tests. One Indic tool-calling eval ran 212 turns across 5 languages and 7 LLMs; GPT-4.1 scored 94% against 84% in the comparison.' },
+  { q: 'Where is he based?', keys: ['bengaluru', 'bangalore', 'hyderabad', 'location', 'based', 'city', 'where', 'hometown'], a: 'He is from Hyderabad and is currently based in Bengaluru, India, where he works as an AI engineer at Nouveau Labs.' }
+  ,
+  { q: 'Does he do open source?', keys: ['open source', 'open-source', 'repos', 'repositories', 'public repo', 'contribute'], a: 'Yes. He has dozens of public repos on GitHub as ByteTrooper, including the code for this site. The live card in the contact section shows the current count and his latest push.' }
+];
+const FALLBACK = 'I only know what is on his resume. Try asking about his work, projects, speed, languages, college, stack or how to reach him.';
+
+const chips = document.getElementById('chips');
+const surprise = document.createElement('button');
+surprise.type = 'button';
+surprise.className = 'chip surprise';
+surprise.textContent = 'Surprise me';
+surprise.addEventListener('click', () => { find(qa[Math.floor(Math.random() * qa.length)].q); });
+chips.appendChild(surprise);
+qa.forEach((x) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'chip';
+  b.setAttribute('aria-pressed', 'false');
+  b.textContent = x.q;
+  b.addEventListener('click', () => find(x.q));
+  chips.appendChild(b);
+});
+
+const input = document.getElementById('q');
+const answer = document.getElementById('answer');
+const aq = document.getElementById('aq');
+const aa = document.getElementById('aa');
+const rel = document.getElementById('rel');
+let typeTimer = null;
+let lastAnswer = '';
+let stopSpeak = function () {};
+
+function typeOut(text) {
+  clearInterval(typeTimer);
+  if (reduceMotion) { aa.textContent = text; return; }
+  aa.textContent = '';
+  const node = document.createTextNode('');
+  const caret = document.createElement('span');
+  caret.className = 'caret';
+  aa.appendChild(node);
+  aa.appendChild(caret);
+  let i = 0;
+  typeTimer = setInterval(() => {
+    i += 2;
+    if (i >= text.length) {
+      node.data = text;
+      caret.remove();
+      clearInterval(typeTimer);
+    } else {
+      node.data = text.slice(0, i);
+    }
+  }, 24);
+}
+
+function showRelated(hit) {
+  rel.innerHTML = '';
+  if (!hit) { rel.hidden = true; return; }
+  const lab = document.createElement('span');
+  lab.className = 'rellab';
+  lab.textContent = 'Also ask:';
+  rel.appendChild(lab);
+  const others = qa.filter((x) => x !== hit).sort(() => 0.5 - Math.random()).slice(0, 3);
+  others.forEach((x) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    b.textContent = x.q;
+    b.addEventListener('click', () => find(x.q));
+    rel.appendChild(b);
+  });
+  rel.hidden = false;
+}
+
+function esc(k) { return k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+function find(s) {
+  clearInterval(typeTimer);
+  stopSpeak();
+  const t = s.toLowerCase().trim();
+  const exact = qa.find((x) => x.q.toLowerCase() === t);
+  let best = null;
+  for (const x of qa) {
+    const score = x.keys.reduce((n, k) => n + (new RegExp('\\b' + esc(k)).test(t) ? k.length : 0), 0);
+    if (score > 0 && (!best || score > best.score)) best = { x, score };
+  }
+  const hit = exact || (best && best.x);
+  lastAnswer = hit ? hit.a : FALLBACK;
+  aq.textContent = s;
+  answer.classList.add('show');
+  document.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(!!hit && c.textContent === hit.q)));
+  answer.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  clearTimeout(find._t);
+  if (reduceMotion) {
+    dots.hidden = true;
+    aa.textContent = hit ? hit.a : FALLBACK;
+    showRelated(hit);
+    talk();
+  } else {
+    aa.textContent = '';
+    dots.hidden = false;
+    find._t = setTimeout(() => {
+      dots.hidden = true;
+      typeOut(hit ? hit.a : FALLBACK);
+      showRelated(hit);
+      talk();
+    }, 500);
+  }
+}
+function ask() { if (input.value.trim()) find(input.value); else input.focus(); }
+
+input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); ask(); } });
+document.getElementById('askbtn').addEventListener('click', ask);
+document.addEventListener('keydown', (e) => {
+  if (e.key === '/' && document.activeElement !== input && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) {
+    e.preventDefault();
+    input.focus();
+  }
+});
+
+const items = document.querySelectorAll('main > section, main > .stats');
+items.forEach((el) => el.classList.add('rv'));
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  items.forEach((el) => io.observe(el));
+} else { items.forEach((el) => el.classList.add('in')); }
+
+const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mascot = document.getElementById('mascot');
+const dots = document.getElementById('dots');
+let talkTimer = null;
+function talk() {
+  if (!mascot) return;
+  mascot.classList.add('talking');
+  clearTimeout(talkTimer);
+  talkTimer = setTimeout(() => mascot.classList.remove('talking'), 1500);
+}
+
+if (!reduceMotion && window.matchMedia && window.matchMedia('(pointer: fine)').matches && mascot) {
+  const eyes = document.getElementById('eyes');
+  if (eyes) {
+    let eyeRaf = null;
+    document.addEventListener('pointermove', (e) => {
+      if (eyeRaf) return;
+      eyeRaf = requestAnimationFrame(() => {
+        eyeRaf = null;
+        const r = mascot.getBoundingClientRect();
+        const dx = e.clientX - (r.left + r.width / 2);
+        const dy = e.clientY - (r.top + r.height / 2);
+        const d = Math.hypot(dx, dy) || 1;
+        const m = Math.min(2, d / 60);
+        eyes.style.transform = 'translate(' + (dx / d * m).toFixed(2) + 'px,' + (dy / d * m).toFixed(2) + 'px)';
+      });
+    }, { passive: true });
+  }
+}
+
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const mic = document.getElementById('mic');
+if (SR && mic) {
+  mic.hidden = false;
+  const rec = new SR();
+  rec.lang = 'en-IN';
+  rec.interimResults = false;
+  rec.maxAlternatives = 1;
+  let listening = false;
+  mic.addEventListener('click', () => {
+    if (listening) { rec.stop(); return; }
+    try { rec.start(); } catch (e) { /* already started */ }
+  });
+  rec.addEventListener('start', () => { listening = true; mic.classList.add('listening'); mic.setAttribute('aria-pressed', 'true'); });
+  rec.addEventListener('end', () => { listening = false; mic.classList.remove('listening'); mic.setAttribute('aria-pressed', 'false'); });
+  rec.addEventListener('result', (e) => {
+    const t = e.results[0][0].transcript;
+    input.value = t;
+    find(t);
+  });
+}
+
+const listenbtn = document.getElementById('listenbtn');
+if (listenbtn && 'speechSynthesis' in window) {
+  listenbtn.hidden = false;
+  let speaking = false;
+  const setSpeakUI = (on) => {
+    speaking = on;
+    listenbtn.classList.toggle('speaking', on);
+    listenbtn.setAttribute('aria-pressed', String(on));
+    if (mascot) { clearTimeout(talkTimer); mascot.classList.toggle('talking', on); }
+  };
+  stopSpeak = () => { if (speaking) window.speechSynthesis.cancel(); setSpeakUI(false); };
+  listenbtn.addEventListener('click', () => {
+    if (speaking) { stopSpeak(); return; }
+    if (!lastAnswer) return;
+    const u = new SpeechSynthesisUtterance(lastAnswer);
+    u.lang = 'en-IN';
+    u.onend = () => setSpeakUI(false);
+    u.onerror = () => setSpeakUI(false);
+    window.speechSynthesis.cancel();
+    setSpeakUI(true);
+    window.speechSynthesis.speak(u);
+  });
+}
+
+const ghcard = document.getElementById('ghcard');
+const ghtext = document.getElementById('ghtext');
+function ago(d) {
+  const s = (Date.now() - new Date(d).getTime()) / 1000;
+  if (s < 7200) return 'just now';
+  if (s < 86400) return Math.floor(s / 3600) + ' h ago';
+  const days = Math.floor(s / 86400);
+  if (days < 30) return days + ' d ago';
+  return new Date(d).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' });
+}
+if (ghcard && window.fetch) {
+  fetch('https://api.github.com/users/ByteTrooper')
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error('gh'))))
+    .then((u) => fetch('https://api.github.com/users/ByteTrooper/repos?sort=pushed&direction=desc&per_page=1')
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error('gh'))))
+      .then((rs) => {
+        let txt = 'ByteTrooper: ' + u.public_repos + ' public repos, ' + u.followers + ' followers';
+        if (rs && rs[0]) txt += '. Latest push: ' + rs[0].name + ', ' + ago(rs[0].pushed_at);
+        ghtext.textContent = txt;
+        ghcard.hidden = false;
+      }))
+    .catch(() => { /* stay hidden */ });
+}
+
+/* Theme toggle */
+const themebtn = document.getElementById('themebtn');
+const themeMq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+function effectiveTheme() {
+  const t = document.documentElement.dataset.theme;
+  if (t === 'dark' || t === 'light') return t;
+  return themeMq && themeMq.matches ? 'dark' : 'light';
+}
+function paintThemeBtn() { themebtn.classList.toggle('dark', effectiveTheme() === 'dark'); }
+if (themebtn) {
+  paintThemeBtn();
+  themebtn.addEventListener('click', () => {
+    const next = effectiveTheme() === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    paintThemeBtn();
+  });
+  if (themeMq && themeMq.addEventListener) themeMq.addEventListener('change', paintThemeBtn);
+}
+
+/* Count-up stats on first view */
+const nums = document.querySelectorAll('.num');
+function countUp(el) {
+  const m = el.textContent.match(/^([^\d]*)(\d+(?:\.\d+)?)([\s\S]*)$/);
+  if (!m) return;
+  const pre = m[1], numStr = m[2], post = m[3];
+  const target = parseFloat(numStr);
+  const dec = (numStr.split('.')[1] || '').length;
+  const dur = 900;
+  const t0 = performance.now();
+  function tick(t) {
+    const p = Math.min(1, (t - t0) / dur);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = pre + (target * eased).toFixed(dec) + post;
+    if (p < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+if (!reduceMotion && 'IntersectionObserver' in window && nums.length) {
+  const nio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { countUp(e.target); nio.unobserve(e.target); } }), { threshold: 0.4 });
+  nums.forEach((el) => nio.observe(el));
+}
+
+/* Active section in nav */
+const navlinks = document.querySelectorAll('.links a[href^="#"]');
+if ('IntersectionObserver' in window && navlinks.length) {
+  const navmap = {};
+  navlinks.forEach((a) => { navmap[a.getAttribute('href').slice(1)] = a; });
+  const sio = new IntersectionObserver((es) => {
+    es.forEach((e) => {
+      const a = navmap[e.target.id];
+      if (!a || !e.isIntersecting) return;
+      navlinks.forEach((l) => l.removeAttribute('aria-current'));
+      a.setAttribute('aria-current', 'true');
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  ['ask', 'work', 'experience', 'contact'].forEach((id) => { const s = document.getElementById(id); if (s) sio.observe(s); });
+}
+
+/* Copy email */
+const copybtn = document.getElementById('copyemail');
+if (copybtn) {
+  copybtn.addEventListener('click', () => {
+    const em = 'harshith130602@gmail.com';
+    const done = () => { copybtn.textContent = 'Copied'; setTimeout(() => { copybtn.textContent = 'Copy'; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(em).then(done, done);
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = em;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      ta.remove();
+      done();
+    }
+  });
+}
+
+/* Share this page */
+const sharebtn = document.getElementById('sharebtn');
+if (sharebtn) {
+  const shareDone = () => { sharebtn.textContent = 'Link copied'; setTimeout(() => { sharebtn.textContent = 'Share this page'; }, 1600); };
+  sharebtn.addEventListener('click', () => {
+    const url = location.href.split('#')[0];
+    if (navigator.share) {
+      navigator.share({ title: document.title, url: url }).catch(() => {});
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(shareDone, shareDone);
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      ta.remove();
+      shareDone();
+    }
+  });
+}
+
+/* Print / save as PDF */
+const printbtn = document.getElementById('printbtn');
+if (printbtn) printbtn.addEventListener('click', () => window.print());
+
+/* Save contact (vCard) */
+const vcardbtn = document.getElementById('vcardbtn');
+if (vcardbtn) {
+  vcardbtn.addEventListener('click', () => {
+    const vcf = [
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      'N:C;Krishna Harshith;;;',
+      'FN:Krishna Harshith',
+      'TITLE:AI Engineer',
+      'ORG:Nouveau Labs',
+      'EMAIL;TYPE=INTERNET:harshith130602@gmail.com',
+      'URL:https://bytetrooper.github.io/portfolio/',
+      'URL:https://linkedin.com/in/krishna-harshith-a4a11120a',
+      'URL:https://github.com/ByteTrooper',
+      'ADR;TYPE=WORK:;;Bengaluru;;;;India',
+      'END:VCARD'
+    ].join('\r\n');
+    const blob = new Blob([vcf], { type: 'text/vcard' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'krishna-harshith.vcf';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  });
+}
+
+/* Bengaluru local time */
+const localtime = document.getElementById('localtime');
+if (localtime && window.Intl) {
+  const timeFmt = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true });
+  const paintTime = () => { localtime.textContent = "It's " + timeFmt.format(new Date()).toLowerCase() + ' in Bengaluru right now.'; };
+  paintTime();
+  localtime.hidden = false;
+  setInterval(paintTime, 30000);
+}
+
+/* Reading progress bar */
+const progressbar = document.getElementById('progressbar');
+if (progressbar) {
+  let ptick = false;
+  const paintProgress = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progressbar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')';
+  };
+  window.addEventListener('scroll', () => {
+    if (ptick) return;
+    ptick = true;
+    requestAnimationFrame(() => { paintProgress(); ptick = false; });
+  }, { passive: true });
+  paintProgress();
+}
+
+/* Back to top */
+const topbtn = document.getElementById('topbtn');
+if (topbtn) {
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { topbtn.hidden = window.scrollY < 600; ticking = false; });
+  }, { passive: true });
+  topbtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
+}
+</script>
+</body>
+</html>
