@@ -17,6 +17,7 @@
 <meta name="twitter:title" content="Harshith builds voice AI that ships">
 <meta name="twitter:description" content="2.5+ years shipping production conversational AI: real-time voice and chat agents for enterprise clients, from orchestration to latency, evals and deployment.">
 <meta name="twitter:image" content="https://bytetrooper.github.io/portfolio/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23251f21'/%3E%3Crect x='8' y='12' width='3' height='8' rx='1.5' fill='%234f8577'/%3E%3Crect x='14.5' y='8' width='3' height='16' rx='1.5' fill='%234f8577'/%3E%3Crect x='21' y='12' width='3' height='8' rx='1.5' fill='%234f8577'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -232,8 +233,35 @@
     html { scroll-behavior: auto; }
     .js .rv { opacity: 1; transform: none; transition: none; }
     .answer.show { animation: none; }
+    .bars i, .mascot, .mascot .eye, .mascot.talking .mbars rect, .dots i, .livedot, .micbtn.listening { animation: none; }
   }
-  @media print { .nav { display: none; } body { background: #fff; padding: 0; } .card { box-shadow: none; } .chips, .askrow, .asklabel { display: none; } }
+  .bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 13px; margin-right: 8px; }
+  .bars i { width: 3px; height: 100%; border-radius: 2px; background: var(--accent); transform-origin: bottom; animation: bar 1.2s ease-in-out infinite; }
+  .bars i:nth-child(2) { animation-delay: .12s; } .bars i:nth-child(3) { animation-delay: .24s; } .bars i:nth-child(4) { animation-delay: .36s; } .bars i:nth-child(5) { animation-delay: .48s; }
+  @keyframes bar { 0%, 100% { transform: scaleY(.35); } 50% { transform: scaleY(1); } }
+  .askhead { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 56px 0 8px; }
+  .askhead h2 { margin: 0; }
+  .mascot { flex: none; width: 54px; height: 54px; animation: bob 4s ease-in-out infinite; }
+  .mascot svg { display: block; width: 100%; height: 100%; }
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+  .mascot .eye { transform-box: fill-box; transform-origin: center; animation: blink 4.6s ease-in-out infinite; }
+  @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95%, 97% { transform: scaleY(.12); } }
+  .mascot .mbars rect { transform-box: fill-box; transform-origin: center bottom; }
+  .mascot.talking .mbars rect { animation: bar .5s ease-in-out infinite; }
+  .mascot.talking .mbars rect:nth-child(2) { animation-delay: .1s; }
+  .mascot.talking .mbars rect:nth-child(3) { animation-delay: .2s; }
+  .micbtn { appearance: none; border: 1px solid var(--edge); background: var(--card); color: var(--ink); border-radius: 10px; min-width: 44px; min-height: 44px; padding: 0 12px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: border-color .15s, color .15s; }
+  .micbtn:hover { border-color: var(--ink); }
+  .micbtn.listening { border-color: #c2402f; color: #c2402f; animation: pulse 1.2s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(194,64,47,.25); } 50% { box-shadow: 0 0 0 6px rgba(194,64,47,0); } }
+  .dots { display: inline-flex; gap: 5px; padding: 2px 0; }
+  .dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: bounce 1s ease-in-out infinite; }
+  .dots i:nth-child(2) { animation-delay: .15s; } .dots i:nth-child(3) { animation-delay: .3s; }
+  @keyframes bounce { 0%, 100% { transform: translateY(0); opacity: .5; } 50% { transform: translateY(-4px); opacity: 1; } }
+  .livecard { margin-top: 18px; display: flex; align-items: baseline; gap: 10px; border: 1px solid var(--edge); border-radius: 12px; padding: 12px 14px; font-size: 13px; line-height: 20px; color: var(--muted); }
+  .livelabel { flex: none; display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ink); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  .livedot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: pulse 2s ease-in-out infinite; }
+  @media print { .mascot, .micbtn, .bars, .livecard { display: none; } .nav { display: none; } body { background: #fff; padding: 0; } .card { box-shadow: none; } .chips, .askrow, .asklabel { display: none; } }
 </style>
 </head>
 <body>
@@ -245,7 +273,7 @@
 </div></header>
 <main class="card" id="main">
   <h1 id="top">Harshith builds voice AI that ships</h1>
-  <p class="fact">AI engineer, Bengaluru</p>
+  <p class="fact"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>AI engineer, Bengaluru</p>
   <p class="intro">2.5+ years shipping production conversational AI: real-time voice and chat agents for enterprise clients, from orchestration to latency, evals and deployment.</p>
 
   <div class="stats">
@@ -256,15 +284,34 @@
   </div>
 
   <section id="ask">
-    <h2>Ask about Harshith</h2>
+    <div class="askhead">
+      <h2>Ask about Harshith</h2>
+      <div class="mascot" id="mascot" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <line x1="32" y1="7" x2="32" y2="15" stroke="var(--edge)" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="32" cy="5" r="3" fill="var(--accent)"/>
+          <rect x="10" y="14" width="44" height="36" rx="10" fill="var(--soft)" stroke="var(--edge)" stroke-width="2"/>
+          <circle class="eye" cx="24" cy="28" r="3.5" fill="var(--ink)"/>
+          <circle class="eye" cx="40" cy="28" r="3.5" fill="var(--ink)"/>
+          <g class="mbars" fill="var(--accent)">
+            <rect x="22" y="38" width="4" height="7" rx="2"/>
+            <rect x="30" y="36" width="4" height="9" rx="2"/>
+            <rect x="38" y="38" width="4" height="7" rx="2"/>
+          </g>
+        </svg>
+      </div>
+    </div>
     <p>Pick a question or type one. Answers come from his resume, not a live model.</p>
     <div class="chips" id="chips" role="group" aria-label="Suggested questions"></div>
     <label class="asklabel" for="q">Your question</label>
     <div class="askrow">
       <input id="q" type="text" autocomplete="off" enterkeyhint="send" placeholder="e.g. What has he shipped?">
       <button class="askbtn" id="askbtn" type="button">Ask</button>
+      <button class="micbtn" id="mic" type="button" aria-label="Ask by voice" aria-pressed="false" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
+      </button>
     </div>
-    <div class="answer" id="answer" role="status" aria-live="polite"><p class="aq" id="aq"></p><p class="aa" id="aa"></p></div>
+    <div class="answer" id="answer" role="status" aria-live="polite"><p class="aq" id="aq"></p><div class="dots" id="dots" hidden><i></i><i></i><i></i></div><p class="aa" id="aa"></p></div>
   </section>
 
   <section>
@@ -326,6 +373,7 @@
       <li><a href="https://linkedin.com/in/krishna-harshith-a4a11120a">LinkedIn</a></li>
       <li><a href="https://github.com/ByteTrooper">GitHub: ByteTrooper</a></li>
     </ul>
+    <div class="livecard" id="ghcard" hidden><span class="livelabel"><span class="livedot"></span>Live from GitHub</span><span id="ghtext"></span></div>
   </section>
 
   <p class="closing">Built from his resume, Dec 2026. The chat answers from the resume, not a live model.</p>
@@ -342,6 +390,11 @@ const qa = [
   { q: 'Has he worked with clients?', keys: ['client', 'demo', 'customer', 'deadline'], a: 'Yes. 5+ client demos and pilots in lending collections, IT helpdesk, home-services booking and bank WhatsApp-to-voice-to-human flows.' },
   { q: 'What does he do outside work?', keys: ['hobby', 'hobbies', 'outside', 'fun', 'photo', 'art', 'chess', 'badminton', 'trip', 'travel', 'free'], a: 'Photography and art. He plays chess and badminton, and he loves going on trips.' },
   { q: 'How do I reach him?', keys: ['contact', 'reach', 'email', 'hire', 'linkedin', 'github'], a: 'Email harshith130602@gmail.com, or find him on LinkedIn and GitHub (ByteTrooper). Links are below.' }
+  ,
+  { q: 'What is dcx-bot?', keys: ['dcx', 'runtime', 'langgraph', 'agent framework'], a: 'His main work at Nouveau Labs: a LangGraph runtime that powers voice and chat bots for enterprise clients, with 5+ client demos and pilots built on it.' },
+  { q: 'Tell me about the book concierge', keys: ['book', 'harper', 'concierge', 'rag', 'pgvector', 'realtime'], a: 'For HarperCollins India he built a voice concierge on the OpenAI Realtime API, with pgvector retrieval over a catalogue of 7,000+ books.' },
+  { q: 'Can he work with documents?', keys: ['pdf', 'document', 'docling', 'ocr', 'yolo', 'floor', 'extract'], a: 'Yes. A Gemini and Docling pipeline pulls tables from financial PDFs, and a YOLO plus OCR service extracts floor plans at 90% accuracy with 75% less manual entry.' },
+  { q: 'How does he test his agents?', keys: ['eval', 'judge', 'quality', 'testing', '212'], a: 'With LLM-as-judge evals and load tests. One Indic tool-calling eval ran 212 turns across 5 languages and 7 LLMs; GPT-4.1 scored 94% against 84% in the comparison.' }
 ];
 const FALLBACK = 'I only know what is on his resume. Try asking about his work, projects, speed, languages, college, stack or how to reach him.';
 
@@ -372,10 +425,23 @@ function find(s) {
   }
   const hit = exact || (best && best.x);
   aq.textContent = s;
-  aa.textContent = hit ? hit.a : FALLBACK;
   answer.classList.add('show');
   document.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(!!hit && c.textContent === hit.q)));
   answer.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  clearTimeout(find._t);
+  if (reduceMotion) {
+    dots.hidden = true;
+    aa.textContent = hit ? hit.a : FALLBACK;
+    talk();
+  } else {
+    aa.textContent = '';
+    dots.hidden = false;
+    find._t = setTimeout(() => {
+      dots.hidden = true;
+      aa.textContent = hit ? hit.a : FALLBACK;
+      talk();
+    }, 500);
+  }
 }
 function ask() { if (input.value.trim()) find(input.value); else input.focus(); }
 
@@ -388,6 +454,63 @@ if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   items.forEach((el) => io.observe(el));
 } else { items.forEach((el) => el.classList.add('in')); }
+
+const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mascot = document.getElementById('mascot');
+const dots = document.getElementById('dots');
+let talkTimer = null;
+function talk() {
+  if (!mascot) return;
+  mascot.classList.add('talking');
+  clearTimeout(talkTimer);
+  talkTimer = setTimeout(() => mascot.classList.remove('talking'), 1500);
+}
+
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const mic = document.getElementById('mic');
+if (SR && mic) {
+  mic.hidden = false;
+  const rec = new SR();
+  rec.lang = 'en-IN';
+  rec.interimResults = false;
+  rec.maxAlternatives = 1;
+  let listening = false;
+  mic.addEventListener('click', () => {
+    if (listening) { rec.stop(); return; }
+    try { rec.start(); } catch (e) { /* already started */ }
+  });
+  rec.addEventListener('start', () => { listening = true; mic.classList.add('listening'); mic.setAttribute('aria-pressed', 'true'); });
+  rec.addEventListener('end', () => { listening = false; mic.classList.remove('listening'); mic.setAttribute('aria-pressed', 'false'); });
+  rec.addEventListener('result', (e) => {
+    const t = e.results[0][0].transcript;
+    input.value = t;
+    find(t);
+  });
+}
+
+const ghcard = document.getElementById('ghcard');
+const ghtext = document.getElementById('ghtext');
+function ago(d) {
+  const s = (Date.now() - new Date(d).getTime()) / 1000;
+  if (s < 7200) return 'just now';
+  if (s < 86400) return Math.floor(s / 3600) + ' h ago';
+  const days = Math.floor(s / 86400);
+  if (days < 30) return days + ' d ago';
+  return new Date(d).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' });
+}
+if (ghcard && window.fetch) {
+  fetch('https://api.github.com/users/ByteTrooper')
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error('gh'))))
+    .then((u) => fetch('https://api.github.com/users/ByteTrooper/repos?sort=pushed&direction=desc&per_page=1')
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error('gh'))))
+      .then((rs) => {
+        let txt = 'ByteTrooper: ' + u.public_repos + ' public repos, ' + u.followers + ' followers';
+        if (rs && rs[0]) txt += '. Latest push: ' + rs[0].name + ', ' + ago(rs[0].pushed_at);
+        ghtext.textContent = txt;
+        ghcard.hidden = false;
+      }))
+    .catch(() => { /* stay hidden */ });
+}
 </script>
 </body>
 </html>
