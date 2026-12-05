@@ -28,48 +28,89 @@
     --line: #eae9ea;
     --ground: #f4efec;
     --card: #ffffff;
-    --accent: #73a89a;
+    --soft: #f6f2ef;
+    --edge: #e0dadb;
+    --accent: #4f8577;
+    --btn: #251f21;
+    --btntext: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #f3eeea;
+      --body: #d6cfcb;
+      --muted: #a9a19d;
+      --line: #35302f;
+      --ground: #141112;
+      --card: #1d1a1b;
+      --soft: #262122;
+      --edge: #433c3d;
+      --accent: #8cc5b6;
+      --btn: #f3eeea;
+      --btntext: #1d1a1b;
+    }
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   html, body { margin: 0; padding: 0; }
   body {
     background: var(--ground);
     color: var(--body);
     font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 15px;
-    line-height: 24px;
+    line-height: 25px;
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .skip { position: absolute; left: -9999px; top: 8px; background: var(--btn); color: var(--btntext); padding: 8px 14px; border-radius: 8px; z-index: 20; }
+  .skip:focus { left: 8px; }
+  .nav {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--card) 88%, transparent);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .navin { max-width: 760px; margin: 0 auto; padding: 0 28px; height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: 17px; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
+  .links { display: flex; gap: 20px; font-size: 13px; }
+  .links a { color: var(--muted); text-decoration: none; padding: 6px 0; }
+  .links a:hover { color: var(--ink); }
+  .links .hide-sm { display: none; }
+  @media (min-width: 640px) { .links .hide-sm { display: inline; } }
+  @media (min-width: 820px) { .navin { padding: 0 56px; } }
   .card {
     background: var(--card);
     max-width: 760px;
     margin: 0 auto;
-    padding: 72px 28px 64px;
+    padding: 56px 28px 56px;
   }
   @media (min-width: 820px) {
-    body { padding: 48px 24px; }
-    .card { padding: 72px 56px 64px; border-radius: 12px; box-shadow: 0 1px 2px rgba(37,31,33,0.06); }
+    body { padding: 0 24px 48px; }
+    .nav { margin: 0 -24px; }
+    .card { padding: 72px 56px 64px; border-radius: 0 0 14px 14px; box-shadow: 0 1px 2px rgba(37,31,33,0.06); }
   }
+  section { scroll-margin-top: 68px; }
   h1 {
     font-family: Fraunces, Georgia, serif;
     font-weight: 500;
-    font-size: 40px;
-    line-height: 46px;
-    letter-spacing: -0.02em;
+    font-size: 38px;
+    line-height: 44px;
+    letter-spacing: -0.025em;
     color: var(--ink);
     margin: 0 0 14px;
+    text-wrap: balance;
   }
-  @media (min-width: 768px) { h1 { font-size: 48px; line-height: 54px; } }
-  .fact { font-size: 13px; line-height: 20px; color: var(--muted); margin: 0 0 22px; }
-  .intro { font-size: 15px; line-height: 25px; margin: 0 0 8px; }
+  @media (min-width: 768px) { h1 { font-size: 52px; line-height: 58px; } }
+  .fact { font-size: 13px; line-height: 20px; color: var(--accent); font-weight: 600; letter-spacing: 0.02em; margin: 0 0 18px; }
+  .intro { font-size: 17px; line-height: 28px; margin: 0 0 8px; color: var(--body); max-width: 60ch; }
   h2 {
     font-family: Fraunces, Georgia, serif;
     font-weight: 500;
-    font-size: 25px;
+    font-size: 26px;
     line-height: 32px;
     letter-spacing: -0.01em;
     color: var(--ink);
-    margin: 48px 0 6px;
+    margin: 56px 0 8px;
   }
   p { margin: 0 0 14px; }
   .stats {
@@ -79,73 +120,82 @@
     background: var(--line);
     border-top: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
-    margin: 28px 0 8px;
+    margin: 32px 0 8px;
   }
   .stat { background: var(--card); padding: 20px 16px 20px 0; }
   .stat:nth-child(even) { padding-left: 16px; }
-  .num { font-family: Fraunces, Georgia, serif; font-size: 36px; line-height: 40px; letter-spacing: -0.025em; color: var(--ink); }
+  .num { font-family: Fraunces, Georgia, serif; font-size: 36px; line-height: 40px; letter-spacing: -0.025em; color: var(--ink); font-variant-numeric: tabular-nums; }
   .lab { font-size: 12px; line-height: 18px; color: var(--muted); margin-top: 6px; }
   @media (min-width: 768px) {
     .stats { grid-template-columns: repeat(4, 1fr); }
     .stat, .stat:nth-child(even) { padding: 24px 16px; }
     .stat:first-child { padding-left: 0; }
   }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 20px; }
   .chip {
     appearance: none;
     background: var(--card);
-    border: 1px solid #e0dadb;
+    border: 1px solid var(--edge);
     border-radius: 999px;
-    padding: 7px 14px;
+    padding: 8px 14px;
+    min-height: 36px;
     font-family: inherit;
     font-size: 13px;
     line-height: 18px;
     color: var(--body);
     cursor: pointer;
+    transition: border-color .15s, background .15s, color .15s;
   }
   .chip:hover { border-color: var(--ink); }
+  .chip[aria-pressed="true"] { background: var(--btn); color: var(--btntext); border-color: var(--btn); }
   .asklabel { display: block; font-size: 12px; line-height: 18px; color: var(--muted); margin-bottom: 6px; }
   .askrow { display: flex; gap: 8px; align-items: stretch; }
   #q {
     flex: 1;
     min-width: 0;
     font-family: inherit;
-    font-size: 15px;
+    font-size: 16px;
     line-height: 22px;
-    padding: 10px 14px;
-    border: 1px solid #e0dadb;
+    padding: 11px 14px;
+    border: 1px solid var(--edge);
     border-radius: 10px;
     background: var(--card);
     color: var(--ink);
     outline: none;
+    transition: border-color .15s, box-shadow .15s;
   }
-  #q:focus { border-color: var(--ink); }
+  #q::placeholder { color: var(--muted); opacity: .7; }
+  #q:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
   .askbtn {
     appearance: none;
     border: 0;
     border-radius: 10px;
-    background: var(--ink);
-    color: #fff;
+    background: var(--btn);
+    color: var(--btntext);
     font-family: inherit;
     font-size: 14px;
     font-weight: 500;
-    padding: 0 20px;
+    padding: 0 22px;
+    min-height: 44px;
     cursor: pointer;
+    transition: opacity .15s;
   }
-  .askbtn:hover { background: #3a3235; }
+  .askbtn:hover { opacity: .85; }
   .answer {
     margin-top: 16px;
-    background: #f6f2ef;
-    border-radius: 12px;
+    background: var(--soft);
+    border-left: 3px solid var(--accent);
+    border-radius: 4px 12px 12px 4px;
     padding: 16px 18px;
     display: none;
   }
-  .answer.show { display: block; }
+  .answer.show { display: block; animation: rise .25s ease-out; }
   .answer .aq { font-weight: 600; color: var(--ink); margin: 0 0 4px; }
   .answer .aa { margin: 0; }
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
   .flow { display: grid; grid-template-columns: 1fr; gap: 0; margin-top: 14px; }
   .step { padding: 16px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 36px 1fr; column-gap: 8px; }
-  .idx { grid-row: span 2; font-size: 12px; line-height: 24px; color: var(--accent); font-weight: 600; }
+  .idx { grid-row: span 2; font-size: 12px; line-height: 25px; color: var(--accent); font-weight: 600; }
   .st { font-weight: 600; color: var(--ink); }
   .sd { color: var(--muted); }
   @media (min-width: 768px) {
@@ -156,26 +206,45 @@
   .rows { margin-top: 8px; }
   .row { padding: 16px 0; border-top: 1px solid var(--line); }
   .row:first-child { border-top: 0; }
-  .rowhead { display: flex; justify-content: space-between; gap: 16px; baseline-shift: baseline; }
+  .rowhead { display: flex; flex-direction: column; gap: 2px; }
   .rname { font-weight: 600; color: var(--ink); }
-  .rvalue { font-size: 13px; color: var(--muted); white-space: nowrap; }
-  .rdetail { color: var(--muted); margin-top: 4px; }
+  .rvalue { font-size: 13px; line-height: 20px; color: var(--muted); }
+  .rdetail { color: var(--muted); margin-top: 6px; }
+  @media (min-width: 640px) {
+    .rowhead { flex-direction: row; justify-content: space-between; align-items: baseline; gap: 16px; }
+    .rvalue { white-space: nowrap; }
+  }
   .facts { margin-top: 8px; }
-  .factrow { display: grid; grid-template-columns: 1fr; gap: 2px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .factrow { display: grid; grid-template-columns: 1fr; gap: 2px; padding: 12px 0; border-top: 1px solid var(--line); }
   .factrow:first-child { border-top: 0; }
   .flabel { font-size: 12px; line-height: 18px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
   .fvalue { color: var(--body); }
   @media (min-width: 768px) { .factrow { grid-template-columns: 180px 1fr; gap: 16px; } }
   ul.find { list-style: none; margin: 10px 0 0; padding: 0; }
-  ul.find li { padding: 6px 0; }
-  a { color: var(--ink); text-underline-offset: 3px; }
-  a:hover { color: #000; }
+  ul.find li { padding: 4px 0; }
+  ul.find a { display: inline-block; padding: 4px 0; word-break: break-word; }
+  a { color: var(--ink); text-underline-offset: 3px; text-decoration-color: var(--edge); text-decoration-thickness: 1.5px; transition: text-decoration-color .15s; }
+  a:hover { text-decoration-color: var(--accent); }
   .closing { margin-top: 56px; font-size: 13px; line-height: 20px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 20px; }
+  .js .rv { opacity: 0; transform: translateY(10px); transition: opacity .5s ease, transform .5s ease; }
+  .js .rv.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .rv { opacity: 1; transform: none; transition: none; }
+    .answer.show { animation: none; }
+  }
+  @media print { .nav { display: none; } body { background: #fff; padding: 0; } .card { box-shadow: none; } .chips, .askrow, .asklabel { display: none; } }
 </style>
 </head>
 <body>
-<main class="card">
-  <h1>Harshith builds voice AI that ships</h1>
+<script>document.documentElement.classList.add('js');</script>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="navin">
+  <a class="brand" href="#top">Harshith</a>
+  <nav class="links" aria-label="Sections"><a href="#ask" class="hide-sm">Ask</a><a href="#work" class="hide-sm">Work</a><a href="#experience" class="hide-sm">Experience</a><a href="#contact">Contact</a></nav>
+</div></header>
+<main class="card" id="main">
+  <h1 id="top">Harshith builds voice AI that ships</h1>
   <p class="fact">AI engineer, Bengaluru</p>
   <p class="intro">2.5+ years shipping production conversational AI: real-time voice and chat agents for enterprise clients, from orchestration to latency, evals and deployment.</p>
 
@@ -186,16 +255,16 @@
     <div class="stat"><div class="num">$42</div><div class="lab">a month for tooling, down from $300+</div></div>
   </div>
 
-  <section>
+  <section id="ask">
     <h2>Ask about Harshith</h2>
     <p>Pick a question or type one. Answers come from his resume, not a live model.</p>
-    <div class="chips" id="chips"></div>
+    <div class="chips" id="chips" role="group" aria-label="Suggested questions"></div>
     <label class="asklabel" for="q">Your question</label>
     <div class="askrow">
-      <input id="q" type="text" autocomplete="off">
+      <input id="q" type="text" autocomplete="off" enterkeyhint="send" placeholder="e.g. What has he shipped?">
       <button class="askbtn" id="askbtn" type="button">Ask</button>
     </div>
-    <div class="answer" id="answer"><p class="aq" id="aq"></p><p class="aa" id="aa"></p></div>
+    <div class="answer" id="answer" role="status" aria-live="polite"><p class="aq" id="aq"></p><p class="aa" id="aa"></p></div>
   </section>
 
   <section>
@@ -208,7 +277,7 @@
     </div>
   </section>
 
-  <section>
+  <section id="work">
     <h2>Things he has built</h2>
     <div class="rows">
       <div class="row"><div class="rowhead"><span class="rname">dcx-bot</span><span class="rvalue">Nouveau Labs</span></div><div class="rdetail">A LangGraph runtime for voice and chat bots. Alongside it, 5+ client demos and pilots: lending collections, IT helpdesk, home-services booking and bank WhatsApp-to-voice-to-human flows.</div></div>
@@ -219,7 +288,7 @@
     </div>
   </section>
 
-  <section>
+  <section id="experience">
     <h2>Experience</h2>
     <div class="rows">
       <div class="row"><div class="rowhead"><span class="rname">AI Engineer, Nouveau Labs</span><span class="rvalue">May 2026 to now</span></div><div class="rdetail">Voice and chat agents for enterprise clients over PSTN/SIP, web SDK and WhatsApp. LangGraph runtime, real-time STT, LLM and TTS, Indic languages, guardrails, evals, AWS and Kubernetes. 5+ client demos and pilots.</div></div>
@@ -250,7 +319,7 @@
     <p>Photographer and artist. Plays chess and badminton. Loves getting away on trips.</p>
   </section>
 
-  <section>
+  <section id="contact">
     <h2>Find him</h2>
     <ul class="find">
       <li><a href="mailto:harshith130602@gmail.com">harshith130602@gmail.com</a></li>
@@ -264,7 +333,7 @@
 
 <script>
 const qa = [
-  { q: 'What does he do?', keys: ['do', 'role', 'work', 'who', 'job', 'current'], a: 'He is an AI engineer at Nouveau Labs in Bengaluru. He builds voice and chat agents that talk to enterprise customers over phone, web and WhatsApp.' },
+  { q: 'What does he do?', keys: ['what does he do', 'role', 'work', 'who', 'job', 'current', 'nouveau', 'experience', 'years'], a: 'He is an AI engineer at Nouveau Labs in Bengaluru. He builds voice and chat agents that talk to enterprise customers over phone, web and WhatsApp.' },
   { q: 'What has he shipped?', keys: ['ship', 'built', 'project', 'build', 'made'], a: 'dcx-bot, a LangGraph runtime for voice and chat bots. An AI Book Concierge for HarperCollins India. A Gemini and Docling pipeline for financial PDFs. A YOLO and OCR floor-plan extractor.' },
   { q: 'How fast are his agents?', keys: ['fast', 'latency', 'speed', 'perf', 'load'], a: 'He cut agent KB turns from 2.13 s to 0.87 s and voice first-text p50 is about 1.0 s. A load test held 200 concurrent calls at p95 1.5 s with 0 errors, using a mock model.' },
   { q: 'Does he work with Indian languages?', keys: ['indic', 'hindi', 'telugu', 'tamil', 'kannada', 'language', 'multilingual'], a: 'Yes. He ran a 212-turn eval in Hindi, Telugu, Tamil, Kannada and English across 7 LLMs, and tuned language rules so switch-to-Indic replies went from 2/13 to 11/11.' },
@@ -281,6 +350,7 @@ qa.forEach((x) => {
   const b = document.createElement('button');
   b.type = 'button';
   b.className = 'chip';
+  b.setAttribute('aria-pressed', 'false');
   b.textContent = x.q;
   b.addEventListener('click', () => find(x.q));
   chips.appendChild(b);
@@ -291,23 +361,33 @@ const answer = document.getElementById('answer');
 const aq = document.getElementById('aq');
 const aa = document.getElementById('aa');
 
+function esc(k) { return k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
 function find(s) {
   const t = s.toLowerCase().trim();
   const exact = qa.find((x) => x.q.toLowerCase() === t);
   let best = null;
   for (const x of qa) {
-    const score = x.keys.reduce((n, k) => n + (t.includes(k) ? k.length : 0), 0);
+    const score = x.keys.reduce((n, k) => n + (new RegExp('\\b' + esc(k)).test(t) ? k.length : 0), 0);
     if (score > 0 && (!best || score > best.score)) best = { x, score };
   }
   const hit = exact || (best && best.x);
   aq.textContent = s;
   aa.textContent = hit ? hit.a : FALLBACK;
   answer.classList.add('show');
+  document.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(!!hit && c.textContent === hit.q)));
+  answer.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
-function ask() { if (input.value.trim()) find(input.value); }
+function ask() { if (input.value.trim()) find(input.value); else input.focus(); }
 
 input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); ask(); } });
 document.getElementById('askbtn').addEventListener('click', ask);
+
+const items = document.querySelectorAll('main > section, main > .stats');
+items.forEach((el) => el.classList.add('rv'));
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  items.forEach((el) => io.observe(el));
+} else { items.forEach((el) => el.classList.add('in')); }
 </script>
 </body>
 </html>
