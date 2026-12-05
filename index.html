@@ -585,8 +585,8 @@ try { var __t = localStorage.getItem('theme'); document.documentElement.dataset.
   <div class="wave" id="wave" aria-hidden="true"><canvas id="wavec"></canvas></div>
   <p class="fact"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>AI engineer · Python backend · Bengaluru</p>
   <p class="intro">I'm Harshith, a Python backend and AI engineer. I'm 2.8 years in, and about 8 months of that has been on voice bots. My roots are in Hyderabad, and I'm in Bengaluru now. I build the whole stack of a conversational system: LangGraph agents, real-time speech in and out, FastAPI services, Redis and Postgres, and deployment on AWS and Kubernetes. I care about low latency, tested behavior, and bots that hold up on real calls, in Hindi, Telugu, Tamil and Kannada too. I'm also into chatbots, RAG, OCR and image recognition.</p>
-  <div class="listenrow"><button class="actbtn" id="listenintro" type="button" aria-pressed="false" aria-label="Listen to my intro, voice: Sarvam Bulbul"><svg id="liico" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span id="litxt">Listen</span></button><span class="vcredit">Voice: Sarvam Bulbul</span><audio id="introaudio" preload="none" src="1-harshith-intro-en.mp3"></audio></div>
-  <div class="actions heroacts"><a class="actbtn" href="4-Krishna-Harshith-Resume.pdf" download="Krishna-Harshith-Resume.pdf">Download resume</a><button class="actbtn" id="rabtn" type="button" aria-pressed="false" hidden>Read aloud: off</button><select class="actbtn rvsel" id="rvoice" aria-label="Read aloud voice" hidden></select><button class="actbtn" id="palbtn" type="button" aria-haspopup="dialog">Quick jump <kbd id="palkbd">Ctrl K</kbd></button></div>
+  <div class="listenrow"><button class="actbtn" id="listenintro" type="button" aria-pressed="false" aria-label="Listen to my intro, in my voice, an AI clone"><svg id="liico" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span id="litxt">Listen</span></button><span class="vcredit">My voice (AI clone)</span><audio id="introaudio" preload="none" src="187-harshith-intro-clone.mp3"></audio></div>
+  <div class="actions heroacts"><a class="actbtn" href="188-Krishna-Harshith-Resume.pdf" download="Krishna-Harshith-Resume.pdf">Download resume</a><button class="actbtn" id="rabtn" type="button" aria-pressed="false" hidden>Read aloud: off</button><button class="actbtn" id="palbtn" type="button" aria-haspopup="dialog">Quick jump <kbd id="palkbd">Ctrl K</kbd></button></div>
 
   <div class="stats">
     <div class="stat"><div class="num">0.87 s</div><div class="lab">KB turn latency, down from 2.13 s</div></div>
@@ -889,7 +889,7 @@ try { var __t = localStorage.getItem('theme'); document.documentElement.dataset.
       <li><a href="https://github.com/ByteTrooper">GitHub: ByteTrooper</a></li>
     </ul>
     <div class="actions">
-      <a class="actbtn" style="text-decoration:none;display:inline-flex;align-items:center" href="4-Krishna-Harshith-Resume.pdf" download="Krishna-Harshith-Resume.pdf">Download resume</a>
+      <a class="actbtn" style="text-decoration:none;display:inline-flex;align-items:center" href="188-Krishna-Harshith-Resume.pdf" download="Krishna-Harshith-Resume.pdf">Download resume</a>
       <a class="actbtn" style="text-decoration:none;display:inline-flex;align-items:center" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=harshith130602@gmail.com&amp;su=Hello%20from%20your%20portfolio" target="_blank" rel="noopener">Email me on Gmail</a>
       <details class="more inl"><summary>More</summary><div class="actions"><button class="actbtn" id="sharebtn" type="button">Share this page</button>
       <button class="actbtn" id="printbtn" type="button">Print or save as PDF</button>
@@ -1101,26 +1101,19 @@ if (SR && mic) {
 }
 
 const listenbtn = document.getElementById('listenbtn');
-if (listenbtn && 'speechSynthesis' in window) {
+if (listenbtn) {
   listenbtn.hidden = false;
-  let speaking = false;
   const setSpeakUI = (on) => {
-    speaking = on;
     listenbtn.classList.toggle('speaking', on);
     listenbtn.setAttribute('aria-pressed', String(on));
     if (mascot) { clearTimeout(talkTimer); mascot.classList.toggle('talking', on); }
   };
-  stopSpeak = () => { if (speaking) window.speechSynthesis.cancel(); setSpeakUI(false); };
+  stopSpeak = () => { if (window.__rvStop) window.__rvStop(); setSpeakUI(false); };
+  document.addEventListener('rv-stop', () => setSpeakUI(false));
   listenbtn.addEventListener('click', () => {
-    if (speaking) { stopSpeak(); return; }
-    if (!lastAnswer) return;
-    const u = new SpeechSynthesisUtterance(lastAnswer);
-    u.lang = 'en-IN';
-    u.onend = () => setSpeakUI(false);
-    u.onerror = () => setSpeakUI(false);
-    window.speechSynthesis.cancel();
-    setSpeakUI(true);
-    window.speechSynthesis.speak(u);
+    if (listenbtn.classList.contains('speaking')) { stopSpeak(); return; }
+    if (!lastAnswer || !window.__rvPlay) return;
+    window.__rvPlay(lastAnswer, null, setSpeakUI);
   });
 }
 
@@ -1546,7 +1539,7 @@ document.addEventListener('click',(e)=>{ if(tip && !tip.contains(e.target)) clos
     {l:'Experience',k:'jobs nouveau randomwalk',h:'#experience'},
     {l:'Writing',k:'blog posts',h:'#writing'},
     {l:'Contact',k:'find me email',h:'#contact'},
-    {l:'Download resume',k:'cv pdf',u:'4-Krishna-Harshith-Resume.pdf',dl:1,t:'PDF'},
+    {l:'Download resume',k:'cv pdf',u:'188-Krishna-Harshith-Resume.pdf',dl:1,t:'PDF'},
     {l:'Email me',k:'gmail contact',u:'mailto:harshith130602@gmail.com',t:'Email'},
     {l:'GitHub',k:'code repos',u:'https://github.com/ByteTrooper',t:'Opens new tab'},
     {l:'LinkedIn',k:'profile',u:'https://linkedin.com/in/krishna-harshith-a4a11120a',t:'Opens new tab'},
@@ -1588,63 +1581,46 @@ document.addEventListener('click',(e)=>{ if(tip && !tip.contains(e.target)) clos
   const pb=document.getElementById('palbtn'); if(pb) pb.addEventListener('click',open);
 })();
 
-/* read aloud */
+/* read aloud: pre-rendered male voice clips (rv/<hash>.mp3), no device voice */
 (function(){
-  const btn=document.getElementById('rabtn'); const ss=window.speechSynthesis;
-  if(!btn||!ss||!window.SpeechSynthesisUtterance) return;
+  const btn=document.getElementById('rabtn'); if(!btn) return;
   btn.hidden=false;
   const pill=document.createElement('div'); pill.className='rapill'; pill.setAttribute('role','status'); pill.setAttribute('aria-live','polite'); document.body.appendChild(pill);
-  const MALE=/\b(male|david|daniel|alex|aaron|fred|rishi|ravi|hemant|prabhat|madhur|mohan|gagan|midhun|sagar|bashkar|valluvar|pallavi_?m|guy|ryan|mark|james|george|thomas|oliver|arthur)\b/i;
-  const FEMALE=/\b(female|zira|samantha|karen|veena|lekha|heera|kalpana|neerja|swara|moira|tessa|fiona|susan|hazel|aria|jenny|sara|nicky|google)\b/i;
-  let on=false, cur=null, voices=[]; const sel=document.getElementById('rvoice'); let saved=''; try{ saved=localStorage.getItem('ra-voice')||''; }catch(e){}
-  function isMale(v){ return MALE.test(v.name)&&!FEMALE.test(v.name); }
-  function enVoices(){ return voices.filter(v=>v.lang&&v.lang.toLowerCase().startsWith('en')).sort((a,b)=>(isMale(b)-isMale(a))||(/en[-_]in/i.test(b.lang)-/en[-_]in/i.test(a.lang))||a.name.localeCompare(b.name)); }
-  function fill(){
-    const ev=enVoices(); sel.textContent='';
-    const o0=document.createElement('option'); o0.value=''; o0.textContent='Voice: auto'; sel.appendChild(o0);
-    ev.forEach(v=>{ const o=document.createElement('option'); o.value=v.name; o.textContent=v.name+(isMale(v)?' (male)':''); sel.appendChild(o); });
-    if(saved&&ev.some(v=>v.name===saved)) sel.value=saved; else sel.value='';
-    sel.hidden=!(on&&ev.length>1);
-  }
-  function load(){ voices=ss.getVoices()||[]; fill(); }
-  load(); if(ss.addEventListener) ss.addEventListener('voiceschanged',load);
+  let on=false, cur=null; const au=new Audio(); au.preload='none';
+  function norm(t){ return (t||'').replace(/\s+/g,' ').trim(); }
+  function hash(str){ let h1=0xdeadbeef,h2=0x41c6ce57; for(let i=0,ch;i<str.length;i++){ ch=str.charCodeAt(i); h1=Math.imul(h1^ch,2654435761); h2=Math.imul(h2^ch,1597334677); } h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909); h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909); return (4294967296*(2097151&h2)+(h1>>>0)).toString(16).padStart(14,'0'); }
   const SEL='main p, main li, main dd, main h1, main h2, main h3, main figcaption, main .lab, main .num';
-  function mark(){ document.querySelectorAll(SEL).forEach(e=>{ if(e.closest('a,button,select,textarea,input,summary,audio,svg,.dscroll,.chips,.tabs,.tryrow,label')) return; e.classList.add('readable'); }); }
-  function pick(lang){
-    const base=(lang||'en').toLowerCase().split('-')[0];
-    if(base==='en'&&saved){ const sv=voices.find(v=>v.name===saved); if(sv) return {v:sv,male:isMale(sv),chosen:true}; }
-    let c=voices.filter(v=>v.lang&&v.lang.toLowerCase().split(/[-_]/)[0]===base);
-    if(!c.length) return null;
-    const pref=lang==='en'?['en-in','en-gb','en-us']:[(lang||'').toLowerCase()];
-    c.sort((a,b)=>{ const sc=v=>(MALE.test(v.name)&&!FEMALE.test(v.name)?4:0)+(FEMALE.test(v.name)?-2:0)+(pref.some(p=>v.lang.toLowerCase().replace('_','-').startsWith(p))?1:0)+(v.localService?0.5:0); return sc(b)-sc(a); });
-    const v=c[0]; return {v:v,male:MALE.test(v.name)&&!FEMALE.test(v.name)};
+  const SKIP='a,button,select,textarea,input,summary,audio,svg,.dscroll,.chips,.tabs,.tryrow,label';
+  function isEn(el){ const l=(el.closest('[lang]')||document.documentElement).getAttribute('lang')||'en'; return l.toLowerCase().split('-')[0]==='en'; }
+  function mark(){ document.querySelectorAll(SEL).forEach(e=>{ if(e.closest(SKIP)) return; e.classList.add('readable'); }); }
+  function note(msg,stopBtn){ pill.textContent=''; pill.append(msg+' '); if(stopBtn){ const b=document.createElement('button'); b.type='button'; b.textContent='Stop'; b.addEventListener('click',stop); pill.appendChild(b); } pill.classList.add('show'); }
+  function stop(){ au.pause(); if(cur){ cur.classList.remove('ra-now'); cur=null; } document.dispatchEvent(new Event('rv-stop')); }
+  function play(text,el,onState){
+    stop(); const t=norm(text);
+    document.querySelectorAll('.clip audio, #introaudio').forEach(x=>x.pause());
+    if(el){ cur=el; el.classList.add('ra-now'); }
+    au.onended=()=>{ if(el&&cur===el){ el.classList.remove('ra-now'); cur=null; } pill.classList.remove('show'); if(onState) onState(false); };
+    au.onerror=()=>{ if(el) el.classList.remove('ra-now'); cur=null; note('No recorded voice for this part yet.'); if(onState) onState(false); };
+    const RVM={"0017e63f893cf3":"1-0017e63f893cf3.mp3","01f50b9a132c18":"10-01f50b9a132c18.mp3","168e775dd5c4aa":"100-168e775dd5c4aa.mp3","021133177466c2":"11-021133177466c2.mp3","023a95ac8575d4":"12-023a95ac8575d4.mp3","0336b1b28afafc":"13-0336b1b28afafc.mp3","03ab85f93da273":"14-03ab85f93da273.mp3","16b4f30b9ef056":"144-16b4f30b9ef056.mp3","16dc062995673a":"145-16dc062995673a.mp3","1737afe7396659":"146-1737afe7396659.mp3","176cc33bb85d34":"147-176cc33bb85d34.mp3","17a875ed0ed466":"148-17a875ed0ed466.mp3","17de7adcef520e":"149-17de7adcef520e.mp3","03b229bdc18c2e":"15-03b229bdc18c2e.mp3","17fbe13b77f420":"150-17fbe13b77f420.mp3","18154bfd2ab919":"151-18154bfd2ab919.mp3","186b2fa92c128c":"152-186b2fa92c128c.mp3","18e74b17ec86cf":"153-18e74b17ec86cf.mp3","192b11f8e31cf6":"154-192b11f8e31cf6.mp3","19984e7ac2506f":"155-19984e7ac2506f.mp3","19c09c23130e19":"156-19c09c23130e19.mp3","19c3aeec88d1be":"157-19c3aeec88d1be.mp3","19d1fe1f79903a":"158-19d1fe1f79903a.mp3","1a1f5939a759a1":"159-1a1f5939a759a1.mp3","03bf9b5bf8ba75":"16-03bf9b5bf8ba75.mp3","1a286702b9eafe":"160-1a286702b9eafe.mp3","1a3f880a071c4c":"161-1a3f880a071c4c.mp3","1a4b113af269ea":"162-1a4b113af269ea.mp3","1a7840ef90e06c":"163-1a7840ef90e06c.mp3","1aa7bd73ae87d3":"164-1aa7bd73ae87d3.mp3","1ac9104a135116":"165-1ac9104a135116.mp3","1ba867dc925851":"166-1ba867dc925851.mp3","1bf956d0b5d83d":"167-1bf956d0b5d83d.mp3","1c54197171ae56":"168-1c54197171ae56.mp3","1c681c0bef5424":"169-1c681c0bef5424.mp3","043934bb958e36":"17-043934bb958e36.mp3","1cabcd16ca5be0":"170-1cabcd16ca5be0.mp3","1cae0ddb86eaf4":"171-1cae0ddb86eaf4.mp3","1cb18036ea7d66":"172-1cb18036ea7d66.mp3","1d1bfd297e447a":"173-1d1bfd297e447a.mp3","1da668fc14ad85":"174-1da668fc14ad85.mp3","1dc48e4a9aaccc":"175-1dc48e4a9aaccc.mp3","1e86ac15c144e5":"176-1e86ac15c144e5.mp3","1ec5e054dd292d":"177-1ec5e054dd292d.mp3","1ed062d500beae":"178-1ed062d500beae.mp3","1ed7cb5e429ea5":"179-1ed7cb5e429ea5.mp3","0443135a50b934":"18-0443135a50b934.mp3","1ee1567d082086":"180-1ee1567d082086.mp3","1f16df4a37e981":"181-1f16df4a37e981.mp3","1f4098357a4951":"182-1f4098357a4951.mp3","1f787b76b798a6":"183-1f787b76b798a6.mp3","1f90df9a055b79":"184-1f90df9a055b79.mp3","1fe897d91a2b12":"185-1fe897d91a2b12.mp3","1feb4467ccf59c":"186-1feb4467ccf59c.mp3","0450a7df88d1e0":"19-0450a7df88d1e0.mp3","002ad86a40ac8b":"2-002ad86a40ac8b.mp3","047b58d0c90894":"20-047b58d0c90894.mp3","04b3655acd0410":"21-04b3655acd0410.mp3","04d5946575dcb4":"22-04d5946575dcb4.mp3","054359abce46c6":"23-054359abce46c6.mp3","05b607dbd97fff":"24-05b607dbd97fff.mp3","05c8b7a1420de6":"25-05c8b7a1420de6.mp3","05d1ab2e92f251":"26-05d1ab2e92f251.mp3","05d9453d366630":"27-05d9453d366630.mp3","061df418dc34b3":"28-061df418dc34b3.mp3","062a469a9b9c3a":"29-062a469a9b9c3a.mp3","004d38f6fcfcc4":"3-004d38f6fcfcc4.mp3","0734c537817262":"30-0734c537817262.mp3","0744a25373b300":"31-0744a25373b300.mp3","07b44ec98f3269":"32-07b44ec98f3269.mp3","07d48fab73e3f6":"33-07d48fab73e3f6.mp3","080cc6dffad22e":"34-080cc6dffad22e.mp3","08170c8694664c":"35-08170c8694664c.mp3","081f0838d6db71":"36-081f0838d6db71.mp3","08240a2aa772fc":"37-08240a2aa772fc.mp3","087effdbb6bc34":"38-087effdbb6bc34.mp3","08b2f97efbc17a":"39-08b2f97efbc17a.mp3","00db224586fe68":"4-00db224586fe68.mp3","08e27bf65be5e9":"40-08e27bf65be5e9.mp3","0914bbc234fa8d":"41-0914bbc234fa8d.mp3","0946aa910fef28":"42-0946aa910fef28.mp3","095c0d47344f0d":"43-095c0d47344f0d.mp3","09720c351cb8f3":"44-09720c351cb8f3.mp3","09742d9c67f7f5":"45-09742d9c67f7f5.mp3","09c2474a106e88":"46-09c2474a106e88.mp3","0a0f1ed43a0999":"47-0a0f1ed43a0999.mp3","0a23d3d41616c0":"48-0a23d3d41616c0.mp3","0a7dd37258786c":"49-0a7dd37258786c.mp3","00fd1b7b1e8394":"5-00fd1b7b1e8394.mp3","0afc368b7b9be0":"50-0afc368b7b9be0.mp3","0b5792cb9b8421":"51-0b5792cb9b8421.mp3","0c033f6feb16c2":"52-0c033f6feb16c2.mp3","0c056d91a977e2":"53-0c056d91a977e2.mp3","0c202866bcbb82":"54-0c202866bcbb82.mp3","0c214621821793":"55-0c214621821793.mp3","0c5a17b6f4208e":"56-0c5a17b6f4208e.mp3","0cb92e24acd20d":"57-0cb92e24acd20d.mp3","0cdf88022c643a":"58-0cdf88022c643a.mp3","0d3d7d2ee0f28e":"59-0d3d7d2ee0f28e.mp3","0161b8640b041c":"6-0161b8640b041c.mp3","0db41da3a390b8":"60-0db41da3a390b8.mp3","0e047bed5da481":"61-0e047bed5da481.mp3","0e62b5b76bb7ca":"62-0e62b5b76bb7ca.mp3","0eb78b589e7548":"63-0eb78b589e7548.mp3","0ecf27b4e5d8b0":"64-0ecf27b4e5d8b0.mp3","0f1aa105b7edba":"65-0f1aa105b7edba.mp3","0f31341ecb8d8e":"66-0f31341ecb8d8e.mp3","0f6245bb293528":"67-0f6245bb293528.mp3","0fa55942a30265":"68-0fa55942a30265.mp3","0fbd8217cccfff":"69-0fbd8217cccfff.mp3","01a18063e5db09":"7-01a18063e5db09.mp3","0fc473a8adfa39":"70-0fc473a8adfa39.mp3","105f3bafa2605b":"71-105f3bafa2605b.mp3","10adbd6b5bdc37":"72-10adbd6b5bdc37.mp3","1146ae6a5b52b1":"73-1146ae6a5b52b1.mp3","11ddbec57335d7":"74-11ddbec57335d7.mp3","11e36129e98d22":"75-11e36129e98d22.mp3","122cb77b3d604e":"76-122cb77b3d604e.mp3","123f0d2d7f6788":"77-123f0d2d7f6788.mp3","1274bd1453e45b":"78-1274bd1453e45b.mp3","12e3a7e7ed028b":"79-12e3a7e7ed028b.mp3","01e5d922820a8a":"8-01e5d922820a8a.mp3","13540799f6d24e":"80-13540799f6d24e.mp3","135af8ee8af8b6":"81-135af8ee8af8b6.mp3","1386f0e7391601":"82-1386f0e7391601.mp3","139952668c5e2f":"83-139952668c5e2f.mp3","13b80ed95094e6":"84-13b80ed95094e6.mp3","13d101b1eb334a":"85-13d101b1eb334a.mp3","13eaf601e86cfd":"86-13eaf601e86cfd.mp3","1419c4818587e0":"87-1419c4818587e0.mp3","145fbf12852330":"88-145fbf12852330.mp3","14c02617b912c0":"89-14c02617b912c0.mp3","01f228f33dca1d":"9-01f228f33dca1d.mp3","14e3a4457bdc75":"90-14e3a4457bdc75.mp3","14e64d153f29e3":"91-14e64d153f29e3.mp3","14ebb8e87b5f5e":"92-14ebb8e87b5f5e.mp3","1532826affcbff":"93-1532826affcbff.mp3","1539d62dc8f810":"94-1539d62dc8f810.mp3","15ab48cc64dde1":"95-15ab48cc64dde1.mp3","15df1532da7891":"96-15df1532da7891.mp3","15ff9201f0cee8":"97-15ff9201f0cee8.mp3","161c9f51d9938c":"98-161c9f51d9938c.mp3","164a868e9a1641":"99-164a868e9a1641.mp3"}; const hh=hash(t); if(!RVM[hh]){ if(el) el.classList.remove('ra-now'); cur=null; note('No recorded voice for this part yet.'); if(onState) onState(false); return; } au.src='rv/'+RVM[hh]; if(onState) onState(true);
+    au.play().then(()=>note('My voice (AI clone).',true)).catch(()=>{});
   }
-  function chunks(t){ return (t.replace(/\s+/g,' ').match(/[^.!?\u0964]+[.!?\u0964]?/g)||[t]).map(x=>x.trim()).filter(Boolean); }
-  function stop(){ ss.cancel(); if(cur){ cur.classList.remove('ra-now'); cur=null; } }
-  function say(el){
-    stop(); const lg=(el.closest('[lang]')||document.documentElement).getAttribute('lang')||'en';
-    const p=pick(lg==='en'?'en':lg);
-    if(!p){ pill.innerHTML=''; pill.textContent='This device has no voice for that language.'; pill.classList.add('show'); return; }
-    cur=el; el.classList.add('ra-now');
-    const parts=chunks(el.innerText||el.textContent); let n=0;
-    parts.forEach((t,i)=>{ const u=new SpeechSynthesisUtterance(t); u.voice=p.v; u.lang=p.v.lang; u.rate=0.98; if(i===parts.length-1) u.onend=()=>{ if(cur===el){ el.classList.remove('ra-now'); cur=null; } }; u.onerror=()=>{}; ss.speak(u); });
-    pill.textContent=''; pill.append('Reading with '+p.v.name+'. '+(p.chosen||p.male?'':(enVoices().some(isMale)?'':'This device has no English voice I can tell is male. ')+(sel.hidden?'':'Pick another in the list. '))); const b=document.createElement('button'); b.type='button'; b.textContent='Stop'; b.addEventListener('click',stop); pill.appendChild(b); pill.classList.add('show');
-  }
+  window.__rvPlay=play; window.__rvStop=stop;
+  window.__rvTexts=function(){ mark(); const o={}; document.querySelectorAll('.readable').forEach(e=>{ if(!isEn(e)) return; const t=norm(e.textContent); if(t) o[hash(t)]=t; }); if(typeof qa!=='undefined') qa.forEach(x=>{ const t=norm(x.a); o[hash(t)]=t; }); if(typeof FALLBACK!=='undefined'){ const t=norm(FALLBACK); o[hash(t)]=t; } return o; };
   function set(v){
     on=v; btn.setAttribute('aria-pressed',String(on)); btn.textContent='Read aloud: '+(on?'on':'off'); document.documentElement.classList.toggle('ra-on',on);
-    if(on){ mark(); load(); sel.hidden=!(enVoices().length>1); pill.textContent='Read aloud is on. Tap a paragraph or heading to hear it.'; pill.classList.add('show'); } else { stop(); sel.hidden=true; pill.classList.remove('show'); }
+    if(on){ mark(); note('Read aloud is on. Tap a paragraph or heading to hear it.'); } else { stop(); pill.classList.remove('show'); }
   }
   btn.addEventListener('click',()=>set(!on));
-  sel.addEventListener('change',()=>{ saved=sel.value; try{ if(saved) localStorage.setItem('ra-voice',saved); else localStorage.removeItem('ra-voice'); }catch(e){} stop(); pill.textContent=saved?'Voice set to '+saved+'. Tap a paragraph.':'Voice set to auto. Tap a paragraph.'; pill.classList.add('show'); });
   document.addEventListener('click',(e)=>{
     if(!on) return; const t=e.target; if(!(t instanceof Element)) return;
     if(t.closest('a,button,select,textarea,input,summary,audio,svg,label,.rapill,.pal,.tryrow')) return;
     const el=t.closest('.readable'); if(!el) return;
     const sel=window.getSelection&&window.getSelection().toString(); if(sel) return;
-    say(el);
+    if(!isEn(el)){ stop(); note('No recorded voice for this language.'); return; }
+    play(el.textContent,el);
   });
   document.addEventListener('keydown',(e)=>{ if(e.key==='Escape'&&on&&cur) stop(); });
-  window.addEventListener('pagehide',()=>ss.cancel());
+  window.addEventListener('pagehide',()=>au.pause());
 })();
 
 /* listen to intro */
@@ -1653,10 +1629,11 @@ document.addEventListener('click',(e)=>{ if(tip && !tip.contains(e.target)) clos
   const t=document.getElementById('litxt'), ic=document.getElementById('liico');
   const PLAY='M8 5v14l11-7z', PAUSE='M6 5h4v14H6zM14 5h4v14h-4z';
   function ui(p){ b.setAttribute('aria-pressed',String(p)); t.textContent=p?'Pause':'Listen'; ic.firstElementChild.setAttribute('d',p?PAUSE:PLAY); }
-  b.addEventListener('click',()=>{ if(a.paused){ document.querySelectorAll('.clip audio').forEach(x=>x.pause()); if(window.speechSynthesis) window.speechSynthesis.cancel(); a.play().catch(()=>{}); } else a.pause(); });
+  b.addEventListener('click',()=>{ if(a.paused){ document.querySelectorAll('.clip audio').forEach(x=>x.pause()); if(window.__rvStop) window.__rvStop(); a.play().catch(()=>{}); } else a.pause(); });
   a.addEventListener('play',()=>ui(true)); a.addEventListener('pause',()=>ui(false)); a.addEventListener('ended',()=>{ ui(false); a.currentTime=0; });
   document.querySelectorAll('.clip audio').forEach(x=>x.addEventListener('play',()=>{ if(!a.paused) a.pause(); }));
 })();
 </script>
+<script data-goatcounter="https://harshith-portfolio.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
