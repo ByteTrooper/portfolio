@@ -561,6 +561,8 @@ try { var __t = localStorage.getItem('theme'); document.documentElement.dataset.
   .listenrow { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
   .listenrow .actbtn { display: inline-flex; align-items: center; gap: 8px; }
   .vcredit { font-size: 12px; color: var(--muted); }
+
+  .rvsel { max-width: 190px; font: inherit; font-size: 13px; }
 </style>
 </head>
 <body>
@@ -584,7 +586,7 @@ try { var __t = localStorage.getItem('theme'); document.documentElement.dataset.
   <p class="fact"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>AI engineer · Python backend · Bengaluru</p>
   <p class="intro">I'm Harshith, a Python backend and AI engineer. I'm 2.8 years in, and about 8 months of that has been on voice bots. My roots are in Hyderabad, and I'm in Bengaluru now. I build the whole stack of a conversational system: LangGraph agents, real-time speech in and out, FastAPI services, Redis and Postgres, and deployment on AWS and Kubernetes. I care about low latency, tested behavior, and bots that hold up on real calls, in Hindi, Telugu, Tamil and Kannada too. I'm also into chatbots, RAG, OCR and image recognition.</p>
   <div class="listenrow"><button class="actbtn" id="listenintro" type="button" aria-pressed="false" aria-label="Listen to my intro, voice: Sarvam Bulbul"><svg id="liico" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span id="litxt">Listen</span></button><span class="vcredit">Voice: Sarvam Bulbul</span><audio id="introaudio" preload="none" src="1-harshith-intro-en.mp3"></audio></div>
-  <div class="actions heroacts"><a class="actbtn" href="4-Krishna-Harshith-Resume.pdf" download="Krishna-Harshith-Resume.pdf">Download resume</a><button class="actbtn" id="rabtn" type="button" aria-pressed="false" hidden>Read aloud: off</button><button class="actbtn" id="palbtn" type="button" aria-haspopup="dialog">Quick jump <kbd id="palkbd">Ctrl K</kbd></button></div>
+  <div class="actions heroacts"><a class="actbtn" href="4-Krishna-Harshith-Resume.pdf" download="Krishna-Harshith-Resume.pdf">Download resume</a><button class="actbtn" id="rabtn" type="button" aria-pressed="false" hidden>Read aloud: off</button><select class="actbtn rvsel" id="rvoice" aria-label="Read aloud voice" hidden></select><button class="actbtn" id="palbtn" type="button" aria-haspopup="dialog">Quick jump <kbd id="palkbd">Ctrl K</kbd></button></div>
 
   <div class="stats">
     <div class="stat"><div class="num">0.87 s</div><div class="lab">KB turn latency, down from 2.13 s</div></div>
@@ -930,9 +932,11 @@ const surprise = document.createElement('button');
 surprise.type = 'button';
 surprise.className = 'chip surprise';
 surprise.textContent = 'Surprise me';
-surprise.addEventListener('click', () => { find(qa[Math.floor(Math.random() * qa.length)].q); });
+const SHOW = ['What do I do?','What have I built?','How fast are my agents?','Do I work with Indian languages?','How do I test my agents?','Have I worked with clients?','Where did I study?','How can you reach me?'];
+const shown = qa.filter((x) => SHOW.includes(x.q));
+surprise.addEventListener('click', () => { find(shown[Math.floor(Math.random() * shown.length)].q); });
 chips.appendChild(surprise);
-qa.forEach((x) => {
+shown.forEach((x) => {
   const b = document.createElement('button');
   b.type = 'button';
   b.className = 'chip';
@@ -941,7 +945,6 @@ qa.forEach((x) => {
   b.addEventListener('click', () => find(x.q));
   chips.appendChild(b);
 });
-{ const all = Array.from(chips.children); const extra = all.slice(7); extra.forEach((c) => { c.hidden = true; }); if (extra.length) { const mb = document.createElement('button'); mb.type = 'button'; mb.className = 'chip'; mb.textContent = 'More questions'; mb.addEventListener('click', () => { extra.forEach((c) => { c.hidden = false; }); mb.remove(); }); chips.appendChild(mb); } }
 
 const input = document.getElementById('q');
 const answer = document.getElementById('answer');
@@ -1593,13 +1596,23 @@ document.addEventListener('click',(e)=>{ if(tip && !tip.contains(e.target)) clos
   const pill=document.createElement('div'); pill.className='rapill'; pill.setAttribute('role','status'); pill.setAttribute('aria-live','polite'); document.body.appendChild(pill);
   const MALE=/\b(male|david|daniel|alex|aaron|fred|rishi|ravi|hemant|prabhat|madhur|mohan|gagan|midhun|sagar|bashkar|valluvar|pallavi_?m|guy|ryan|mark|james|george|thomas|oliver|arthur)\b/i;
   const FEMALE=/\b(female|zira|samantha|karen|veena|lekha|heera|kalpana|neerja|swara|moira|tessa|fiona|susan|hazel|aria|jenny|sara|nicky|google)\b/i;
-  let on=false, cur=null, voices=[];
-  function load(){ voices=ss.getVoices()||[]; }
+  let on=false, cur=null, voices=[]; const sel=document.getElementById('rvoice'); let saved=''; try{ saved=localStorage.getItem('ra-voice')||''; }catch(e){}
+  function isMale(v){ return MALE.test(v.name)&&!FEMALE.test(v.name); }
+  function enVoices(){ return voices.filter(v=>v.lang&&v.lang.toLowerCase().startsWith('en')).sort((a,b)=>(isMale(b)-isMale(a))||(/en[-_]in/i.test(b.lang)-/en[-_]in/i.test(a.lang))||a.name.localeCompare(b.name)); }
+  function fill(){
+    const ev=enVoices(); sel.textContent='';
+    const o0=document.createElement('option'); o0.value=''; o0.textContent='Voice: auto'; sel.appendChild(o0);
+    ev.forEach(v=>{ const o=document.createElement('option'); o.value=v.name; o.textContent=v.name+(isMale(v)?' (male)':''); sel.appendChild(o); });
+    if(saved&&ev.some(v=>v.name===saved)) sel.value=saved; else sel.value='';
+    sel.hidden=!(on&&ev.length>1);
+  }
+  function load(){ voices=ss.getVoices()||[]; fill(); }
   load(); if(ss.addEventListener) ss.addEventListener('voiceschanged',load);
   const SEL='main p, main li, main dd, main h1, main h2, main h3, main figcaption, main .lab, main .num';
   function mark(){ document.querySelectorAll(SEL).forEach(e=>{ if(e.closest('a,button,select,textarea,input,summary,audio,svg,.dscroll,.chips,.tabs,.tryrow,label')) return; e.classList.add('readable'); }); }
   function pick(lang){
     const base=(lang||'en').toLowerCase().split('-')[0];
+    if(base==='en'&&saved){ const sv=voices.find(v=>v.name===saved); if(sv) return {v:sv,male:isMale(sv),chosen:true}; }
     let c=voices.filter(v=>v.lang&&v.lang.toLowerCase().split(/[-_]/)[0]===base);
     if(!c.length) return null;
     const pref=lang==='en'?['en-in','en-gb','en-us']:[(lang||'').toLowerCase()];
@@ -1615,13 +1628,14 @@ document.addEventListener('click',(e)=>{ if(tip && !tip.contains(e.target)) clos
     cur=el; el.classList.add('ra-now');
     const parts=chunks(el.innerText||el.textContent); let n=0;
     parts.forEach((t,i)=>{ const u=new SpeechSynthesisUtterance(t); u.voice=p.v; u.lang=p.v.lang; u.rate=0.98; if(i===parts.length-1) u.onend=()=>{ if(cur===el){ el.classList.remove('ra-now'); cur=null; } }; u.onerror=()=>{}; ss.speak(u); });
-    pill.textContent=''; pill.append('Reading with '+p.v.name+'. '+(p.male?'':'I cannot tell if this voice is male. ')); const b=document.createElement('button'); b.type='button'; b.textContent='Stop'; b.addEventListener('click',stop); pill.appendChild(b); pill.classList.add('show');
+    pill.textContent=''; pill.append('Reading with '+p.v.name+'. '+(p.chosen||p.male?'':(enVoices().some(isMale)?'':'This device has no English voice I can tell is male. ')+(sel.hidden?'':'Pick another in the list. '))); const b=document.createElement('button'); b.type='button'; b.textContent='Stop'; b.addEventListener('click',stop); pill.appendChild(b); pill.classList.add('show');
   }
   function set(v){
     on=v; btn.setAttribute('aria-pressed',String(on)); btn.textContent='Read aloud: '+(on?'on':'off'); document.documentElement.classList.toggle('ra-on',on);
-    if(on){ mark(); load(); pill.textContent='Read aloud is on. Tap a paragraph or heading to hear it.'; pill.classList.add('show'); } else { stop(); pill.classList.remove('show'); }
+    if(on){ mark(); load(); sel.hidden=!(enVoices().length>1); pill.textContent='Read aloud is on. Tap a paragraph or heading to hear it.'; pill.classList.add('show'); } else { stop(); sel.hidden=true; pill.classList.remove('show'); }
   }
   btn.addEventListener('click',()=>set(!on));
+  sel.addEventListener('change',()=>{ saved=sel.value; try{ if(saved) localStorage.setItem('ra-voice',saved); else localStorage.removeItem('ra-voice'); }catch(e){} stop(); pill.textContent=saved?'Voice set to '+saved+'. Tap a paragraph.':'Voice set to auto. Tap a paragraph.'; pill.classList.add('show'); });
   document.addEventListener('click',(e)=>{
     if(!on) return; const t=e.target; if(!(t instanceof Element)) return;
     if(t.closest('a,button,select,textarea,input,summary,audio,svg,label,.rapill,.pal,.tryrow')) return;
