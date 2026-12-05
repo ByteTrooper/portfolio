@@ -500,9 +500,21 @@ try { var __t = localStorage.getItem('theme'); document.documentElement.dataset.
   .tab:hover { box-shadow: 0 0 0 1px var(--glow); }
   .tab[aria-selected="true"] { background: var(--btn); color: var(--btntext); font-weight: 500; }
   #tryit select, #tryit textarea { border-color: transparent; background: var(--soft); }
+  details.case > .meta { margin: 0 16px 8px; }
   .clips .clip[hidden] { display: none; }
   .clips .clip { margin-top: 12px; }
   @media (prefers-reduced-motion: reduce) { .tab { transition: none; } }
+
+  .res { margin: 10px 0 2px; padding: 16px; background: var(--card); border-radius: 12px; }
+  .res figcaption { font-size: 12px; line-height: 18px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
+  .res table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .res th { font-size: 12px; color: var(--muted); font-weight: 500; text-align: left; padding: 4px 6px 4px 0; }
+  .res td { padding: 8px 6px 8px 0; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 20px; }
+  .res td i { display: block; height: 8px; min-width: 40px; border-radius: 4px; background: color-mix(in srgb, var(--muted) 25%, transparent); position: relative; }
+  .res td i::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: var(--w); background: var(--accent); border-radius: 4px; }
+  .res tr.before td i::after { background: color-mix(in srgb, var(--muted) 70%, transparent); }
+  .res td:nth-child(3) { width: 45%; }
+  .res p { margin: 8px 0 0; font-size: 12px; line-height: 18px; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -614,7 +626,40 @@ try { var __t = localStorage.getItem('theme'); document.documentElement.dataset.
         <li><b>Agent</b>ठीक है, आपका अपॉइंटमेंट सोमवार सुबह दस बजे कर दिया गया है। धन्यवाद, आपका दिन शुभ हो।</li>
       </ul></details>
     </div>
-  </div>
+      <div class="clip" data-lang="Telugu" lang="te" id="clip-te">
+      <div class="cliphead"><span class="clipname">Appointment reminder, Telugu</span><span class="cliptag">Sample clip, not my bot. Voice: Sarvam Bulbul</span></div>
+      <audio controls preload="none" src="1-clip-booking-te.mp3">Your browser does not support audio.</audio>
+      <details><summary>Show transcript</summary><ul class="tr" lang="te">
+        <li><b>Agent</b>నమస్కారం, నేను సన్‌రైజ్ క్లినిక్ రిమైండర్ లైన్ నుండి మాట్లాడుతున్నాను. నేను మిస్టర్ రావుతో మాట్లాడుతున్నానా?</li>
+        <li><b>Caller</b>అవును, చెప్పండి.</li>
+        <li><b>Agent</b>మీకు ఈ గురువారం ఉదయం పది గంటలకు అపాయింట్‌మెంట్ ఉంది. దాన్ని కన్ఫర్మ్ చేయమంటారా, లేక వేరే రోజుకు మార్చమంటారా?</li>
+        <li><b>Caller</b>దాన్ని సోమవారానికి మార్చగలరా?</li>
+        <li><b>Agent</b>సరే, మీ అపాయింట్‌మెంట్‌ను సోమవారం ఉదయం పది గంటలకు మార్చాను. ధన్యవాదాలు, మీ రోజు శుభంగా గడవాలి.</li>
+      </ul></details>
+    </div>
+    <div class="clip" data-lang="Tamil" lang="ta" id="clip-ta">
+      <div class="cliphead"><span class="clipname">Appointment reminder, Tamil</span><span class="cliptag">Sample clip, not my bot. Voice: Sarvam Bulbul</span></div>
+      <audio controls preload="none" src="2-clip-booking-ta.mp3">Your browser does not support audio.</audio>
+      <details><summary>Show transcript</summary><ul class="tr" lang="ta">
+        <li><b>Agent</b>வணக்கம், நான் சன்ரைஸ் கிளினிக்கின் நினைவூட்டல் லைனில் இருந்து பேசுகிறேன். நான் திரு. ராவ் அவர்களிடம் பேசுகிறேனா?</li>
+        <li><b>Caller</b>ஆம், சொல்லுங்கள்.</li>
+        <li><b>Agent</b>உங்களுக்கு இந்த வியாழக்கிழமை காலை பத்து மணிக்கு அப்பாயின்ட்மென்ட் இருக்கிறது. அதை உறுதிப்படுத்த வேண்டுமா, அல்லது வேறு நாளுக்கு மாற்ற வேண்டுமா?</li>
+        <li><b>Caller</b>அதை திங்கட்கிழமைக்கு மாற்ற முடியுமா?</li>
+        <li><b>Agent</b>சரி, உங்கள் அப்பாயின்ட்மென்ட்டை திங்கட்கிழமை காலை பத்து மணிக்கு மாற்றிவிட்டேன். நன்றி, இனிய நாளாக அமையட்டும்.</li>
+      </ul></details>
+    </div>
+    <div class="clip" data-lang="Kannada" lang="kn" id="clip-kn">
+      <div class="cliphead"><span class="clipname">Appointment reminder, Kannada</span><span class="cliptag">Sample clip, not my bot. Voice: Sarvam Bulbul</span></div>
+      <audio controls preload="none" src="3-clip-booking-kn.mp3">Your browser does not support audio.</audio>
+      <details><summary>Show transcript</summary><ul class="tr" lang="kn">
+        <li><b>Agent</b>ನಮಸ್ಕಾರ, ನಾನು ಸನ್‌ರೈಸ್ ಕ್ಲಿನಿಕ್‌ನ ರಿಮೈಂಡರ್ ಲೈನ್‌ನಿಂದ ಮಾತನಾಡುತ್ತಿದ್ದೇನೆ. ನಾನು ಶ್ರೀ ರಾವ್ ಅವರ ಜೊತೆ ಮಾತನಾಡುತ್ತಿದ್ದೇನೆಯೇ?</li>
+        <li><b>Caller</b>ಹೌದು, ಹೇಳಿ.</li>
+        <li><b>Agent</b>ನಿಮಗೆ ಈ ಗುರುವಾರ ಬೆಳಿಗ್ಗೆ ಹತ್ತು ಗಂಟೆಗೆ ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಇದೆ. ಅದನ್ನು ಖಚಿತಪಡಿಸಬೇಕೇ, ಅಥವಾ ಬೇರೆ ದಿನಕ್ಕೆ ಬದಲಾಯಿಸಬೇಕೇ?</li>
+        <li><b>Caller</b>ಅದನ್ನು ಸೋಮವಾರಕ್ಕೆ ಬದಲಾಯಿಸಬಹುದೇ?</li>
+        <li><b>Agent</b>ಸರಿ, ನಿಮ್ಮ ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಅನ್ನು ಸೋಮವಾರ ಬೆಳಿಗ್ಗೆ ಹತ್ತು ಗಂಟೆಗೆ ಬದಲಾಯಿಸಿದ್ದೇನೆ. ಧನ್ಯವಾದಗಳು, ನಿಮ್ಮ ದಿನ ಶುಭವಾಗಿರಲಿ.</li>
+      </ul></details>
+    </div>
+</div>
   </section>
 
   <section id="tryit">
@@ -659,7 +704,7 @@ try { var __t = localStorage.getItem('theme'); document.documentElement.dataset.
         <dt>Problem</dt><dd>My small local appointment-reminder bot called the right tool every time a caller spoke Hindi. Then it answered in English.</dd>
         <dt>What I did</dt><dd>I wrote a scripted eval: 8 scenarios, 10 runs each, exact checks, no LLM judge. Prompt fixes got the script right but the meaning wrong, so I switched the reply after a tool call to fixed English and Hindi templates.</dd>
         <dt>Result</dt><dd>50/80 became 80/80 on the same checks. With speech in the loop it passed 9/10. The negative control still fails, as it should.</dd>
-        <dt>Limits</dt><dd>No native Hindi speaker has reviewed my templates. The evals ran in text mode on one CPU laptop.</dd>
+        <dt>Numbers</dt><dd><figure class="res"><figcaption>Hindi reply checks, same 80 checks</figcaption><table><tbody><tr class="before"><td>Before</td><td>50/80</td><td><i style="--w:62.5%"></i></td></tr><tr><td>After</td><td>80/80</td><td><i style="--w:100%"></i></td></tr></tbody></table><p>Eval in text mode, 8 scenarios, 10 runs each. With speech in the loop it passed 9/10.</p></figure></dd><dt>Limits</dt><dd>No native Hindi speaker has reviewed my templates. The evals ran in text mode on one CPU laptop.</dd>
       </dl>
       <p><a href="https://github.com/ByteTrooper/local-hindi-voice-bot">Read the repo</a></p></details>
     <details class="case"><summary><h3>Tool calling in five languages</h3><span class="hook">Indic language switches: 2/13 to 11/11.</span></summary><p class="meta">Nouveau Labs · Hindi, Telugu, Tamil, Kannada, English</p>
@@ -667,19 +712,19 @@ try { var __t = localStorage.getItem('theme'); document.documentElement.dataset.
         <dt>Problem</dt><dd>Voice agents for Indian clients have to call tools correctly and switch language when the caller does.</dd>
         <dt>What I did</dt><dd>I ran a 212-turn tool-calling eval across 5 languages and 7 LLMs, then tuned the language rules.</dd>
         <dt>Result</dt><dd>GPT-4.1 scored 94% against 84% in the comparison. Replies that switch to an Indic language went from 2/13 to 11/11.</dd>
-      </dl></details>
+      <dt>Numbers</dt><dd><figure class="res"><figcaption>Replies that switch to an Indic language</figcaption><table><tbody><tr class="before"><td>Before</td><td>2/13</td><td><i style="--w:15.4%"></i></td></tr><tr><td>After</td><td>11/11</td><td><i style="--w:100%"></i></td></tr></tbody></table><p>From a 212-turn eval across 5 languages and 7 LLMs.</p></figure></dd></dl></details>
     <details class="case"><summary><h3>Faster knowledge-base turns, and a load test</h3><span class="hook">Knowledge-base turns: 2.13 s to 0.87 s.</span></summary><p class="meta">Nouveau Labs · dcx-bot, a LangGraph runtime for voice and chat bots</p>
       <dl>
         <dt>Problem</dt><dd>A voice call needs quick knowledge-base answers, and I wanted proof the runtime could hold many calls at once.</dd>
         <dt>Result</dt><dd>Knowledge-base turns went from 2.13 s to 0.87 s. A load test held 200 concurrent calls at p95 1.5 s with 0 errors, using a mock model.</dd>
-        <dt>Limits</dt><dd>The load test used a mock model, so it tests the runtime, not a real LLM.</dd>
+        <dt>Numbers</dt><dd><figure class="res"><figcaption>Knowledge-base turn time, lower is better</figcaption><table><tbody><tr class="before"><td>Before</td><td>2.13 s</td><td><i style="--w:100%"></i></td></tr><tr><td>After</td><td>0.87 s</td><td><i style="--w:40.8%"></i></td></tr></tbody></table><p>Load test: 200 concurrent calls, p95 1.5 s, 0 errors, with a mock model. It tests the runtime, not a real LLM.</p></figure></dd><dt>Limits</dt><dd>The load test used a mock model, so it tests the runtime, not a real LLM.</dd>
       </dl></details>
     <details class="case"><summary><h3>A small barge-in detector</h3><span class="hook">Found 200/200 clips down to 5 dB. Fails at 0 dB, and I say so.</span></summary><p class="meta">bargein-detector · open source · Python, numpy</p>
       <dl>
         <dt>Problem</dt><dd>An agent has to stop talking when the caller cuts in, and not jump at every noise.</dd>
         <dt>What I did</dt><dd>I wrote an energy-based detector with an adaptive noise floor, and a benchmark on synthetic audio.</dd>
         <dt>Result</dt><dd>At 20, 10 and 5 dB it found 200 of 200 clips. Median barge-in decision was 60 ms at 20 and 10 dB, and 100 ms at 5 dB. Zero false starts in 10 minutes of noise.</dd>
-        <dt>Limits</dt><dd>At 0 dB it found nothing, and I left that in the README. The audio is synthetic, not real speech. In production I'd use a trained VAD.</dd>
+        <dt>Numbers</dt><dd><figure class="res" aria-label="Barge-in detector results by signal-to-noise ratio"><figcaption>Detected clips and median barge-in decision, by noise level</figcaption><table><thead><tr><th>SNR</th><th>Found</th><th></th><th>Median</th></tr></thead><tbody><tr><td>20 dB</td><td>200/200</td><td><i style="--w:100%"></i></td><td>60 ms</td></tr><tr><td>10 dB</td><td>200/200</td><td><i style="--w:100%"></i></td><td>60 ms</td></tr><tr><td>5 dB</td><td>200/200</td><td><i style="--w:100%"></i></td><td>100 ms</td></tr><tr class="before"><td>0 dB</td><td>0/200</td><td><i style="--w:0%"></i></td><td>none</td></tr></tbody></table><p>Synthetic audio, 200 clips per level, one laptop CPU. Straight from bench/run.py in the repo. The 0 dB row stays in.</p></figure></dd><dt>Limits</dt><dd>At 0 dB it found nothing, and I left that in the README. The audio is synthetic, not real speech. In production I'd use a trained VAD.</dd>
       </dl>
       <p><a href="https://github.com/ByteTrooper/bargein-detector">Read the repo</a></p></details>
   </section>
